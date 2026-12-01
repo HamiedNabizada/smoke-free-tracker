@@ -31,7 +31,7 @@ export function updateHappeningNow(stats) {
 
     const stateText = isRunning ? t('happeningNow.activePhase') : t('happeningNow.justReached');
     document.getElementById('happeningTitle').textContent = `${getMilestoneText(current, 'title')} - ${stateText}`;
-    document.getElementById('happeningDescription').textContent = extractCurrentProcess(current, totalDays);
+    document.getElementById('happeningDescription').textContent = extractCurrentProcess(current);
 
     const bar = document.getElementById('happeningBar');
     const nextEl = document.getElementById('happeningNext');
@@ -55,13 +55,7 @@ export function updateHappeningNow(stats) {
     }
 }
 
-function extractCurrentProcess(milestone, totalDays) {
-    // Try i18n first, fallback to milestone description
-    const key = `happeningNow.descriptions.${milestone.id}`;
-    const translated = t(key);
-    if (translated !== key) {
-        return translated;
-    }
+function extractCurrentProcess(milestone) {
     return getMilestoneText(milestone, 'description');
 }
 
