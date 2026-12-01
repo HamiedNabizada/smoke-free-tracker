@@ -40,7 +40,7 @@ function getLocalizedStage(stageDef) {
     let nextStage;
     if (stageDef.nextId) {
         const nextName = tr(`statistics.lotus.stages.${stageDef.nextId}`, stageDef.nextId);
-        nextStage = tr('statistics.lotus.nextStageAt', `Bei ${stageDef.nextPoints} Punkten: ${nextName}`, {
+        nextStage = tr('statistics.lotus.nextStageAt', `Nächste Stufe: ${nextName}`, {
             points: stageDef.nextPoints,
             stage: nextName
         });
@@ -381,19 +381,21 @@ export function getStageProgressInfo(score) {
 
 // Store the current score to restore after preview
 let currentScore = 0;
+let currentLabel = '';
 let isPreviewPlaying = false;
 
 /**
  * Set the current score (called from statistics.js)
  */
-export function setCurrentScore(score) {
+export function setCurrentScore(score, label = '') {
     currentScore = score;
+    currentLabel = label;
 }
 
 /**
  * Update the lotus display with a given score
  */
-function updateLotusDisplay(score) {
+function updateLotusDisplay(score, label = '') {
     const lotusContainer = document.getElementById('lotusContainer');
     const scoreDisplay = document.getElementById('lotusScore');
     const stageNameEl = document.getElementById('lotusStageName');
@@ -405,7 +407,7 @@ function updateLotusDisplay(score) {
     }
 
     if (scoreDisplay) {
-        scoreDisplay.textContent = score;
+        scoreDisplay.textContent = label;
     }
 
     const stageInfo = getStageProgressInfo(score);
@@ -451,7 +453,7 @@ export async function playLotusPreview() {
     }
 
     // Restore original score
-    updateLotusDisplay(currentScore);
+    updateLotusDisplay(currentScore, currentLabel);
 
     isPreviewPlaying = false;
     btn.disabled = false;

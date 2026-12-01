@@ -15,14 +15,9 @@ vi.mock('../app/js/config.js', () => ({
 import {
     calculateStats,
     calculateTimeRemaining,
-    calculateCardiovascularRecovery,
-    calculateLungRecovery,
-    calculateSkinRecovery,
-    calculateCirculationRecovery,
-    calculateLungCancerRiskReduction,
-    calculateHeartAttackRiskReduction,
-    calculateStrokeRiskReduction
+    countReachedMilestones
 } from '../app/js/utils/calculations.js';
+import { healthMilestones } from '../app/js/data/milestones.js';
 
 // ============================================
 // ZEIT-FORMATIERUNG
@@ -101,11 +96,12 @@ describe('calculateStats', () => {
     expect(stats.toxins).toBe(2.2);
   });
 
-  it('should calculate time saved correctly (6 min/cigarette)', () => {
+  it('should calculate time saved correctly (5 min/cigarette)', () => {
     vi.setSystemTime(new Date('2024-01-11T10:00:00'));
     const stats = calculateStats();
-    // 200 cigarettes * 6 minutes = 1200 minutes = 20 hours
-    expect(stats.timeSaved.totalHours).toBe(20);
+    // 200 cigarettes * 5 minutes = 1000 minutes = 16 hours
+    expect(stats.timeSaved.totalMinutes).toBe(1000);
+    expect(stats.timeSaved.totalHours).toBe(16);
   });
 
   it('should calculate CO2 avoided correctly', () => {
@@ -137,202 +133,60 @@ describe('calculateStats', () => {
     expect(stats.minutes).toBe(30);
   });
 
-  it('should include health recovery metrics', () => {
+  it('should include milestone counts instead of health percentages', () => {
     vi.setSystemTime(new Date('2024-01-11T10:00:00'));
     const stats = calculateStats();
 
-    expect(stats.health).toBeDefined();
-    expect(stats.health.cardiovascular).toBeDefined();
-    expect(stats.health.lung).toBeDefined();
-    expect(stats.health.skin).toBeDefined();
-    expect(stats.health.circulation).toBeDefined();
+    expect(stats.milestonesTotal).toBe(healthMilestones.length);
+    expect(stats.milestonesReached).toBe(countReachedMilestones(10));
+    expect(stats.milestonesReached).toBeGreaterThan(0);
+    expect(stats.milestonesReached).toBeLessThanOrEqual(stats.milestonesTotal);
   });
 
-  it('should include risk reduction metrics', () => {
+  it('should not return invented percentage metrics', () => {
     vi.setSystemTime(new Date('2024-01-11T10:00:00'));
     const stats = calculateStats();
 
-    expect(stats.riskReduction).toBeDefined();
-    expect(stats.riskReduction.heartAttack).toBeDefined();
-    expect(stats.riskReduction.stroke).toBeDefined();
-    expect(stats.riskReduction.lungCancer).toBeDefined();
+    expect(stats.health).toBeUndefined();
+    expect(stats.riskReduction).toBeUndefined();
+    expect(stats.lungHealth).toBeUndefined();
+    expect(stats.skinImprovement).toBeUndefined();
+  });
+
+  it('should calculate packs not bought', () => {
+    vi.setSystemTime(new Date('2024-01-11T10:00:00'));
+    const stats = calculateStats();
+    // 200 cigarettes / 20 per pack = 10 packs
+    expect(stats.packs).toBe(10);
   });
 });
 
 // ============================================
-// HERZ-KREISLAUF ERHOLUNG
-// Quellen: WHO, JAMA (2019)
+// GESUNDHEITS-MEILENSTEINE (Anzahl)
 // ============================================
 
-describe('Cardiovascular Recovery (WHO, JAMA)', () => {
-  it('should return 0% at day 0', () => {
-    expect(calculateCardiovascularRecovery(0)).toBe(0);
+describe('countReachedMilestones', () => {
+  it('should return 0 at day 0', () => {
+    expect(countReachedMilestones(0)).toBe(0);
   });
 
-  it('should show improvement within 20 minutes', () => {
-    const recovery = calculateCardiovascularRecovery(0.014);
-    expect(recovery).toBeGreaterThan(0);
-    expect(recovery).toBeLessThanOrEqual(5);
+  it('should return all 18 milestones after 20 years', () => {
+    expect(healthMilestones.length).toBe(18);
+    expect(countReachedMilestones(7300)).toBe(18);
   });
 
-  it('should be ~10% after 1 day', () => {
-    const recovery = calculateCardiovascularRecovery(1);
-    expect(recovery).toBeCloseTo(10, 0);
+  it('should count milestones whose days are reached', () => {
+    expect(countReachedMilestones(7)).toBe(healthMilestones.filter(m => m.days <= 7).length);
+    expect(countReachedMilestones(365)).toBe(healthMilestones.filter(m => m.days <= 365).length);
   });
 
-  it('should be ~50% after 1 year (WHO: Herzinfarktrisiko halbiert)', () => {
-    const recovery = calculateCardiovascularRecovery(365);
-    expect(recovery).toBeCloseTo(50, 1);
-  });
-
-  it('should be ~80% after 5 years', () => {
-    const recovery = calculateCardiovascularRecovery(1825);
-    expect(recovery).toBeCloseTo(80, 1);
-  });
-
-  it('should be 100% after 15 years', () => {
-    expect(calculateCardiovascularRecovery(5475)).toBe(100);
-  });
-});
-
-// ============================================
-// LUNGENFUNKTION ERHOLUNG
-// Quellen: PMC, WHO
-// ============================================
-
-describe('Lung Recovery (PMC, WHO)', () => {
-  it('should return 0% at day 0', () => {
-    expect(calculateLungRecovery(0)).toBe(0);
-  });
-
-  it('should be ~10% after 12 hours (CO normalisiert)', () => {
-    expect(calculateLungRecovery(0.5)).toBeCloseTo(10, 1);
-  });
-
-  it('should be ~20% after 3 days (Zilien reaktivieren)', () => {
-    expect(calculateLungRecovery(3)).toBeCloseTo(20, 1);
-  });
-
-  it('should be ~60% after 3 months (+30% FEV1)', () => {
-    expect(calculateLungRecovery(84)).toBeCloseTo(60, 1);
-  });
-
-  it('should be ~95% after 1 year', () => {
-    expect(calculateLungRecovery(365)).toBeCloseTo(95, 1);
-  });
-
-  it('should be 100% after 10 years', () => {
-    expect(calculateLungRecovery(3650)).toBe(100);
-  });
-});
-
-// ============================================
-// HAUTGESUNDHEIT ERHOLUNG
-// Quellen: Mailänder Studie (2010)
-// ============================================
-
-describe('Skin Recovery (Milan Study 2010)', () => {
-  // Studie: Messungen bei 3, 6, 9 Monaten
-  // Erste signifikante Verbesserung erst nach 6 Monaten
-
-  it('should return 0% at day 0', () => {
-    expect(calculateSkinRecovery(0)).toBe(0);
-  });
-
-  it('should be ~3% after 23 days (minimal, not yet measurable)', () => {
-    const recovery = calculateSkinRecovery(23);
-    expect(recovery).toBeGreaterThan(0);
-    expect(recovery).toBeLessThan(5);
-  });
-
-  it('should be ~10% after 3 months (still not significant per study)', () => {
-    expect(calculateSkinRecovery(90)).toBeCloseTo(10, 1);
-  });
-
-  it('should be ~40% after 6 months (first significant improvement)', () => {
-    expect(calculateSkinRecovery(180)).toBeCloseTo(40, 1);
-  });
-
-  it('should be 100% after 9 months', () => {
-    expect(calculateSkinRecovery(270)).toBe(100);
-  });
-
-  it('should stay at 100% after 9 months', () => {
-    expect(calculateSkinRecovery(365)).toBe(100);
-    expect(calculateSkinRecovery(730)).toBe(100);
-  });
-});
-
-// ============================================
-// DURCHBLUTUNG ERHOLUNG
-// Quelle: WHO
-// ============================================
-
-describe('Circulation Recovery (WHO)', () => {
-  it('should return 0% at day 0', () => {
-    expect(calculateCirculationRecovery(0)).toBe(0);
-  });
-
-  it('should be ~20% after 20 minutes', () => {
-    expect(calculateCirculationRecovery(0.014)).toBeCloseTo(20, 1);
-  });
-
-  it('should be ~90% after 3 months', () => {
-    expect(calculateCirculationRecovery(84)).toBeCloseTo(90, 1);
-  });
-
-  it('should be 100% after 6 months', () => {
-    expect(calculateCirculationRecovery(180)).toBe(100);
-  });
-});
-
-// ============================================
-// KREBSRISIKO-REDUKTION
-// Quellen: WHO, NCBI
-// ============================================
-
-describe('Cancer & Heart Risk Reduction (WHO, NCBI)', () => {
-  it('should have lung cancer risk capped at 90% (Restrisiko)', () => {
-    expect(calculateLungCancerRiskReduction(10000)).toBe(90);
-  });
-
-  it('should have heart attack risk at 50% after 1 year', () => {
-    expect(calculateHeartAttackRiskReduction(365)).toBeCloseTo(50, 1);
-  });
-
-  it('should have stroke risk at 100% after 15 years', () => {
-    expect(calculateStrokeRiskReduction(5475)).toBe(100);
-  });
-});
-
-// ============================================
-// WISSENSCHAFTLICHE KONSISTENZ
-// ============================================
-
-describe('Scientific Consistency', () => {
-  it('all recovery functions should be monotonically increasing', () => {
-    const testDays = [0, 1, 7, 30, 90, 180, 365, 730, 1825];
-    let prev = { cardio: -1, lung: -1, skin: -1, circ: -1 };
-
+  it('should be monotonically increasing', () => {
+    const testDays = [0, 0.05, 1, 3, 7, 30, 84, 90, 180, 365, 730, 1825, 3650, 5475, 7300, 10000];
+    let prev = -1;
     testDays.forEach(days => {
-      const cardio = calculateCardiovascularRecovery(days);
-      const lung = calculateLungRecovery(days);
-      const skin = calculateSkinRecovery(days);
-      const circ = calculateCirculationRecovery(days);
-
-      expect(cardio).toBeGreaterThanOrEqual(prev.cardio);
-      expect(lung).toBeGreaterThanOrEqual(prev.lung);
-      expect(skin).toBeGreaterThanOrEqual(prev.skin);
-      expect(circ).toBeGreaterThanOrEqual(prev.circ);
-
-      prev = { cardio, lung, skin, circ };
+      const count = countReachedMilestones(days);
+      expect(count).toBeGreaterThanOrEqual(prev);
+      prev = count;
     });
-  });
-
-  it('circulation should recover fastest initially', () => {
-    // Nach 20 Minuten: Durchblutung startet sofort (WHO)
-    const circ = calculateCirculationRecovery(0.014);
-    const cardio = calculateCardiovascularRecovery(0.014);
-    expect(circ).toBeGreaterThan(cardio);
   });
 });

@@ -112,7 +112,7 @@ async function exportUserDataToFile() {
                 money_saved: stats.money,
                 cigarettes_not_smoked: stats.cigarettes,
                 life_gained_hours: stats.lifeGained.totalHours,
-                lung_health_percent: stats.lungHealth
+                health_milestones_reached: stats.milestonesReached
             }
         };
 
@@ -406,10 +406,10 @@ export async function generateShareImage() {
     ctx.font = 'bold 48px Arial, sans-serif';
     ctx.fillText(`❤️ ${stats.lifeGained.totalHours}h ${tr('badge.lifeGained', 'Lebenszeit gewonnen')}`, 540, 780);
 
-    // Lung health
+    // Gesundheits-Meilensteine
     ctx.font = '36px Arial, sans-serif';
     ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-    ctx.fillText(`🫁 ${tr('badge.lungHealth', 'Lungengesundheit')}: ${stats.lungHealth}%`, 540, 850);
+    ctx.fillText(`🫁 ${tr('badge.healthMilestones', 'Gesundheits-Meilensteine')}: ${stats.milestonesReached}/${stats.milestonesTotal}`, 540, 850);
 
     // Footer
     ctx.font = '28px Arial, sans-serif';
@@ -566,14 +566,14 @@ async function exportPdf() {
     doc.setFontSize(10);
     doc.setTextColor(...grayColor);
     doc.setFont('helvetica', 'normal');
-    doc.text(tr('pdf.lungHealth', 'Lungengesundheit'), 20 + colWidth/2, row2Y, { align: 'center' });
+    doc.text(tr('pdf.healthMilestones', 'Meilensteine'), 20 + colWidth/2, row2Y, { align: 'center' });
     doc.text(tr('pdf.timeSaved', 'Zeit gespart'), 80 + colWidth/2, row2Y, { align: 'center' });
     doc.text(tr('pdf.co2Avoided', 'CO2 vermieden'), 140 + colWidth/2, row2Y, { align: 'center' });
 
     doc.setFontSize(18);
     doc.setTextColor(...darkColor);
     doc.setFont('helvetica', 'bold');
-    doc.text(`${stats.lungHealth}%`, 20 + colWidth/2, row2Y + 10, { align: 'center' });
+    doc.text(`${stats.milestonesReached}/${stats.milestonesTotal}`, 20 + colWidth/2, row2Y + 10, { align: 'center' });
     doc.text(`${stats.timeSaved.totalHours}h`, 80 + colWidth/2, row2Y + 10, { align: 'center' });
     doc.text(`${stats.co2Avoided.toFixed(1)}kg`, 140 + colWidth/2, row2Y + 10, { align: 'center' });
 

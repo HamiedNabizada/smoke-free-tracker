@@ -80,7 +80,7 @@ function calculateGoal() {
         // Calculate what will be achieved in X days
         const cigarettesAvoided = Math.floor(targetDays * userData.cigarettesPerDay);
         const moneySaved = cigarettesAvoided * pricePerCigarette;
-        const lifeGainedMinutes = cigarettesAvoided * 11;
+        const lifeGainedMinutes = cigarettesAvoided * 20;
         const lifeGainedDays = lifeGainedMinutes / (60 * 24);
 
         // Calculate target date
@@ -112,7 +112,7 @@ function calculateGoal() {
         // Calculate how many days needed for X money
         const cigarettesNeeded = targetMoney / pricePerCigarette;
         const daysNeeded = cigarettesNeeded / userData.cigarettesPerDay;
-        const lifeGainedMinutes = cigarettesNeeded * 11;
+        const lifeGainedMinutes = cigarettesNeeded * 20;
         const lifeGainedDays = lifeGainedMinutes / (60 * 24);
 
         // Calculate target date

@@ -1,61 +1,70 @@
 import { t } from '../i18n/i18n.js';
 
-// Store regeneration values for tooltips
-let currentRegenValues = {
-    lung: 0,
-    heart: 0,
-    blood: 0,
-    skin: 0
+import { healthMilestones } from '../data/milestones.js';
+
+// Organ-Bereich im Avatar -> Meilenstein-Bereich in data/milestones.js
+const AREAS = {
+    lung: 'lung',
+    heart: 'heart',
+    blood: 'blood',
+    skin: 'mind'
 };
 
+// Status je Bereich für Tooltips
+let currentAreaStatus = {};
+
+function milestoneText(milestone, field) {
+    const key = `milestonesData.${milestone.id}.${field}`;
+    const translated = t(key);
+    return translated !== key ? translated : (milestone[field] || '');
+}
+
 /**
- * Aktualisiert Health Avatar mit wissenschaftlich fundierten Werten
- *
- * Verwendet jetzt die zentralen Berechnungen aus calculations.js:
- * - Lunge: PMC-Studie, FEV1-Verbesserung (10 Jahre bis 100%)
- * - Herz-Kreislauf: WHO, JAMA (15 Jahre bis 100%)
- * - Durchblutung: WHO (6 Monate bis 100%)
- * - Haut: Mailänder Studie 2010 (2 Jahre bis 100%)
+ * Zählt je Körperbereich, wie viele belegte Veränderungen schon eingetreten sind.
+ * Keine Prozentwerte: Für "x % erholt" gibt es keine Messgröße.
  */
-export function updateHealthAvatar(stats) {
-    if (!stats || !stats.health) return;
-
-    // Verwende wissenschaftlich fundierte Werte aus calculations.js
-    const lungRegen = stats.health.lung;
-    const heartRegen = stats.health.cardiovascular;
-    const bloodRegen = stats.health.circulation;
-    const skinRegen = stats.health.skin;
-
-    // Update progress bars
-    updateProgressBar('lungRegenBar', lungRegen);
-    updateProgressBar('heartRegenBar', heartRegen);
-    updateProgressBar('bloodRegenBar', bloodRegen);
-    updateProgressBar('skinRegenBar', skinRegen);
-
-    // Update text values
-    const lungValue = document.getElementById('lungRegenValue');
-    const heartValue = document.getElementById('heartRegenValue');
-    const bloodValue = document.getElementById('bloodRegenValue');
-    const skinValue = document.getElementById('skinRegenValue');
-
-    if (lungValue) lungValue.textContent = t('healthAvatar.lung.status', { percent: lungRegen });
-    if (heartValue) heartValue.textContent = t('healthAvatar.heart.status', { percent: heartRegen });
-    if (bloodValue) bloodValue.textContent = t('healthAvatar.blood.status', { percent: bloodRegen });
-    if (skinValue) skinValue.textContent = t('healthAvatar.skin.status', { percent: skinRegen });
-
-    // Store values for tooltips
-    currentRegenValues = {
-        lung: lungRegen,
-        heart: heartRegen,
-        blood: bloodRegen,
-        skin: skinRegen
+export function getAreaStatus(days, area) {
+    const items = healthMilestones.filter(m => m.area === area);
+    const reachedItems = items.filter(m => days >= m.days);
+    return {
+        reached: reachedItems.length,
+        total: items.length,
+        latest: reachedItems.length > 0 ? reachedItems[reachedItems.length - 1] : null,
+        next: items.find(m => days < m.days) || null
     };
+}
 
-    // Update SVG organ colors
-    updateOrganColors(lungRegen, heartRegen, bloodRegen, skinRegen);
+export function updateHealthAvatar(stats) {
+    if (!stats || stats.totalDays === undefined) return;
 
-    // Initialize tooltips (only once)
+    const ratios = {};
+    for (const [organ, area] of Object.entries(AREAS)) {
+        const status = getAreaStatus(stats.totalDays, area);
+        currentAreaStatus[organ] = status;
+        ratios[organ] = status.total > 0 ? status.reached / status.total : 0;
+
+        updateProgressBar(`${organ}RegenBar`, ratios[organ] * 100);
+
+        const valueEl = document.getElementById(`${organ}RegenValue`);
+        if (valueEl) {
+            valueEl.textContent = t('healthAvatar.status', { reached: status.reached, total: status.total });
+        }
+    }
+
+    updateOrganColors(ratios.lung, ratios.heart, ratios.blood, ratios.skin);
     initializeTooltips();
+}
+
+function tooltipText(organ) {
+    const status = currentAreaStatus[organ];
+    if (!status) return '';
+    if (status.latest) {
+        return t('healthAvatar.tooltipLatest', { text: milestoneText(status.latest, 'description') });
+    }
+    if (status.next) {
+        return t('healthAvatar.tooltipNext', { text: milestoneText(status.next, 'description') });
+    }
+    return '';
 }
 
 function initializeTooltips() {
@@ -87,7 +96,7 @@ function initializeTooltips() {
     const lungs = document.querySelector('.organ-lungs');
     if (lungs) {
         lungs.addEventListener('mouseenter', (e) => {
-            showTooltip(e, t('healthAvatar.lung.tooltip', { percent: Math.round(currentRegenValues.lung) }));
+            showTooltip(e, tooltipText('lung'));
         });
         lungs.addEventListener('mouseleave', hideTooltip);
         lungs.dataset.tooltipInitialized = 'true';
@@ -96,7 +105,7 @@ function initializeTooltips() {
     // Heart (already defined above for check)
     if (heart) {
         heart.addEventListener('mouseenter', (e) => {
-            showTooltip(e, t('healthAvatar.heart.tooltip', { percent: Math.round(currentRegenValues.heart) }));
+            showTooltip(e, tooltipText('heart'));
         });
         heart.addEventListener('mouseleave', hideTooltip);
         heart.dataset.tooltipInitialized = 'true';
@@ -106,7 +115,7 @@ function initializeTooltips() {
     const blood = document.querySelector('.organ-blood');
     if (blood) {
         blood.addEventListener('mouseenter', (e) => {
-            showTooltip(e, t('healthAvatar.blood.tooltip', { percent: Math.round(currentRegenValues.blood) }));
+            showTooltip(e, tooltipText('blood'));
         });
         blood.addEventListener('mouseleave', hideTooltip);
         blood.dataset.tooltipInitialized = 'true';
@@ -116,16 +125,13 @@ function initializeTooltips() {
     const skin = document.getElementById('skin-glow');
     if (skin) {
         skin.addEventListener('mouseenter', (e) => {
-            showTooltip(e, t('healthAvatar.skin.tooltip', { percent: Math.round(currentRegenValues.skin) }));
+            showTooltip(e, tooltipText('skin'));
         });
         skin.addEventListener('mouseleave', hideTooltip);
         skin.dataset.tooltipInitialized = 'true';
         skin.style.cursor = 'pointer';
     }
 }
-
-// Alte Berechnungsfunktionen entfernt - jetzt zentral in calculations.js
-// mit wissenschaftlichen Quellen (WHO, PMC, JAMA, Mailänder Studie)
 
 function updateProgressBar(barId, percentage) {
     const bar = document.getElementById(barId);
@@ -134,13 +140,14 @@ function updateProgressBar(barId, percentage) {
     }
 }
 
+// Werte jeweils 0..1 = Anteil der eingetretenen Veränderungen im Bereich
 function updateOrganColors(lungRegen, heartRegen, bloodRegen, skinRegen) {
     // Update lung colors (gray → pink)
     const lungLeft = document.querySelector('.lung-left');
     const lungRight = document.querySelector('.lung-right');
 
     if (lungLeft && lungRight) {
-        const lungColor = interpolateColor('#95a5a6', '#ffc0cb', lungRegen / 100);
+        const lungColor = interpolateColor('#95a5a6', '#ffc0cb', lungRegen);
         lungLeft.setAttribute('fill', lungColor);
         lungRight.setAttribute('fill', lungColor);
     }
@@ -148,29 +155,29 @@ function updateOrganColors(lungRegen, heartRegen, bloodRegen, skinRegen) {
     // Update heart color intensity (darker red → bright red)
     const heart = document.querySelector('.organ-heart .organ-fill');
     if (heart) {
-        const heartColor = interpolateColor('#c0392b', '#ff6b6b', heartRegen / 100);
+        const heartColor = interpolateColor('#c0392b', '#ff6b6b', heartRegen);
         heart.setAttribute('fill', heartColor);
     }
 
     // Update blood vessel opacity
     const vessels = document.querySelectorAll('.vessel');
     vessels.forEach(vessel => {
-        const opacity = 0.4 + (bloodRegen / 100) * 0.4;
+        const opacity = 0.4 + bloodRegen * 0.4;
         vessel.setAttribute('opacity', opacity.toString());
 
         // Also change color from dark to bright red
-        const vesselColor = interpolateColor('#c0392b', '#e74c3c', bloodRegen / 100);
+        const vesselColor = interpolateColor('#c0392b', '#e74c3c', bloodRegen);
         vessel.setAttribute('stroke', vesselColor);
     });
 
     // Update skin glow
     const skinGlow = document.getElementById('skin-glow');
     if (skinGlow) {
-        const glowOpacity = 0.2 + (skinRegen / 100) * 0.4;
+        const glowOpacity = 0.2 + skinRegen * 0.4;
         skinGlow.setAttribute('opacity', glowOpacity.toString());
 
         // Change color from orange to gold
-        const glowColor = interpolateColor('#e67e22', '#f1c40f', skinRegen / 100);
+        const glowColor = interpolateColor('#e67e22', '#f1c40f', skinRegen);
         skinGlow.setAttribute('stroke', glowColor);
     }
 }

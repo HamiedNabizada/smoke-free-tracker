@@ -19,72 +19,39 @@ export function updateHappeningNow(stats) {
 
     const totalDays = stats.totalDays;
 
-    // Find current phase (last achieved milestone)
-    let currentMilestone = healthMilestones[0];
-    let nextMilestone = null;
+    // Läuft gerade: Zeitspanne hat begonnen, ist aber noch nicht vorbei
+    const running = healthMilestones.find(m => totalDays >= (m.from ?? m.days) && totalDays < m.days);
+    const reached = healthMilestones.filter(m => totalDays >= m.days);
+    const next = healthMilestones.find(m => totalDays < m.days) || null;
 
-    for (let i = 0; i < healthMilestones.length; i++) {
-        if (totalDays >= healthMilestones[i].days) {
-            currentMilestone = healthMilestones[i];
-        } else {
-            nextMilestone = healthMilestones[i];
-            break;
-        }
-    }
+    const current = running || reached[reached.length - 1] || healthMilestones[0];
+    const isRunning = Boolean(running);
 
-    // If no next milestone (all achieved)
-    if (!nextMilestone) {
-        nextMilestone = healthMilestones[healthMilestones.length - 1];
-    }
+    document.getElementById('happeningIcon').textContent = current.icon;
 
-    // Update icon
-    document.getElementById('happeningIcon').textContent = currentMilestone.icon;
+    const stateText = isRunning ? t('happeningNow.activePhase') : t('happeningNow.justReached');
+    document.getElementById('happeningTitle').textContent = `${getMilestoneText(current, 'title')} - ${stateText}`;
+    document.getElementById('happeningDescription').textContent = extractCurrentProcess(current, totalDays);
 
-    // Update title based on time since last milestone
-    const timeSinceMilestone = totalDays - currentMilestone.days;
-    const milestoneTitle = getMilestoneText(currentMilestone, 'title');
-    let title = '';
+    const bar = document.getElementById('happeningBar');
+    const nextEl = document.getElementById('happeningNext');
 
-    if (timeSinceMilestone < 0.1) {
-        // Just achieved
-        const justReached = t('happeningNow.justReached') !== 'happeningNow.justReached'
-            ? t('happeningNow.justReached')
-            : 'Gerade erreicht!';
-        title = `${milestoneTitle} - ${justReached}`;
+    if (isRunning) {
+        const start = current.from ?? 0;
+        const progress = ((totalDays - start) / (current.days - start)) * 100;
+        bar.style.width = Math.max(0, Math.min(progress, 100)) + '%';
+        nextEl.textContent = t('happeningNow.typicallyDone', { time: formatTimeRemaining(current.days - totalDays) });
+    } else if (next) {
+        const start = current === next ? 0 : current.days;
+        const progress = ((totalDays - start) / (next.days - start)) * 100;
+        bar.style.width = Math.max(0, Math.min(progress, 100)) + '%';
+        nextEl.textContent = t('happeningNow.nextPhase', {
+            title: getMilestoneText(next, 'title'),
+            time: formatTimeRemaining(next.days - totalDays)
+        });
     } else {
-        // In progress
-        const activePhase = t('happeningNow.activePhase') !== 'happeningNow.activePhase'
-            ? t('happeningNow.activePhase')
-            : 'Aktive Phase';
-        title = `${milestoneTitle} - ${activePhase}`;
-    }
-
-    document.getElementById('happeningTitle').textContent = title;
-
-    // Update description - extract key processes from detailedInfo
-    const description = extractCurrentProcess(currentMilestone, totalDays);
-    document.getElementById('happeningDescription').textContent = description;
-
-    // Update progress bar to next milestone
-    if (nextMilestone && totalDays < nextMilestone.days) {
-        const progressToNext = ((totalDays - currentMilestone.days) / (nextMilestone.days - currentMilestone.days)) * 100;
-        document.getElementById('happeningBar').style.width = Math.min(progressToNext, 100) + '%';
-
-        // Calculate time to next milestone
-        const daysRemaining = nextMilestone.days - totalDays;
-        const timeText = formatTimeRemaining(daysRemaining);
-        const nextMilestoneTitle = getMilestoneText(nextMilestone, 'title');
-        const nextPhaseText = t('happeningNow.nextPhase', { title: nextMilestoneTitle, time: timeText }) !== 'happeningNow.nextPhase'
-            ? t('happeningNow.nextPhase', { title: nextMilestoneTitle, time: timeText })
-            : `Nächste Phase (${nextMilestoneTitle}) in ${timeText}`;
-        document.getElementById('happeningNext').textContent = nextPhaseText;
-    } else {
-        // All milestones achieved
-        document.getElementById('happeningBar').style.width = '100%';
-        const allAchieved = t('happeningNow.allAchieved') !== 'happeningNow.allAchieved'
-            ? t('happeningNow.allAchieved')
-            : 'Alle Gesundheitsmeilensteine erreicht!';
-        document.getElementById('happeningNext').textContent = allAchieved;
+        bar.style.width = '100%';
+        nextEl.textContent = t('happeningNow.allAchieved');
     }
 }
 
@@ -98,7 +65,7 @@ function extractCurrentProcess(milestone, totalDays) {
     return getMilestoneText(milestone, 'description');
 }
 
-function formatTimeRemaining(days) {
+export function formatTimeRemaining(days) {
     if (days < 0.042) { // < 1 hour
         const minutes = Math.ceil(days * 24 * 60);
         return `${minutes} ${t('time.minutes')}`;

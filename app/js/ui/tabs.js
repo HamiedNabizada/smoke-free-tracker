@@ -1,6 +1,6 @@
 import { calculateStats } from '../utils/calculations.js';
 import { updateChart } from './charts.js';
-import { updateHealthScore, updateMilestoneTimeline, updateFutureProjection, updateDetailedComparison, updateAgeGroupComparison } from './statistics.js';
+import { updateHealthScore, updateMilestoneTimeline, updateFutureProjection } from './statistics.js';
 import { updateHappeningNow } from './happening-now.js';
 import { updateCompactCravingStats, updateCravingChart } from './craving-stats.js';
 import { updateCravingHeatmap } from './craving-heatmap.js';
@@ -100,8 +100,6 @@ function loadTabContent(tabName) {
                 updateHealthScore(stats);
                 updateMilestoneTimeline(stats);
                 updateFutureProjection(stats);
-                updateDetailedComparison(stats);
-                updateAgeGroupComparison(stats);
                 updateCravingChart();
                 updateCravingHeatmap();
                 if (isFirstLoad) {

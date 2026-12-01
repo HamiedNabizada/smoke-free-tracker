@@ -31,12 +31,12 @@ ByeByeSmoke ist **100% kostenlos** - ohne Wenn und Aber:
 ### Fortschritt & Statistiken
 - **Live-Tracking** - Rauchfreie Tage, gespartes Geld, vermiedene Zigaretten
 - **Visuelle Fortschrittsanzeige** - Wachsender Baum, Sparschwein, Zigaretten-Friedhof
-- **Health Score** - Wissenschaftlich fundierter Gesundheitsindex (0-100)
-- **Detaillierte Stats** - Lungengesundheit, gewonnene Lebenszeit, Umwelt-Impact
+- **Lotus** - Wächst mit den erreichten Gesundheitsmeilensteinen
+- **Detaillierte Stats** - Gewonnene Lebenszeit, Packungen, Umwelt-Impact
 
 ### Gesundheit & Motivation
-- **28 Gesundheitsmeilensteine** - Von 20 Minuten bis 20 Jahren
-- **Health Avatar** - Animierte Visualisierung der Körper-Regeneration
+- **18 Gesundheitsmeilensteine** - Von 20 Minuten bis 20 Jahren, mit Zeitspannen und Quellen
+- **Health Avatar** - Zeigt je Körperbereich, welche belegten Veränderungen eingetreten sind
 - **"Was passiert JETZT"** - Zeigt aktuelle Regenerationsphase live
 - **Täglich wechselnde Motivation**
 

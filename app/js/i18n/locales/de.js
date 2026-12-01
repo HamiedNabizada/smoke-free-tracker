@@ -11,11 +11,6 @@ export default {
     },
 
     // Common
-    common: {
-        loading: 'Lade...',
-        close: 'Schließen'
-    },
-
     // Daily Mission
     mission: {
         badge: 'Tages-Mission',
@@ -110,24 +105,6 @@ export default {
     },
 
     // Authentication
-    auth: {
-        notLoggedIn: 'Nicht angemeldet',
-        registerFailed: 'Registrierung fehlgeschlagen',
-        usernameTaken: 'Benutzername bereits vergeben',
-        passwordWeak: 'Passwort zu schwach (mindestens 6 Zeichen)',
-        loginFailed: 'Login fehlgeschlagen',
-        invalidCredentials: 'Ungültiger Benutzername oder Passwort',
-        invalidUsername: 'Ungültiger Benutzername',
-        logoutFailed: 'Logout fehlgeschlagen',
-        userDataNotFound: 'Benutzerdaten nicht gefunden',
-        saveDataAction: 'Daten speichern',
-        deleteAccountAction: 'Account löschen',
-        deleteConfirm: 'Bist du sicher, dass du deinen Account löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden!',
-        deleteSuccess: 'Account erfolgreich gelöscht',
-        deleteReloginRequired: 'Bitte melde dich erneut an, um deinen Account zu löschen.',
-        deleteError: 'Fehler beim Löschen des Accounts: {message}'
-    },
-
     // Rate limiting
     rateLimit: {
         limitReachedToast: 'Tageslimit erreicht ({limit}x). Versuche es morgen wieder.',
@@ -185,14 +162,13 @@ export default {
             title: 'Dein Körper erholt sich',
             subtitle: 'Sieh live, wie sich dein Körper regeneriert!'
         },
-        // Health Avatar section (HTML data-i18n keys)
         healthAvatar: {
-            title: '🫁 Dein Körper erholt sich',
-            subtitle: 'Sieh live, wie sich dein Körper regeneriert!',
+            title: '🫁 Was sich in deinem Körper tut',
+            subtitle: 'Welche belegten Veränderungen schon eingetreten sind',
             lungs: 'Lungen',
             heart: 'Herz',
             blood: 'Blutkreislauf',
-            skin: 'Haut'
+            mind: 'Kopf & Sinne'
         },
         progress: {
             title: 'Dein Fortschritt',
@@ -202,7 +178,6 @@ export default {
             goalDays: 'Ziel: {count} Tage',
             goalMoney: 'Ziel: {amount}€',
             goalCigarettes: 'Ziel: {count}',
-            // Gauge titles (HTML data-i18n keys)
             daysSmokeFree: 'Tage rauchfrei',
             moneySaved: 'Geld gespart',
             cigarettesAvoided: 'Zigaretten vermieden'
@@ -216,30 +191,27 @@ export default {
             cigarettesNotSmoked: 'Nicht geraucht',
             cigarettesAvoided: '{count} Zigaretten pro Tag vermieden',
             lifeGained: 'Lebenszeit gewonnen',
-            lifeGainedInfo: '17-22 Min pro Zigarette (Jackson 2025)',
-            toxinsAvoided: 'Schadstoffe vermieden',
-            toxinsAvoidedInfo: 'Nikotin, Teer & Co.',
-            toxinsInfo: 'Nikotin, Teer & Co.',
-            lungHealth: 'Lungengesundheit',
-            lungHealthInfo: 'Regeneration über 10 Jahre',
+            lifeGainedInfo: 'Statistisch ~20 Min. pro Zigarette (Jackson 2025)',
+            toxinsAvoided: 'Teer & Nikotin vermieden',
+            toxinsAvoidedInfo: 'Rechnerisch, nach EU-Höchstwerten je Zigarette',
+            toxinsInfo: 'Rechnerisch, nach EU-Höchstwerten je Zigarette',
             timeSaved: 'Zeit gespart',
-            timeSavedInfo: '~5 Min. pro Zigarette (inkl. Vorbereitung)',
+            timeSavedInfo: 'Geschätzt ~5 Min. pro Zigarette',
             co2Avoided: 'CO₂ vermieden',
-            co2Info: '~14g CO₂ pro Zigarette',
-            skinImprovement: 'Hautverbesserung',
-            skinImprovementInfo: 'Signifikante Verbesserung ab 6 Monaten (Mailänder Studie)',
-            skinInfo: 'Signifikante Verbesserung ab 6 Monaten'
+            co2Info: '~14 g CO₂ pro Zigarette (Zafeiridou 2018)',
+            milestonesReached: 'Gesundheits-Meilensteine',
+            milestonesReachedInfo: 'Belegte Veränderungen, die eingetreten sind',
+            packsNotBought: 'Packungen nicht gekauft',
+            packsNotBoughtInfo: 'Nach deinen Angaben zur Packungsgröße'
         },
         environment: {
             title: '🌱 Dein Beitrag für die Umwelt',
-            // Keys for HTML data-i18n
             water: 'Liter Wasser gespart',
             waterInfo: 'Zigarettenproduktion verbraucht ~3.7L pro Zigarette',
             trees: 'Bäume geschützt',
             treesInfo: 'Pro 300 Zigaretten wird ~1 Baum für Trocknung benötigt',
             co2: 'CO₂ vermieden',
             co2Info: '~14g CO₂ pro Zigarette (Produktion + Transport)',
-            // Legacy keys
             waterSaved: 'Liter Wasser gespart',
             treesProtected: 'Bäume geschützt',
             co2Avoided: 'CO₂ vermieden'
@@ -255,11 +227,22 @@ export default {
             allCompleteDesc: 'Du hast alle Gesundheitsmeilensteine gemeistert!'
         },
         comparison: {
-            exceptional: 'Du bist außergewöhnlich!',
-            topPercent: 'Du gehörst zu den stärksten {percent}%!',
-            everyMinuteCounts: 'Jede Minute zählt!',
-            strongerThanMany: 'Du bist bereits stärker als viele, die es gar nicht erst versuchen.',
-            firstHoursCritical: 'Die ersten Stunden sind entscheidend - du schaffst das!'
+            week1: {
+                title: 'Die erste Woche ist die schwerste',
+                text: 'Die meisten Rückfälle passieren in den ersten Tagen (Hughes et al. 2004). Entzugserscheinungen sind in der ersten Woche am stärksten. Jede Stunde, die du jetzt durchhältst, zählt besonders.'
+            },
+            month1: {
+                title: 'Die erste Woche liegt hinter dir',
+                text: 'Entzugserscheinungen wie Reizbarkeit, Unruhe oder Schlafprobleme lassen meist nach 2 bis 4 Wochen nach (Hughes 2007). Das Verlangen wird seltener und schwächer, kann aber in gewohnten Situationen noch auftauchen.'
+            },
+            year1: {
+                title: 'Du bist schon weit gekommen',
+                text: 'Ohne Hilfe bleiben nur etwa 3 bis 5 % ein halbes bis ganzes Jahr rauchfrei (Hughes et al. 2004). Verlangen kann auch nach Monaten noch kommen. Jedes Verlangen, das du aushältst, senkt das Risiko für einen Rückfall.'
+            },
+            longTerm: {
+                title: 'Mehr als ein Jahr rauchfrei',
+                text: 'Das Rückfallrisiko sinkt mit jedem Jahr deutlich, verschwindet aber nie ganz (García-Rodríguez et al. 2013). Ein Ausrutscher ist kein Grund aufzugeben: Wichtig ist, gleich wieder aufzuhören.'
+            }
         }
     },
 
@@ -274,22 +257,9 @@ export default {
 
     // Health Avatar Status & Tooltips
     healthAvatar: {
-        lung: {
-            status: '{percent}% regeneriert',
-            tooltip: '🫁 Lungen: {percent}% regeneriert'
-        },
-        heart: {
-            status: '{percent}% normalisiert',
-            tooltip: '❤️ Herz: {percent}% normalisiert'
-        },
-        blood: {
-            status: '{percent}% verbessert',
-            tooltip: '🩸 Blutkreislauf: {percent}% verbessert'
-        },
-        skin: {
-            status: '{percent}% verjüngt',
-            tooltip: '✨ Haut: {percent}% verjüngt'
-        }
+        status: '{reached} von {total} Veränderungen eingetreten',
+        tooltipLatest: 'Zuletzt: {text}',
+        tooltipNext: 'Als Nächstes: {text}'
     },
 
     // Milestones (HTML data-i18n keys)
@@ -302,176 +272,31 @@ export default {
         }
     },
 
-    // Legacy milestones data removed - now in milestonesData below
-    _removed_legacy_milestones: {
-        '20min': {
-            title: '20 Minuten',
-            description: 'Herzfrequenz und Blutdruck normalisieren sich',
-            detailedInfo: 'Bereits nach 20 Minuten beginnt dein Körper mit der Regeneration. Deine Herzfrequenz und dein Blutdruck sinken auf ein normaleres Niveau. Die Durchblutung in Händen und Füßen verbessert sich spürbar - sie werden wärmer. Dies ist der Beginn eines langen Heilungsprozesses, den du erfolgreich gestartet hast.'
-        },
-        '1hour': {
-            title: '1 Stunde',
-            description: 'Körper beginnt, Nikotin abzubauen',
-            detailedInfo: 'Nach einer Stunde hat dein Körper bereits begonnen, das Nikotin aktiv abzubauen. Die Nikotinrezeptoren in deinem Gehirn beginnen sich zu normalisieren. Dein Körper startet den Entgiftungsprozess und die ersten positiven Veränderungen sind bereits in Gang gesetzt.'
-        },
-        '2hours': {
-            title: '2 Stunden',
-            description: 'Nikotinentzug kann beginnen, aber Körper erholt sich',
-            detailedInfo: 'Jetzt können erste Entzugserscheinungen auftreten - das ist ein gutes Zeichen! Es zeigt, dass dein Körper das Nikotin nicht mehr hat und sich daran gewöhnen muss. Gleichzeitig arbeitet dein Kreislaufsystem bereits effizienter. Deine peripheren Nervenenden beginnen, sich zu erholen.'
-        },
-        '8hours': {
-            title: '8 Stunden',
-            description: 'Sauerstoffgehalt im Blut normalisiert sich',
-            detailedInfo: 'Ein wichtiger Meilenstein! Der Sauerstoffgehalt in deinem Blut hat sich normalisiert und das gefährliche Kohlenmonoxid wird weiter abgebaut. Deine Organe werden jetzt besser mit Sauerstoff versorgt. Du wirst merken, dass Anstrengungen bereits etwas leichter fallen. Das Risiko für Herzprobleme beginnt zu sinken.'
-        },
-        '12hours': {
-            title: '12 Stunden',
-            description: 'Kohlenmonoxid-Spiegel im Blut sinkt auf normal',
-            detailedInfo: 'Großartig! Das giftige Kohlenmonoxid ist nun fast vollständig aus deinem Blut verschwunden. Dein Blut kann jetzt wieder optimal Sauerstoff transportieren. Deine Organe, besonders Herz und Gehirn, profitieren von der verbesserten Sauerstoffversorgung. Du atmest buchstäblich auf!'
-        },
-        '24hours': {
-            title: '24 Stunden',
-            description: 'Herzinfarktrisiko beginnt zu sinken',
-            detailedInfo: 'Ein ganzer Tag geschafft - dein Herzinfarktrisiko beginnt bereits zu sinken! Dein Herz-Kreislauf-System erholt sich merklich. Der Blutdruck stabilisiert sich weiter und dein Herz arbeitet effizienter. Die akute Belastung durch Rauchen ist vorbei. Dies ist ein bedeutender Schritt für deine langfristige Herzgesundheit.'
-        },
-        '2days': {
-            title: '2 Tage',
-            description: 'Geruchs- und Geschmackssinn verbessern sich stark',
-            detailedInfo: 'Die Nervenenden in Nase und Mund beginnen sich zu regenerieren. Du wirst Gerüche und Geschmäcker wieder intensiver wahrnehmen - Essen schmeckt besser, Düfte werden klarer. Die durch Rauchen abgestumpften Sinne erwachen wieder zum Leben. Viele Ex-Raucher berichten, dass dies einer der motivierendsten Effekte ist!'
-        },
-        '3days': {
-            title: '3 Tage',
-            description: 'Nikotin vollständig aus dem Körper, Atmung wird leichter',
-            detailedInfo: 'Meilenstein erreicht! Das Nikotin ist nun vollständig aus deinem Körper verschwunden. Die Bronchien beginnen sich zu entspannen und zu öffnen - das Atmen fällt merklich leichter. Deine Lungenkapazität verbessert sich bereits. Die körperliche Abhängigkeit ist auf ihrem Höhepunkt, aber ab jetzt wird es kontinuierlich besser. Du hast das Schlimmste geschafft!'
-        },
-        '5days': {
-            title: '5 Tage',
-            description: 'Körperliche Nikotinentzugssymptome lassen nach',
-            detailedInfo: 'Die intensivsten Entzugserscheinungen lassen nach. Dein Körper gewöhnt sich an das Leben ohne Nikotin. Die Dopamin-Rezeptoren in deinem Gehirn beginnen sich zu normalisieren. Viele berichten von einem Gefühl der Klarheit und mehr Energie. Der Hustenreiz kann zunehmen - das ist positiv, denn deine Lungen beginnen, sich zu reinigen.'
-        },
-        '1week': {
-            title: '1 Woche',
-            description: 'Bronchien beginnen sich zu erholen',
-            detailedInfo: 'Eine Woche rauchfrei - ein großer Erfolg! Deine Bronchien beginnen aktiv mit der Heilung. Die durch Rauchen verursachten Entzündungen gehen zurück. Du kannst tiefer durchatmen und hustest möglicherweise mehr - ein Zeichen dafür, dass deine Lungen den angesammelten Schleim abtransportieren. Dein Energielevel steigt merklich.'
-        },
-        '10days': {
-            title: '10 Tage',
-            description: 'Flimmerhärchen in der Lunge regenerieren sich',
-            detailedInfo: 'Die Flimmerhärchen (Zilien) in deinen Atemwegen, die durch Rauchen gelähmt waren, beginnen sich zu regenerieren. Sie können nun wieder ihre wichtige Funktion erfüllen: Schleim und Schadstoffe aus der Lunge zu transportieren. Dies ist ein entscheidender Schritt für deine Lungengesundheit und Infektabwehr.'
-        },
-        '2weeks': {
-            title: '2 Wochen',
-            description: 'Kreislauf und Lungenfunktion verbessern sich merklich',
-            detailedInfo: 'Zwei Wochen - dein Körper hat bereits enorme Fortschritte gemacht! Dein Kreislauf funktioniert deutlich besser, Treppen steigen fällt leichter. Die Lungenfunktion verbessert sich kontinuierlich. Sport wird zunehmend angenehmer. Viele Ex-Raucher berichten von besserem Schlaf und mehr Ausdauer im Alltag. Die psychische Abhängigkeit wird schwächer.'
-        },
-        '3weeks': {
-            title: '3 Wochen',
-            description: 'Körperliche Abhängigkeit ist überwunden',
-            detailedInfo: 'Ein wichtiger psychologischer und physischer Meilenstein! Die körperliche Nikotinabhängigkeit ist weitgehend überwunden. Dein Körper verlangt nicht mehr nach Nikotin. Die Herausforderung ist nun primär psychisch - Gewohnheiten und Trigger. Aber dein Körper ist frei! Die Dopamin-Produktion normalisiert sich. Du spürst mehr echte Lebensfreude.'
-        },
-        '1month': {
-            title: '1 Monat',
-            description: 'Lungenkapazität steigt um bis zu 30%',
-            detailedInfo: 'Ein ganzer Monat - fantastisch! Deine Lungenkapazität hat sich um bis zu 30% erhöht. Du kannst deutlich tiefer atmen und hast mehr Ausdauer. Die Flimmerhärchen in der Lunge arbeiten wieder effektiv und schützen dich besser vor Infektionen. Husten und Kurzatmigkeit haben merklich nachgelassen. Dein Immunsystem ist bereits stärker.'
-        },
-        '2months': {
-            title: '2 Monate',
-            description: 'Hautbild verbessert sich deutlich',
-            detailedInfo: 'Deine Haut erholt sich! Die Durchblutung der Haut hat sich normalisiert, was zu einem frischeren, gesünderen Aussehen führt. Falten können sich etwas glätten, der Teint wird ebenmäßiger. Die Hautalterung verlangsamt sich. Viele berichten von einem jugendlicheren Aussehen. Die Wundheilung verbessert sich ebenfalls deutlich.'
-        },
-        '3months': {
-            title: '3 Monate',
-            description: 'Lungenfunktion verbessert sich um bis zu 10%',
-            detailedInfo: 'Drei Monate rauchfrei - ein enormer Erfolg! Die Lungenfunktion hat sich um bis zu 10% verbessert und verbessert sich weiter. Husten und Kurzatmigkeit gehören zunehmend der Vergangenheit an. Das Infektionsrisiko ist gesunken. Körperliche Aktivitäten fallen deutlich leichter. Die psychische Abhängigkeit ist stark zurückgegangen. Du hast es wirklich geschafft!'
-        },
-        '4months': {
-            title: '4 Monate',
-            description: 'Immunsystem ist deutlich gestärkt',
-            detailedInfo: 'Dein Immunsystem arbeitet wieder auf einem höheren Niveau. Du wirst seltener krank und erholst dich schneller von Infektionen. Die weißen Blutkörperchen funktionieren wieder optimal. Deine allgemeine Widerstandskraft gegen Krankheiten ist deutlich gestiegen. Die Energieversorgung deiner Zellen hat sich normalisiert.'
-        },
-        '5months': {
-            title: '5 Monate',
-            description: 'Ausdauer und Belastbarkeit stark verbessert',
-            detailedInfo: 'Deine körperliche Leistungsfähigkeit ist auf einem neuen Level! Ausdauer und Belastbarkeit haben sich massiv verbessert. Sport macht wieder Spaß. Treppen sind kein Problem mehr. Dein Herz-Kreislauf-System arbeitet effizient. Die Sauerstoffaufnahme ist deutlich besser. Du fühlst dich fitter und vitaler als seit langem.'
-        },
-        '6months': {
-            title: '6 Monate',
-            description: 'Husten und Kurzatmigkeit lassen stark nach',
-            detailedInfo: 'Ein halbes Jahr rauchfrei - unglaublich! Der chronische Raucherhusten ist weitgehend verschwunden. Kurzatmigkeit gehört der Vergangenheit an. Deine Lungen haben einen Großteil ihrer Funktion zurückgewonnen. Die Flimmerhärchen arbeiten wieder normal und schützen dich effektiv. Das Infektionsrisiko für Atemwegserkrankungen ist deutlich gesunken. Du atmest frei!'
-        },
-        '9months': {
-            title: '9 Monate',
-            description: 'Flimmerhärchen vollständig regeneriert',
-            detailedInfo: 'Die Flimmerhärchen in deinen Atemwegen sind vollständig regeneriert! Sie können jetzt wieder ihre volle Schutzfunktion ausüben. Die Lunge kann Schleim und Partikel effektiv abtransportieren. Deine Anfälligkeit für Atemwegsinfekte ist auf dem Niveau von Nichtrauchern. Die Selbstreinigungskraft deiner Lungen ist wiederhergestellt. Ein medizinischer Meilenstein!'
-        },
-        '1year': {
-            title: '1 Jahr',
-            description: 'Herzinfarktrisiko ist halb so hoch wie bei Rauchern',
-            detailedInfo: 'Ein ganzes Jahr rauchfrei - du bist ein Champion! Dein Herzinfarktrisiko hat sich halbiert im Vergleich zu einem Raucher. Die Blutgefäße haben sich erholt, Verkalkungen gehen zurück. Dein Herz arbeitet effizienter und ist weniger belastet. Das Schlaganfallrisiko sinkt ebenfalls deutlich. Dies ist ein gewaltiger Schritt für deine langfristige Gesundheit und Lebenserwartung!'
-        },
-        '18months': {
-            title: '18 Monate',
-            description: 'Lungenfunktion nahezu normalisiert',
-            detailedInfo: 'Deine Lungenfunktion hat sich nahezu vollständig normalisiert! Die Leistungsfähigkeit deiner Lungen entspricht fast der eines Nichtrauchers. Strukturelle Schäden heilen weiter. Die Lungenbläschen (Alveolen) haben sich teilweise regeneriert. Deine Atemkapazität ist deutlich gestiegen. Sportliche Höchstleistungen sind wieder möglich.'
-        },
-        '2years': {
-            title: '2 Jahre',
-            description: 'Herz-Kreislauf-System erheblich erholt',
-            detailedInfo: 'Zwei Jahre rauchfrei - beeindruckend! Dein Herz-Kreislauf-System hat sich erheblich erholt. Die Gefäßwände sind elastischer, die Durchblutung ist optimal. Das Risiko für koronare Herzkrankheit sinkt kontinuierlich. Blutdruck und Puls haben sich dauerhaft normalisiert. Die Belastbarkeit deines Herzens hat sich deutlich verbessert. Deine Lebensqualität und -erwartung sind erheblich gestiegen.'
-        },
-        '3years': {
-            title: '3 Jahre',
-            description: 'Herzkrankheitsrisiko deutlich reduziert',
-            detailedInfo: 'Drei Jahre - ein großartiger Meilenstein! Dein Risiko für Herzkrankheiten hat sich dem eines Nichtrauchers stark angenähert. Die Koronararterien sind deutlich gesünder. Gefäßablagerungen (Arteriosklerose) werden abgebaut. Die Herzmuskelversorgung ist optimal. Das Risiko für Herzrhythmusstörungen ist gesunken. Dein Herz ist deutlich jünger geworden!'
-        },
-        '5years': {
-            title: '5 Jahre',
-            description: 'Schlaganfallrisiko wie bei Nichtrauchern',
-            detailedInfo: 'Fünf Jahre rauchfrei - eine unglaubliche Leistung! Dein Schlaganfallrisiko ist jetzt auf dem gleichen Niveau wie bei Menschen, die nie geraucht haben. Die Blutgefäße im Gehirn sind gesund. Das Risiko für Herzerkrankungen hat sich weiter deutlich reduziert. Auch das Risiko für verschiedene Krebsarten ist erheblich gesunken. Du hast dir Jahre zusätzliches Leben geschenkt!'
-        },
-        '10years': {
-            title: '10 Jahre',
-            description: 'Lungenkrebsrisiko halbiert sich',
-            detailedInfo: 'Zehn Jahre rauchfrei - du bist eine absolute Legende! Dein Lungenkrebsrisiko hat sich halbiert im Vergleich zu jemandem, der weitergeraucht hätte. Das Risiko für andere Krebsarten (Mund, Rachen, Speiseröhre, Bauchspeicheldrüse, Blase) ist ebenfalls deutlich gesunken. Deine Lungen haben sich maximal regeneriert. Die Lebenserwartung hat sich erheblich erhöht. Du hast eine beispiellose gesundheitliche Transformation vollzogen!'
-        },
-        '15years': {
-            title: '15 Jahre',
-            description: 'Herzerkrankungsrisiko wie bei Nichtrauchern',
-            detailedInfo: 'Fünfzehn Jahre rauchfrei - unvorstellbar großartig! Dein Risiko für koronare Herzkrankheiten entspricht nun dem eines lebenslangen Nichtrauchers. Dein Herz-Kreislauf-System ist vollständig erholt. Die durch Rauchen verursachten Schäden sind weitgehend rückgängig gemacht. Deine Gesundheit und Lebenserwartung haben sich dramatisch verbessert. Du bist ein leuchtendes Beispiel für die Kraft der Entscheidung!'
-        },
-        '20years': {
-            title: '20 Jahre',
-            description: 'Gesundheitsrisiken fast wie bei lebenslangen Nichtrauchern',
-            detailedInfo: 'Zwanzig Jahre rauchfrei - du hast Geschichte geschrieben! Deine gesundheitlichen Risiken sind jetzt nahezu identisch mit denen von Menschen, die niemals geraucht haben. Die meisten durch Rauchen verursachten Schäden sind vollständig geheilt. Dein Körper hat eine komplette Transformation durchlaufen. Du hast dir Jahrzehnte zusätzliches, gesundes Leben geschenkt. Dies ist der ultimative Triumph über die Sucht und ein Testament an menschliche Willenskraft und Regenerationsfähigkeit!'
-        }
-    },
-
     // Milestones Section
     milestonesSection: {
         title: 'Gesundheitsmeilensteine',
-        subtitle: 'Dein Körper erholt sich mit jedem Tag',
+        subtitle: 'Was nach dem Rauchstopp belegt ist, mit typischen Zeitspannen',
         happeningNow: 'Was passiert JETZT in deinem Körper',
         reached: 'Erreicht',
         inProgress: 'In Bearbeitung',
         upcoming: 'Kommend',
-        timeRemaining: 'Noch {time}'
+        timeRemaining: 'Noch {time}',
+        running: 'Läuft gerade',
+        source: 'Quelle'
     },
 
     // Happening Now
     happeningNow: {
-        justReached: 'Gerade erreicht!',
-        activePhase: 'Aktive Phase',
+        justReached: 'erreicht',
+        activePhase: 'läuft gerade',
         nextPhase: 'Nächste Phase ({title}) in {time}',
         allAchieved: 'Alle Gesundheitsmeilensteine erreicht!',
         lessThanOneDay: 'weniger als 1 Tag',
-        yearsAndMonths: '{years} Jahr(e) und {months} Monat(e)'
+        yearsAndMonths: '{years} Jahr(e) und {months} Monat(e)',
+        typicallyDone: 'Typischerweise abgeschlossen in {time}'
     },
 
     // Achievements (HTML data-i18n key)
-    achievements: {
-        title: 'Erfolge'
-    },
-
     // Achievements Section
     achievementsSection: {
         title: 'Deine Erfolge',
@@ -495,55 +320,16 @@ export default {
     statistics: {
         title: 'Deine Statistiken',
         healthScore: {
-            title: 'Health Score',
-            subtitle: 'Gewichteter Durchschnitt aus 5 Erholungsmetriken',
-            rating: {
-                excellent: 'Exzellent!',
-                veryGood: 'Sehr gut!',
-                good: 'Gut!',
-                progress: 'Fortschritt!',
-                started: 'Gestartet!'
-            },
-            message: {
-                excellent: 'Deine Gesundheit hat sich hervorragend erholt!',
-                veryGood: 'Du machst großartige Fortschritte!',
-                good: 'Dein Körper erholt sich stetig.',
-                progress: 'Die Erholung hat begonnen.',
-                started: 'Erste positive Veränderungen laufen.'
-            },
-            explanation: 'Gewichteter Durchschnitt aus 5 Erholungsmetriken, basierend auf WHO, JAMA und PMC-Studien.',
-            viewSources: 'Quellen einsehen',
-            components: {
-                cardiovascular: {
-                    label: 'Herz-Kreislauf',
-                    desc: 'Häufigste Todesursache bei Rauchern. 15 Jahre bis Nichtraucher-Niveau.'
-                },
-                lung: {
-                    label: 'Lungenfunktion',
-                    desc: 'COPD, Lungenkrebs. 10 Jahre bis volle Erholung.'
-                },
-                circulation: {
-                    label: 'Durchblutung',
-                    desc: 'Periphere Gefäße. Schnelle Erholung in 6 Monaten.'
-                },
-                risk: {
-                    label: 'Risikoreduktion',
-                    desc: 'Herzinfarkt, Schlaganfall, Krebs. Langfristiger Schutz.'
-                },
-                skin: {
-                    label: 'Hautgesundheit',
-                    desc: 'Sichtbarer Indikator für Regeneration. 9 Monate.'
-                }
-            }
+            viewSources: 'Quellen einsehen'
         },
         lotus: {
             title: '🪷 Deine Lotus',
-            subtitle: '– Gesundheitsscore',
-            outOf: 'von 100',
+            subtitle: '– wächst mit deinen Meilensteinen',
+            outOf: 'Meilensteine',
             preview: 'Wachstum ansehen',
             previewPlaying: 'Läuft...',
             stageFormat: '{name} (Stufe {current}/{total})',
-            nextStageAt: 'Bei {points} Punkten: {stage}',
+            nextStageAt: 'Nächste Stufe: {stage}',
             fullBloomReached: 'Deine Lotus hat ihre volle Schönheit erreicht',
             stages: {
                 seed: 'Samen',
@@ -567,63 +353,11 @@ export default {
                 fullBloom: 'Volle Blüte',
                 fullBloomDesc: 'Deine Lotus erstrahlt in voller Pracht!'
             },
-            nextStage: 'Bei {points} Punkten: {stage}'
+            nextStage: 'Nächste Stufe: {stage}',
+            explanation: 'Die Lotus wächst mit jeder belegten Veränderung in deinem Körper, die du erreicht hast. Sie ist eine Motivationshilfe und keine medizinische Messung.'
         },
         comparison: {
-            title: 'Vergleich',
-            header: {
-                milestone: 'Meilenstein',
-                average: 'Durchschnittlich schaffen es',
-                status: 'Dein Status'
-            },
-            milestones: {
-                '24h': '24 Stunden',
-                '3d': '3 Tage',
-                '1w': '1 Woche',
-                '2w': '2 Wochen',
-                '1m': '1 Monat',
-                '3m': '3 Monate',
-                '6m': '6 Monate',
-                '1y': '1 Jahr'
-            },
-            ofPeople: '% der Menschen',
-            achieved: 'Erreicht',
-            notYet: 'Noch nicht'
-        },
-        ageGroup: {
-            title: 'Altersgruppen-Vergleich',
-            youAreHere: 'Du bist hier!',
-            giveUpBefore: 'geben vorher auf',
-            failBefore: 'scheitern vorher',
-            giveUp: 'geben auf',
-            failWeek1: 'scheitern in Woche 1',
-            giveUp24h: 'geben in 24h auf',
-            stayStrong: 'bleiben dran',
-            '6m': {
-                title: 'Du bist eine absolute Ausnahme!',
-                text: 'In der Altersgruppe {ageGroup} schaffen nur <strong>1% der Menschen</strong> die ersten 6 Monate rauchfrei zu bleiben.',
-                highlight: 'Du gehörst zu den Top 1%!'
-            },
-            '3m': {
-                title: 'Du bist außergewöhnlich stark!',
-                text: 'In der Altersgruppe {ageGroup} schaffen nur <strong>2% der Menschen</strong> die ersten 3 Monate.',
-                highlight: 'Du gehörst zu den Top 2%!'
-            },
-            '1m': {
-                title: 'Beeindruckende Leistung!',
-                text: 'In der Altersgruppe {ageGroup} schaffen nur <strong>3% der Menschen</strong> den ersten Monat.',
-                highlight: 'Du gehörst zu den Top 3%!'
-            },
-            '1w': {
-                title: 'Großartig gemacht!',
-                text: 'In der Altersgruppe {ageGroup} schaffen nur <strong>5% der Menschen</strong> die erste Woche.',
-                highlight: 'Du gehörst zu den Top 5%!'
-            },
-            start: {
-                title: 'Starker Start!',
-                text: 'In der Altersgruppe {ageGroup} versuchen viele aufzuhören, aber die meisten geben in den ersten Tagen auf.',
-                highlight: 'Du hast bereits den wichtigsten Schritt gemacht!'
-            }
+            title: 'Rückfälle: was die Forschung weiß'
         },
         timeline: {
             title: 'Meilenstein-Timeline',
@@ -684,7 +418,6 @@ export default {
             savingsGoal: 'Dein Sparziel',
             timeNeeded: 'Benötigte Zeit'
         },
-        // Chart titles (HTML data-i18n keys)
         progressChart: {
             title: 'Fortschritt'
         },
@@ -695,10 +428,6 @@ export default {
         heatmap: {
             title: '🔥 Wann tritt Verlangen auf?',
             subtitle: 'Muster der letzten 30 Tage nach Wochentag und Uhrzeit'
-        },
-        // Age comparison (HTML uses ageComparison, locale has ageGroup)
-        ageComparison: {
-            title: '👥 Vergleich mit deiner Altersgruppe'
         }
     },
 
@@ -720,24 +449,23 @@ export default {
             breathing: 'Atmen',
             games: 'Spiele'
         },
-        // Tips section (HTML data-i18n keys)
         tips: {
             title: '💡 Tipps gegen akutes Verlangen',
             fiveMinRule: {
                 title: '5-Minuten-Regel',
-                text: 'Warte 5 Minuten. Das Verlangen wird von selbst schwächer!'
+                text: 'Schieb die Zigarette 5 Minuten auf. Verlangen kommt in Wellen und ebbt wieder ab.'
             },
             water: {
                 title: 'Wasser trinken',
-                text: 'Ein großes Glas Wasser trinken lenkt ab und hilft.'
+                text: 'Ein großes Glas Wasser trinken lenkt ab.'
             },
             walk: {
                 title: 'Kurzer Spaziergang',
-                text: 'Bewege dich 5-10 Minuten. Frische Luft hilft!'
+                text: 'Bewege dich 5 bis 15 Minuten. Das senkt in Studien das Verlangen.'
             },
             breathe: {
                 title: 'Tief durchatmen',
-                text: '10x tief ein- und ausatmen. Beruhigt sofort.'
+                text: 'Langsam und tief ein- und ausatmen. Das kann beruhigen.'
             },
             call: {
                 title: 'Jemanden anrufen',
@@ -748,49 +476,48 @@ export default {
                 text: 'Obst, Gemüse oder Kaugummi lenken den Mund ab.'
             }
         },
-        // Shocking facts (HTML data-i18n keys)
         shockingFacts: {
             title: '⚠️ Warum du aufgehört hast',
             intro: 'Diese Fakten erinnern dich daran, warum jede Zigarette ein Fehler wäre:',
             fact1: {
-                number: '170.000',
+                number: '131.000',
                 label: 'Tote pro Jahr in Deutschland',
-                detail: 'Jeder 7. Todesfall durch Rauchen'
+                detail: 'Jeder 7. Todesfall geht aufs Rauchen zurück (DKFZ 2025)'
             },
             fact2: {
-                number: '8 Mio.',
+                number: '> 7 Mio.',
                 label: 'Tote weltweit pro Jahr',
-                detail: 'Mehr als Alkohol, AIDS & Drogen zusammen'
+                detail: 'Darunter über 1,6 Mio. durch Passivrauchen (WHO 2026)'
             },
             fact3: {
                 number: '-10 Jahre',
                 label: 'Lebenserwartung',
-                detail: 'Raucher sterben im Schnitt 10 Jahre früher'
+                detail: 'Wer raucht, stirbt im Schnitt mindestens 10 Jahre früher (Jha 2013)'
             },
             fact4: {
-                number: '90%',
-                label: 'Lungenkrebs durch Rauchen',
-                detail: '7x höheres Risiko als Nichtraucher'
+                number: '86 %',
+                label: 'Lungenkrebs durch Rauchen (DE)',
+                detail: '15- bis 30-fach höheres Risiko als ohne Rauchen (CDC)'
             },
             fact5: {
-                number: '3x',
+                number: '2-4x',
                 label: 'Herzinfarktrisiko',
-                detail: 'Schlaganfallrisiko 2-3x höher'
+                detail: 'Auch das Schlaganfallrisiko ist 2- bis 4-fach erhöht (CDC)'
             },
             fact6: {
                 number: '88.000',
                 label: 'Neue Krebsfälle/Jahr (DE)',
-                detail: 'Nur durch Rauchen verursacht'
+                detail: 'Rund jeder 5. Krebsfall geht aufs Rauchen zurück (DKFZ 2025)'
             },
             fact7: {
-                number: '90%',
-                label: 'COPD-Patienten',
-                detail: 'Sind oder waren Raucher'
+                number: 'COPD',
+                label: 'Chronische Lungenkrankheit',
+                detail: 'Rauchen ist die wichtigste Ursache (DKFZ 2025)'
             },
             fact8: {
-                number: '17-22 Min',
+                number: '~20 Min',
                 label: 'Lebenszeit pro Zigarette',
-                detail: 'Jede Zigarette verkürzt dein Leben (Jackson 2025)'
+                detail: 'Statistisch pro Zigarette (Jackson et al. 2025)'
             },
             fact9: {
                 number: 'Raucherbein',
@@ -810,11 +537,10 @@ export default {
             fact12: {
                 number: 'Zahnverlust',
                 label: 'Zahnfleischerkrankungen',
-                detail: '2x höheres Risiko für Zahnausfall'
+                detail: 'Rauchen ist ein Hauptrisiko für Parodontitis'
             },
-            reminder: '<strong>Jedes Verlangen geht vorbei.</strong> Du bist stärker als die Sucht. Denk daran, warum du aufgehört hast!'
+            reminder: '<strong>Jedes Verlangen geht vorbei.</strong> Denk daran, warum du aufgehört hast.'
         },
-        // Overlay (HTML data-i18n keys)
         overlay: {
             close: 'Schließen',
             title: 'SOS Hilfe',
@@ -826,13 +552,15 @@ export default {
                 games: '🎮 Spiele'
             }
         },
-        // Exercise prompt section (HTML data-i18n keys)
         exercise: {
-            badge: 'Sofort-Hilfe',
-            source: 'Bewegung reduziert Verlangen sofort (12 Studien)'
+            badge: 'Bewegung',
+            source: 'Schon 5 bis 15 Minuten Bewegung senken in Studien das Verlangen (Taylor et al. 2007)'
         },
-        // Breathing exercises (HTML data-i18n keys)
         breathing: {
+            '478': {
+                name: '4-7-8 Technik',
+                detail: '4-7-8 | ~1,5 Min | Entspannung'
+            },
             title: 'Atemübungen',
             exerciseTitle: 'Atemübung',
             boxBreathing: 'Box Breathing',
@@ -842,19 +570,15 @@ export default {
             stop: 'Übung beenden',
             box: {
                 name: 'Box Breathing',
-                detail: '4-4-4-4 | ~2 Min | Fokus'
-            },
-            '478': {
-                name: '4-7-8 Technik',
-                detail: '4-7-8 | ~2.5 Min | Entspannung'
+                detail: '4-4-4-4 | ~1 Min | Fokus'
             },
             urgeSurfing: {
                 name: 'Urge Surfing',
-                detail: '~5 Min | Achtsamkeit | Evidenzbasiert'
+                detail: '~3 Min | Achtsamkeit'
             },
             pmr: {
                 name: 'Muskelentspannung',
-                detail: '~6 Min | Tiefenentspannung | Evidenzbasiert'
+                detail: '~3,5 Min | Entspannung'
             }
         },
         games: {
@@ -909,7 +633,7 @@ export default {
             fewMinutes: 'Nur noch ein paar Minuten. Das Verlangen wird schwächer!',
             wave: 'Lass das Verlangen wie eine Welle über dich hinwegziehen.',
             goal: 'Denk an dein Ziel: Ein gesünderes, freies Leben!',
-            water: 'Trink ein großes Glas Wasser - das hilft sofort.',
+            water: 'Trink ein großes Glas Wasser.',
             move: 'Bewege dich! Geh ein paar Schritte oder strecke dich.',
             focus: 'Konzentriere dich auf deinen Atem. Ein... Aus... Ein... Aus...',
             healing: 'Dein Körper heilt sich gerade. Jede Sekunde zählt!',
@@ -917,33 +641,26 @@ export default {
             stronger: 'Jedes überwundene Verlangen macht dich stärker!',
             roleModel: 'Du bist ein Vorbild für andere. Bleib stark!'
         },
-        // Exercise prompts - evidence: 12 studies show up to 50 min reduced cravings
-        // Source: https://smokefree.gov/challenges-when-quitting/cravings-triggers/fight-cravings-exercise
         exercise: {
-            // Quick exercises (10-30 seconds)
             squats: 'Mach jetzt 10 Kniebeugen!',
             pushups: '5 Liegestütze - auch gegen die Wand!',
             lunges: '10 Ausfallschritte - 5 pro Bein!',
             jumpingJacks: '15 Hampelmänner - los geht\'s!',
             calfRaises: '20 Wadenheben - auf die Zehenspitzen!',
-            // Movement (1-2 minutes)
             walkInPlace: '2 Minuten auf der Stelle gehen!',
             jogging: '1 Minute auf der Stelle joggen!',
             stairs: 'Lauf eine Treppe hoch und runter!',
             walkAround: 'Geh einmal um den Block - frische Luft hilft!',
             officeWalk: 'Steh auf und geh 2 Minuten durch den Raum!',
-            // Stretching
             stretchArms: 'Arme hoch strecken und 30 Sek. halten!',
             neckRolls: 'Kopf langsam kreisen - Nacken lockern!',
             shoulderRolls: 'Schultern 10x nach hinten kreisen!',
             tipToes: 'Auf Zehenspitzen stehen, 20 Sek. halten!',
             touchToes: 'Versuch deine Zehen zu berühren - 30 Sek.!',
-            // Chair/desk exercises
             chairSquats: 'Aufstehen, hinsetzen - 10x ohne Hände!',
             legLifts: 'Sitzend: Beine 10x anheben und strecken!',
             deskPushups: '5 Liegestütze gegen die Tischkante!',
             wallSit: '30 Sekunden Wandsitzen - hältst du durch?',
-            // Fun/dance
             dance: 'Tanz 1 Minute zu deinem Lieblingslied!',
             jumpToMusic: 'Spring 30 Sek. zur Musik - egal wie!',
             shakeItOff: 'Schüttel dich 30 Sek. komplett aus!'
@@ -956,8 +673,6 @@ export default {
             done: 'Geschafft!',
             completed: 'Übung abgeschlossen'
         },
-        // Urge Surfing - technique by Dr. Alan Marlatt, University of Washington
-        // Evidence: 26% reduction in smoking (https://pubmed.ncbi.nlm.nih.gov/20025372/)
         urgeSurfing: {
             notice: 'Nimm das Verlangen wahr',
             noticeDesc: 'Schließe die Augen. Erkenne an, dass du ein Verlangen hast.',
@@ -974,9 +689,8 @@ export default {
             reflect: 'Reflexion',
             reflectDesc: 'Du hast das Verlangen überstanden, ohne zu rauchen.',
             done: 'Welle überstanden!',
-            source: 'Technik nach Dr. Alan Marlatt, University of Washington'
+            source: 'Technik nach Bowen & Marlatt (2009): In der Studie rauchten Teilnehmende danach weniger, das Verlangen selbst sank nicht.'
         },
-        // Progressive Muscle Relaxation (PMR) - Evidence: RCT 2015 (https://pubmed.ncbi.nlm.nih.gov/25645166/)
         pmr: {
             intro: 'Progressive Muskelentspannung',
             introDesc: 'Setz dich bequem hin. Wir spannen nacheinander Muskeln an und entspannen sie wieder.',
@@ -1008,7 +722,7 @@ export default {
             fullBodyDesc: 'Spüre deinen entspannten Körper. Von Kopf bis Fuß.',
             relax: 'Entspannen',
             done: 'Tiefenentspannt!',
-            source: 'Basierend auf PMR nach Edmund Jacobson'
+            source: 'Progressive Muskelentspannung nach Jacobson. Zu Rauchverlangen gibt es nur eine kleine Pilotstudie.'
         },
         games: {
             points: 'Punkte',
@@ -1060,20 +774,7 @@ export default {
     // Shocking facts
     shockingFacts: {
         title: 'Wusstest du?',
-        facts: [
-            'Eine Zigarette enthält über 7.000 Chemikalien, davon mindestens 70 krebserregend.',
-            'Rauchen verkürzt das Leben im Schnitt um 10 Jahre.',
-            'Alle 6 Sekunden stirbt weltweit jemand an den Folgen des Rauchens.',
-            'Passivrauchen tötet jährlich über 600.000 Menschen weltweit.',
-            'Zigarettenfilter brauchen bis zu 15 Jahre, um sich zu zersetzen.',
-            'Raucher haben ein 25x höheres Lungenkrebsrisiko als Nichtraucher.',
-            'Eine Schachtel Zigaretten reduziert dein Leben um ca. 5 Stunden.',
-            'Tabakanbau verbraucht 22 Milliarden Tonnen Wasser pro Jahr.',
-            'Rauchen verursacht 90% aller Lungenkrebsfälle.',
-            'Ex-Raucher leben im Schnitt 10 Jahre länger als aktive Raucher.',
-            'Dein Herzinfarktrisiko sinkt bereits 24 Stunden nach der letzten Zigarette.',
-            'Nach 15 Jahren ist dein Risiko für Herzkrankheiten wie bei Nichtrauchern.'
-        ]
+        facts: ['Zigarettenrauch enthält über 7.000 Substanzen, rund 250 davon schädlich und über 90 krebserregend oder möglicherweise krebserregend (DKFZ 2025).', 'Wer raucht, verliert im Schnitt mindestens 10 Lebensjahre (Jha et al. 2013).', 'Tabak tötet weltweit jedes Jahr mehr als 7 Millionen Menschen (WHO 2026).', 'Passivrauchen tötet jährlich über 1,6 Millionen Nichtrauchende (WHO 2026).', 'Jedes Jahr landen weltweit rund 4,5 Billionen Zigarettenkippen in der Umwelt (WHO 2022).', 'Wer raucht, hat ein 15- bis 30-fach höheres Lungenkrebsrisiko als Nichtrauchende (CDC).', 'Eine Schachtel kostet statistisch rund 7 Stunden Lebenszeit (Jackson et al. 2025).', 'Der Tabakanbau verbraucht weltweit rund 22 Milliarden Tonnen Wasser pro Jahr (WHO 2022).', 'In Deutschland gehen rund 86 % der Lungenkrebsfälle aufs Rauchen zurück (DKFZ 2025).', 'Wer mit 25 bis 34 Jahren aufhört, gewinnt im Schnitt rund 10 Lebensjahre zurück (Jha et al. 2013).', 'Schon nach etwa 2 Wochen ohne Rauch verklumpen die Blutplättchen weniger (Morita et al. 2005).', '1 bis 2 Jahre nach dem Rauchstopp sinkt das Herzinfarktrisiko deutlich (US Surgeon General 2020).']
     },
 
     // Settings
@@ -1221,11 +922,11 @@ export default {
         saved: 'gespart',
         cigarettesAvoided: 'Zigaretten vermieden',
         lifeGained: 'Lebenszeit gewonnen',
-        lungHealth: 'Lungengesundheit',
         createdWith: 'Erstellt mit ByeByeSmoke',
         downloadSuccess: '🏆 Dein Erfolgs-Badge wurde heruntergeladen!\n\nDu kannst es jetzt als Profilbild, Wallpaper oder zum Teilen verwenden.',
         createTitle: 'Erfolgs-Badge erstellen',
-        createDesc: 'Erstelle ein Badge mit deinen Statistiken'
+        createDesc: 'Erstelle ein Badge mit deinen Statistiken',
+        healthMilestones: 'Gesundheits-Meilensteine'
     },
 
     // PDF Report
@@ -1239,7 +940,6 @@ export default {
         moneySaved: 'Geld gespart',
         cigarettesAvoided: 'Zigaretten vermieden',
         lifeGained: 'Lebenszeit gewonnen',
-        lungHealth: 'Lungengesundheit',
         timeSaved: 'Zeit gespart',
         co2Avoided: 'CO2 vermieden',
         environmentImpact: 'Umwelt-Impact',
@@ -1247,7 +947,8 @@ export default {
         liters: 'Liter',
         treesSaved: 'Bäume gerettet',
         footer: 'Erstellt mit ByeByeSmoke - byebyesmoke.de',
-        downloadSuccess: '📄 Dein PDF-Report wurde erstellt und heruntergeladen!'
+        downloadSuccess: '📄 Dein PDF-Report wurde erstellt und heruntergeladen!',
+        healthMilestones: 'Meilensteine'
     },
 
     // Heatmap
@@ -1388,16 +1089,6 @@ export default {
     },
 
     // Weekly summary
-    weeklySummary: {
-        title: 'Wochenrückblick',
-        thisWeek: 'Diese Woche',
-        daysSmokeFree: 'Tage rauchfrei',
-        moneySaved: 'gespart',
-        cigarettesAvoided: 'Zigaretten vermieden',
-        cravingsOvercome: 'Verlangen überwunden',
-        keepGoing: 'Weiter so!'
-    },
-
     // Footer
     footer: {
         madeWith: 'Mit Herz für deine Gesundheit',
@@ -1441,13 +1132,13 @@ export default {
 
     // Common
     common: {
+        loading: 'Laden...',
+        close: 'Schließen',
         yes: 'Ja',
         no: 'Nein',
         ok: 'OK',
         cancel: 'Abbrechen',
         save: 'Speichern',
-        close: 'Schließen',
-        loading: 'Laden...',
         error: 'Fehler',
         success: 'Erfolg',
         confirm: 'Bestätigen',
@@ -1458,6 +1149,21 @@ export default {
 
     // Auth
     auth: {
+        notLoggedIn: 'Nicht angemeldet',
+        registerFailed: 'Registrierung fehlgeschlagen',
+        usernameTaken: 'Benutzername bereits vergeben',
+        passwordWeak: 'Passwort zu schwach (mindestens 6 Zeichen)',
+        loginFailed: 'Login fehlgeschlagen',
+        invalidCredentials: 'Ungültiger Benutzername oder Passwort',
+        invalidUsername: 'Ungültiger Benutzername',
+        logoutFailed: 'Logout fehlgeschlagen',
+        userDataNotFound: 'Benutzerdaten nicht gefunden',
+        saveDataAction: 'Daten speichern',
+        deleteAccountAction: 'Account löschen',
+        deleteConfirm: 'Bist du sicher, dass du deinen Account löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden!',
+        deleteSuccess: 'Account erfolgreich gelöscht',
+        deleteReloginRequired: 'Bitte melde dich erneut an, um deinen Account zu löschen.',
+        deleteError: 'Fehler beim Löschen des Accounts: {message}',
         login: 'Anmelden',
         register: 'Registrieren',
         logout: 'Abmelden',
@@ -1475,244 +1181,420 @@ export default {
     // Milestones data
     milestonesData: {
         '20min': {
-            title: '20 Minuten',
-            description: 'Herzfrequenz und Blutdruck normalisieren sich',
-            detailedInfo: 'Bereits nach 20 Minuten beginnt dein Körper mit der Regeneration. Deine Herzfrequenz und dein Blutdruck sinken auf ein normaleres Niveau. Die Durchblutung in Händen und Füßen verbessert sich spürbar - sie werden wärmer. Dies ist der Beginn eines langen Heilungsprozesses, den du erfolgreich gestartet hast.'
-        },
-        '1hour': {
-            title: '1 Stunde',
-            description: 'Körper beginnt, Nikotin abzubauen',
-            detailedInfo: 'Nach einer Stunde hat dein Körper bereits begonnen, das Nikotin aktiv abzubauen. Die Nikotinrezeptoren in deinem Gehirn beginnen sich zu normalisieren. Dein Körper startet den Entgiftungsprozess und die ersten positiven Veränderungen sind bereits in Gang gesetzt.'
-        },
-        '2hours': {
-            title: '2 Stunden',
-            description: 'Nikotinentzug kann beginnen, aber Körper erholt sich',
-            detailedInfo: 'Jetzt können erste Entzugserscheinungen auftreten - das ist ein gutes Zeichen! Es zeigt, dass dein Körper das Nikotin nicht mehr hat und sich daran gewöhnen muss. Gleichzeitig arbeitet dein Kreislaufsystem bereits effizienter. Deine peripheren Nervenenden beginnen, sich zu erholen.'
-        },
-        '8hours': {
-            title: '8 Stunden',
-            description: 'Sauerstoffgehalt im Blut normalisiert sich',
-            detailedInfo: 'Ein wichtiger Meilenstein! Der Sauerstoffgehalt in deinem Blut hat sich normalisiert und das gefährliche Kohlenmonoxid wird weiter abgebaut. Deine Organe werden jetzt besser mit Sauerstoff versorgt. Du wirst merken, dass Anstrengungen bereits etwas leichter fallen. Das Risiko für Herzprobleme beginnt zu sinken.'
+            title: '20 bis 30 Minuten',
+            description: 'Die akute Wirkung der letzten Zigarette auf Puls und Blutdruck klingt ab',
+            detailedInfo: 'Jede Zigarette treibt Puls und Blutdruck kurzfristig nach oben und macht die Gefäße steifer. Diese akute Wirkung lässt innerhalb von etwa einer halben Stunde nach. Gemessen wurde das bei Raucherinnen und Rauchern direkt nach einer Zigarette, nicht über längere Zeit nach dem Rauchstopp.'
         },
         '12hours': {
-            title: '12 Stunden',
-            description: 'Kohlenmonoxid-Spiegel im Blut sinkt auf normal',
-            detailedInfo: 'Großartig! Das giftige Kohlenmonoxid ist nun fast vollständig aus deinem Blut verschwunden. Dein Blut kann jetzt wieder optimal Sauerstoff transportieren. Deine Organe, besonders Herz und Gehirn, profitieren von der verbesserten Sauerstoffversorgung. Du atmest buchstäblich auf!'
-        },
-        '24hours': {
-            title: '24 Stunden',
-            description: 'Herzinfarktrisiko beginnt zu sinken',
-            detailedInfo: 'Ein ganzer Tag geschafft - dein Herzinfarktrisiko beginnt bereits zu sinken! Dein Herz-Kreislauf-System erholt sich merklich. Der Blutdruck stabilisiert sich weiter und dein Herz arbeitet effizienter. Die akute Belastung durch Rauchen ist vorbei. Dies ist ein bedeutender Schritt für deine langfristige Herzgesundheit.'
-        },
-        '2days': {
-            title: '2 Tage',
-            description: 'Geruchs- und Geschmackssinn verbessern sich stark',
-            detailedInfo: 'Die Nervenenden in Nase und Mund beginnen sich zu regenerieren. Du wirst Gerüche und Geschmäcker wieder intensiver wahrnehmen - Essen schmeckt besser, Düfte werden klarer. Die durch Rauchen abgestumpften Sinne erwachen wieder zum Leben. Viele Ex-Raucher berichten, dass dies einer der motivierendsten Effekte ist!'
+            title: '8 bis 24 Stunden',
+            description: 'Kohlenmonoxid im Blut sinkt auf Nichtraucher-Niveau',
+            detailedInfo: 'Kohlenmonoxid aus dem Rauch blockiert den Sauerstofftransport im Blut. Im Wachzustand halbiert sich der Wert etwa alle 4 bis 5 Stunden, im Schlaf langsamer. Nach 8 bis 24 Stunden liegt er im Bereich von Nichtrauchenden.'
         },
         '3days': {
-            title: '3 Tage',
-            description: 'Nikotin vollständig aus dem Körper, Atmung wird leichter',
-            detailedInfo: 'Meilenstein erreicht! Das Nikotin ist nun vollständig aus deinem Körper verschwunden. Die Bronchien beginnen sich zu entspannen und zu öffnen - das Atmen fällt merklich leichter. Deine Lungenkapazität verbessert sich bereits. Die körperliche Abhängigkeit ist auf ihrem Höhepunkt, aber ab jetzt wird es kontinuierlich besser. Du hast das Schlimmste geschafft!'
-        },
-        '5days': {
-            title: '5 Tage',
-            description: 'Körperliche Nikotinentzugssymptome lassen nach',
-            detailedInfo: 'Die intensivsten Entzugserscheinungen lassen nach. Dein Körper gewöhnt sich an das Leben ohne Nikotin. Die Dopamin-Rezeptoren in deinem Gehirn beginnen sich zu normalisieren. Viele berichten von einem Gefühl der Klarheit und mehr Energie. Der Hustenreiz kann zunehmen - das ist positiv, denn deine Lungen beginnen, sich zu reinigen.'
+            title: '1 bis 3 Tage',
+            description: 'Nikotin ist aus dem Blut verschwunden',
+            detailedInfo: 'Nikotin hat eine Halbwertszeit von etwa 2 Stunden, sein Abbauprodukt Cotinin von etwa 16 Stunden. Nach 1 bis 3 Tagen ist beides weitgehend aus dem Blut verschwunden, im Urin ist Cotinin noch einige Tage nachweisbar. Das gilt nur ohne Nikotinersatz.'
         },
         '1week': {
             title: '1 Woche',
-            description: 'Bronchien beginnen sich zu erholen',
-            detailedInfo: 'Eine Woche rauchfrei - ein großer Erfolg! Deine Bronchien beginnen aktiv mit der Heilung. Die durch Rauchen verursachten Entzündungen gehen zurück. Du kannst tiefer durchatmen und hustest möglicherweise mehr - ein Zeichen dafür, dass deine Lungen den angesammelten Schleim abtransportieren. Dein Energielevel steigt merklich.'
+            description: 'Die härteste Phase des Entzugs ist geschafft',
+            detailedInfo: 'Entzugserscheinungen wie Reizbarkeit, Unruhe, Konzentrationsprobleme und schlechter Schlaf sind in der ersten Woche am stärksten. In dieser Zeit passieren auch die meisten Rückfälle. Danach wird es in der Regel leichter.'
         },
-        '10days': {
-            title: '10 Tage',
-            description: 'Flimmerhärchen in der Lunge regenerieren sich',
-            detailedInfo: 'Die Flimmerhärchen (Zilien) in deinen Atemwegen, die durch Rauchen gelähmt waren, beginnen sich zu regenerieren. Sie können nun wieder ihre wichtige Funktion erfüllen: Schleim und Schadstoffe aus der Lunge zu transportieren. Dies ist ein entscheidender Schritt für deine Lungengesundheit und Infektabwehr.'
+        withdrawal: {
+            title: '2 bis 4 Wochen',
+            description: 'Entzugserscheinungen klingen meist ab',
+            detailedInfo: 'Bei den meisten Menschen sind die Entzugserscheinungen nach 2 bis 4 Wochen weitgehend vorbei. Das ist von Mensch zu Mensch sehr unterschiedlich. Das Verlangen nach einer Zigarette wird seltener und schwächer, kann aber in gewohnten Situationen noch lange auftauchen.'
         },
-        '2weeks': {
-            title: '2 Wochen',
-            description: 'Kreislauf und Lungenfunktion verbessern sich merklich',
-            detailedInfo: 'Zwei Wochen - dein Körper hat bereits enorme Fortschritte gemacht! Dein Kreislauf funktioniert deutlich besser, Treppen steigen fällt leichter. Die Lungenfunktion verbessert sich kontinuierlich. Sport wird zunehmend angenehmer. Viele Ex-Raucher berichten von besserem Schlaf und mehr Ausdauer im Alltag. Die psychische Abhängigkeit wird schwächer.'
+        mood: {
+            title: 'Etwa 6 Wochen',
+            description: 'Angst und Stress sind meist geringer als beim Rauchen',
+            detailedInfo: 'Viele glauben, Rauchen entspanne. Studien zeigen das Gegenteil: Einige Wochen nach dem Rauchstopp sind Angst, Stress und depressive Stimmung im Schnitt etwas geringer als bei Menschen, die weiterrauchen. Der Effekt ist klein bis mittel.'
         },
-        '3weeks': {
-            title: '3 Wochen',
-            description: 'Körperliche Abhängigkeit ist überwunden',
-            detailedInfo: 'Ein wichtiger psychologischer und physischer Meilenstein! Die körperliche Nikotinabhängigkeit ist weitgehend überwunden. Dein Körper verlangt nicht mehr nach Nikotin. Die Herausforderung ist nun primär psychisch - Gewohnheiten und Trigger. Aber dein Körper ist frei! Die Dopamin-Produktion normalisiert sich. Du spürst mehr echte Lebensfreude.'
+        taste: {
+            title: '2 Wochen bis 2 Monate',
+            description: 'Der Geschmackssinn erholt sich schrittweise',
+            detailedInfo: 'In einer kleinen Studie war der Geschmackssinn nach 2 Wochen messbar besser. Verschiedene Bereiche der Zunge erholten sich über etwa 2 Monate. Für den Geruchssinn gibt es dazu kaum Daten.'
         },
-        '1month': {
-            title: '1 Monat',
-            description: 'Lungenkapazität steigt um bis zu 30%',
-            detailedInfo: 'Ein ganzer Monat - fantastisch! Deine Lungenkapazität hat sich um bis zu 30% erhöht. Du kannst deutlich tiefer atmen und hast mehr Ausdauer. Die Flimmerhärchen in der Lunge arbeiten wieder effektiv und schützen dich besser vor Infektionen. Husten und Kurzatmigkeit haben merklich nachgelassen. Dein Immunsystem ist bereits stärker.'
+        circulation: {
+            title: '2 bis 12 Wochen',
+            description: 'Kreislauf und Lungenfunktion verbessern sich',
+            detailedInfo: 'Schon nach etwa 2 Wochen verklumpen die Blutplättchen weniger und der oxidative Stress im Blut sinkt. Laut WHO verbessern sich in den ersten 2 bis 12 Wochen Durchblutung und Lungenfunktion. Wer wieder raucht, verliert diese Effekte schnell.'
         },
-        '2months': {
-            title: '2 Monate',
-            description: 'Hautbild verbessert sich deutlich',
-            detailedInfo: 'Deine Haut erholt sich! Die Durchblutung der Haut hat sich normalisiert, was zu einem frischeren, gesünderen Aussehen führt. Falten können sich etwas glätten, der Teint wird ebenmäßiger. Die Hautalterung verlangsamt sich. Viele berichten von einem jugendlicheren Aussehen. Die Wundheilung verbessert sich ebenfalls deutlich.'
+        receptors: {
+            title: '6 bis 12 Wochen',
+            description: 'Die Nikotinrezeptoren im Gehirn sind wieder auf Nichtraucher-Niveau',
+            detailedInfo: 'Rauchen vermehrt bestimmte Nikotin-Bindestellen im Gehirn. In einer kleinen Bildgebungsstudie waren sie nach einer Woche bis einem Monat noch erhöht und nach 6 bis 12 Wochen auf dem Niveau von Nichtrauchenden.'
         },
-        '3months': {
-            title: '3 Monate',
-            description: 'Lungenfunktion verbessert sich um bis zu 10%',
-            detailedInfo: 'Drei Monate rauchfrei - ein enormer Erfolg! Die Lungenfunktion hat sich um bis zu 10% verbessert und verbessert sich weiter. Husten und Kurzatmigkeit gehören zunehmend der Vergangenheit an. Das Infektionsrisiko ist gesunken. Körperliche Aktivitäten fallen deutlich leichter. Die psychische Abhängigkeit ist stark zurückgegangen. Du hast es wirklich geschafft!'
-        },
-        '4months': {
-            title: '4 Monate',
-            description: 'Immunsystem ist deutlich gestärkt',
-            detailedInfo: 'Dein Immunsystem arbeitet wieder auf einem höheren Niveau. Du wirst seltener krank und erholst dich schneller von Infektionen. Die weißen Blutkörperchen funktionieren wieder optimal. Deine allgemeine Widerstandskraft gegen Krankheiten ist deutlich gestiegen. Die Energieversorgung deiner Zellen hat sich normalisiert.'
-        },
-        '5months': {
-            title: '5 Monate',
-            description: 'Ausdauer und Belastbarkeit stark verbessert',
-            detailedInfo: 'Deine körperliche Leistungsfähigkeit ist auf einem neuen Level! Ausdauer und Belastbarkeit haben sich massiv verbessert. Sport macht wieder Spaß. Treppen sind kein Problem mehr. Dein Herz-Kreislauf-System arbeitet effizient. Die Sauerstoffaufnahme ist deutlich besser. Du fühlst dich fitter und vitaler als seit langem.'
-        },
-        '6months': {
-            title: '6 Monate',
-            description: 'Husten und Kurzatmigkeit lassen stark nach',
-            detailedInfo: 'Ein halbes Jahr rauchfrei - unglaublich! Der chronische Raucherhusten ist weitgehend verschwunden. Kurzatmigkeit gehört der Vergangenheit an. Deine Lungen haben einen Großteil ihrer Funktion zurückgewonnen. Die Flimmerhärchen arbeiten wieder normal und schützen dich effektiv. Das Infektionsrisiko für Atemwegserkrankungen ist deutlich gesunken. Du atmest frei!'
-        },
-        '9months': {
-            title: '9 Monate',
-            description: 'Flimmerhärchen vollständig regeneriert',
-            detailedInfo: 'Die Flimmerhärchen in deinen Atemwegen sind vollständig regeneriert! Sie können jetzt wieder ihre volle Schutzfunktion ausüben. Die Lunge kann Schleim und Partikel effektiv abtransportieren. Deine Anfälligkeit für Atemwegsinfekte ist auf dem Niveau von Nichtrauchern. Die Selbstreinigungskraft deiner Lungen ist wiederhergestellt. Ein medizinischer Meilenstein!'
+        cough: {
+            title: '1 bis 9 Monate',
+            description: 'Husten und Kurzatmigkeit nehmen ab',
+            detailedInfo: 'Husten, Auswurf und Kurzatmigkeit gehen bei den meisten zurück. In den ersten Wochen kann der Husten auch zunehmen, weil die Atemwege Schleim abtransportieren. Bei über 80 % der Menschen mit chronischem Husten war er nach einem Jahr verschwunden.'
         },
         '1year': {
             title: '1 Jahr',
-            description: 'Herzinfarktrisiko ist halb so hoch wie bei Rauchern',
-            detailedInfo: 'Ein ganzes Jahr rauchfrei - du bist ein Champion! Dein Herzinfarktrisiko hat sich halbiert im Vergleich zu einem Raucher. Die Blutgefäße haben sich erholt, Verkalkungen gehen zurück. Dein Herz arbeitet effizienter und ist weniger belastet. Das Schlaganfallrisiko sinkt ebenfalls deutlich. Dies ist ein gewaltiger Schritt für deine langfristige Gesundheit und Lebenserwartung!'
+            description: 'Die Lungenfunktion ist etwas besser, der weitere Abbau nur noch halb so schnell',
+            detailedInfo: 'Im ersten Jahr steigt die Lungenfunktion (FEV1) im Schnitt um etwa 2 %. Danach nimmt sie nur noch etwa halb so schnell ab wie bei Menschen, die weiterrauchen, also etwa so wie bei Nichtrauchenden. Schäden, die schon da sind, bilden sich nicht zurück.'
         },
-        '18months': {
-            title: '18 Monate',
-            description: 'Lungenfunktion nahezu normalisiert',
-            detailedInfo: 'Deine Lungenfunktion hat sich nahezu vollständig normalisiert! Die Leistungsfähigkeit deiner Lungen entspricht fast der eines Nichtrauchers. Strukturelle Schäden heilen weiter. Die Lungenbläschen (Alveolen) haben sich teilweise regeneriert. Deine Atemkapazität ist deutlich gestiegen. Sportliche Höchstleistungen sind wieder möglich.'
+        '1yearVessels': {
+            title: '1 Jahr',
+            description: 'Die Gefäßinnenwand arbeitet messbar besser',
+            detailedInfo: 'In einer großen Studie arbeitete die Innenwand der Blutgefäße ein Jahr nach dem Rauchstopp messbar besser, auch bei Menschen, die zugenommen hatten. Das ist ein früher Hinweis auf ein sinkendes Risiko für Herz-Kreislauf-Erkrankungen.'
         },
         '2years': {
-            title: '2 Jahre',
-            description: 'Herz-Kreislauf-System erheblich erholt',
-            detailedInfo: 'Zwei Jahre rauchfrei - beeindruckend! Dein Herz-Kreislauf-System hat sich erheblich erholt. Die Gefäßwände sind elastischer, die Durchblutung ist optimal. Das Risiko für koronare Herzkrankheit sinkt kontinuierlich. Blutdruck und Puls haben sich dauerhaft normalisiert. Die Belastbarkeit deines Herzens hat sich deutlich verbessert. Deine Lebensqualität und -erwartung sind erheblich gestiegen.'
-        },
-        '3years': {
-            title: '3 Jahre',
-            description: 'Herzkrankheitsrisiko deutlich reduziert',
-            detailedInfo: 'Drei Jahre - ein großartiger Meilenstein! Dein Risiko für Herzkrankheiten hat sich dem eines Nichtrauchers stark angenähert. Die Koronararterien sind deutlich gesünder. Gefäßablagerungen (Arteriosklerose) werden abgebaut. Die Herzmuskelversorgung ist optimal. Das Risiko für Herzrhythmusstörungen ist gesunken. Dein Herz ist deutlich jünger geworden!'
+            title: '1 bis 2 Jahre',
+            description: 'Das Herzinfarktrisiko sinkt deutlich',
+            detailedInfo: 'Ein bis zwei Jahre nach dem Rauchstopp ist das Risiko für einen Herzinfarkt deutlich niedriger als bei Menschen, die weiterrauchen. Die WHO spricht nach einem Jahr von einer Halbierung des Risikos für koronare Herzkrankheit, neuere Auswertungen sind vorsichtiger.'
         },
         '5years': {
-            title: '5 Jahre',
-            description: 'Schlaganfallrisiko wie bei Nichtrauchern',
-            detailedInfo: 'Fünf Jahre rauchfrei - eine unglaubliche Leistung! Dein Schlaganfallrisiko ist jetzt auf dem gleichen Niveau wie bei Menschen, die nie geraucht haben. Die Blutgefäße im Gehirn sind gesund. Das Risiko für Herzerkrankungen hat sich weiter deutlich reduziert. Auch das Risiko für verschiedene Krebsarten ist erheblich gesunken. Du hast dir Jahre zusätzliches Leben geschenkt!'
+            title: '3 bis 6 Jahre',
+            description: 'Das zusätzliche Risiko für koronare Herzkrankheit hat sich halbiert',
+            detailedInfo: 'Nach 3 bis 6 Jahren ist das durch Rauchen verursachte zusätzliche Risiko für koronare Herzkrankheit etwa halb so groß wie bei Menschen, die weiterrauchen. Im Vergleich zu Menschen, die nie geraucht haben, ist es noch erhöht.'
         },
         '10years': {
             title: '10 Jahre',
-            description: 'Lungenkrebsrisiko halbiert sich',
-            detailedInfo: 'Zehn Jahre rauchfrei - du bist eine absolute Legende! Dein Lungenkrebsrisiko hat sich halbiert im Vergleich zu jemandem, der weitergeraucht hätte. Das Risiko für andere Krebsarten (Mund, Rachen, Speiseröhre, Bauchspeicheldrüse, Blase) ist ebenfalls deutlich gesunken. Deine Lungen haben sich maximal regeneriert. Die Lebenserwartung hat sich erheblich erhöht. Du hast eine beispiellose gesundheitliche Transformation vollzogen!'
+            description: 'Das Lungenkrebsrisiko ist etwa halb so hoch wie bei Weiterrauchenden',
+            detailedInfo: 'Nach 10 Jahren ist das Lungenkrebsrisiko etwa halb so hoch wie bei Menschen, die weiterrauchen. Im Vergleich zu Menschen, die nie geraucht haben, bleibt es aber deutlich erhöht, besonders nach starkem Rauchen.'
+        },
+        stroke: {
+            title: '5 bis 15 Jahre',
+            description: 'Das Schlaganfallrisiko nähert sich dem von Nichtrauchenden',
+            detailedInfo: 'Das Schlaganfallrisiko sinkt nach dem Rauchstopp kontinuierlich. Je nach Studie und Menge, die geraucht wurde, liegt es nach 5 bis 15 Jahren etwa auf dem Niveau von Menschen, die nie geraucht haben.'
         },
         '15years': {
-            title: '15 Jahre',
-            description: 'Herzerkrankungsrisiko wie bei Nichtrauchern',
-            detailedInfo: 'Fünfzehn Jahre rauchfrei - unvorstellbar großartig! Dein Risiko für koronare Herzkrankheiten entspricht nun dem eines lebenslangen Nichtrauchers. Dein Herz-Kreislauf-System ist vollständig erholt. Die durch Rauchen verursachten Schäden sind weitgehend rückgängig gemacht. Deine Gesundheit und Lebenserwartung haben sich dramatisch verbessert. Du bist ein leuchtendes Beispiel für die Kraft der Entscheidung!'
+            title: '10 bis 15 Jahre',
+            description: 'Das Herz-Kreislauf-Risiko nähert sich dem von Nichtrauchenden',
+            detailedInfo: 'Wer wenig geraucht hat, erreicht nach etwa 10 bis 15 Jahren ungefähr das Herz-Kreislauf-Risiko von Menschen, die nie geraucht haben. Nach starkem Rauchen kann es 25 Jahre und länger leicht erhöht bleiben.'
         },
         '20years': {
             title: '20 Jahre',
-            description: 'Gesundheitsrisiken fast wie bei lebenslangen Nichtrauchern',
-            detailedInfo: 'Zwanzig Jahre rauchfrei - du hast Geschichte geschrieben! Deine gesundheitlichen Risiken sind jetzt nahezu identisch mit denen von Menschen, die niemals geraucht haben. Die meisten durch Rauchen verursachten Schäden sind vollständig geheilt. Dein Körper hat eine komplette Transformation durchlaufen. Du hast dir Jahrzehnte zusätzliches, gesundes Leben geschenkt. Dies ist der ultimative Triumph über die Sucht und ein Testament an menschliche Willenskraft und Regenerationsfähigkeit!'
+            description: 'Vom zusätzlichen Lungenkrebsrisiko ist nur noch etwa ein Fünftel übrig',
+            detailedInfo: 'Nach 20 Jahren ist vom zusätzlichen Lungenkrebsrisiko nur noch etwa ein Fünftel übrig. Ganz verschwindet es nie: Nach starkem Rauchen ist das Risiko auch nach 25 Jahren noch mehrfach höher als bei Menschen, die nie geraucht haben.'
         }
     },
 
     // Achievements data
     achievements: {
-        // Time-based
-        first_hour: { title: 'Erste Stunde', description: '60 Minuten stark!' },
-        first_day: { title: 'Erster Tag', description: '24 Stunden rauchfrei' },
-        two_days: { title: 'Zwei Tage', description: '48 Stunden geschafft' },
-        three_days: { title: 'Durchbruch', description: '3 Tage geschafft' },
-        five_days: { title: 'Fünf Tage', description: 'Fast eine Woche!' },
-        one_week: { title: 'Eine Woche', description: '7 Tage stark' },
-        ten_days: { title: 'Zehn Tage', description: 'Zweistellig!' },
-        two_weeks: { title: 'Zweite Woche', description: '14 Tage frei' },
-        three_weeks: { title: 'Drei Wochen', description: '21 Tage Power' },
-        one_month: { title: 'Ein Monat', description: '30 Tage Erfolg' },
-        forty_days: { title: 'Vierzig Tage', description: 'Fantastisch!' },
-        fifty_days: { title: 'Champion', description: '50 Tage durch' },
-        two_months: { title: 'Zwei Monate', description: '60 Tage stark' },
-        seventy_days: { title: 'Siebzig Tage', description: 'Unaufhaltbar!' },
-        three_months: { title: 'Drei Monate', description: '90 Tage Freiheit' },
-        hundred_days: { title: 'Hundert Tage', description: '100 Tage Freiheit' },
-        four_months: { title: 'Vier Monate', description: '120 Tage stark' },
-        five_months: { title: 'Fünf Monate', description: '150 Tage durch' },
-        six_months: { title: 'Halbjahr', description: '6 Monate stark' },
-        seven_months: { title: 'Sieben Monate', description: '210 Tage Erfolg' },
-        nine_months: { title: 'Neun Monate', description: '270 Tage frei' },
-        ten_months: { title: 'Zehn Monate', description: '300 Tage Power' },
-        one_year: { title: 'Ein Jahr', description: '365 Tage Erfolg' },
-        five_hundred: { title: 'Fünfhundert', description: '500 Tage Legende' },
-        two_years: { title: 'Zwei Jahre', description: '730 Tage frei' },
-        thousand: { title: 'Tausend Tage', description: 'Absolute Legende!' },
-        three_years: { title: 'Drei Jahre', description: '1095 Tage stark' },
-        five_years: { title: 'Fünf Jahre', description: '1825 Tage Meister' },
-        ten_years: { title: 'Zehn Jahre', description: 'Absolute Ikone!' },
-
-        // Money-based
-        save_50: { title: 'Erste 50€', description: '50€ gespart' },
-        save_100: { title: 'Hundert Euro', description: '100€ gespart' },
-        save_250: { title: 'Vierteljahresgehalt', description: '250€ gespart' },
-        save_500: { title: 'Sparer', description: '500€ gespart' },
-        save_750: { title: 'Dreiviertel', description: '750€ gespart' },
-        save_1000: { title: 'Geldmagnet', description: '1000€ gespart' },
-        save_1500: { title: 'Sparschwein', description: '1500€ gespart' },
-        save_2000: { title: 'Zweitausend', description: '2000€ gespart' },
-        save_3000: { title: 'Vermögensaufbau', description: '3000€ gespart' },
-        save_5000: { title: 'Fünftausend', description: '5000€ gespart' },
-        save_10000: { title: 'Zehntausend', description: '10000€ gespart!' },
-
-        // Cigarettes-based
-        cigs_10: { title: 'Erste Zehn', description: '10 nicht geraucht' },
-        cigs_50: { title: 'Fünfzig weg', description: '50 nicht geraucht' },
-        cigs_100: { title: 'Zähler', description: '100 nicht geraucht' },
-        cigs_250: { title: 'Viertelpack', description: '250 nicht geraucht' },
-        cigs_500: { title: 'Fünfhundert', description: '500 nicht geraucht' },
-        cigs_1000: { title: 'Meister', description: '1000 nicht geraucht' },
-        cigs_2000: { title: 'Zweitausend', description: '2000 nicht geraucht' },
-        cigs_5000: { title: 'Fünftausend', description: '5000 nicht geraucht' },
-        cigs_10000: { title: 'Zehntausend', description: '10000 nicht geraucht!' },
-
-        // Life hours
-        life_1h: { title: 'Erste Stunde', description: '1 Stunde Leben gewonnen' },
-        life_12h: { title: 'Halber Tag', description: '12 Stunden Leben gewonnen' },
-        life_24h: { title: 'Ein Tag Leben', description: '24 Stunden Leben gewonnen' },
-        life_48h: { title: 'Zwei Tage Leben', description: '48 Stunden Leben gewonnen' },
-        life_100h: { title: 'Hundert Stunden', description: '100 Stunden Leben gewonnen' },
-        life_1w: { title: 'Eine Woche Leben', description: '168 Stunden Leben gewonnen' },
-        life_500h: { title: 'Fünfhundert Stunden', description: '500 Stunden Leben gewonnen' },
-        life_1000h: { title: 'Tausend Stunden', description: '1000 Stunden Leben gewonnen' },
-
-        // Lung health
-        lung_5: { title: 'Erste Erholung', description: '5% Lungengesundheit' },
-        lung_10: { title: 'Atme auf', description: '10% Lungengesundheit' },
-        lung_25: { title: 'Viertel Weg', description: '25% Lungengesundheit' },
-        lung_50: { title: 'Halbzeit', description: '50% Lungengesundheit' },
-        lung_75: { title: 'Fast da', description: '75% Lungengesundheit' },
-        lung_90: { title: 'Bergluft', description: '90% Lungengesundheit' },
-
-        // Water saved
-        water_100: { title: 'Erste Tropfen', description: '100 Liter Wasser gespart' },
-        water_500: { title: 'Dusche gespart', description: '500 Liter Wasser gespart' },
-        water_1000: { title: 'Badewanne voll', description: '1000 Liter Wasser gespart' },
-        water_5000: { title: 'Kleiner Pool', description: '5000 Liter Wasser gespart' },
-        water_10000: { title: 'Wasserheld', description: '10000 Liter Wasser gespart' },
-
-        // CO2
-        co2_1: { title: 'Grüner Start', description: '1 kg CO₂ vermieden' },
-        co2_5: { title: 'Baumpfleger', description: '5 kg CO₂ vermieden' },
-        co2_10: { title: 'Waldfreund', description: '10 kg CO₂ vermieden' },
-        co2_25: { title: 'Naturschützer', description: '25 kg CO₂ vermieden' },
-        co2_50: { title: 'Klimaheld', description: '50 kg CO₂ vermieden' },
-        co2_100: { title: 'Erdbewahrer', description: '100 kg CO₂ vermieden' },
-
-        // Time saved
-        time_10h: { title: 'Zehn Stunden', description: '10 Stunden Zeit gespart' },
-        time_24h: { title: 'Ein Tag Zeit', description: '24 Stunden Zeit gespart' },
-        time_50h: { title: 'Fünfzig Stunden', description: '50 Stunden Zeit gespart' },
-        time_100h: { title: 'Hundert Stunden', description: '100 Stunden Zeit gespart' },
-        time_168h: { title: 'Eine Woche Zeit', description: '168 Stunden Zeit gespart' },
-        time_500h: { title: 'Fünfhundert Stunden', description: '500 Stunden Zeit gespart' }
+        title: 'Erfolge',
+        first_hour: {
+            title: 'Erste Stunde',
+            description: '60 Minuten stark!'
+        },
+        first_day: {
+            title: 'Erster Tag',
+            description: '24 Stunden rauchfrei'
+        },
+        two_days: {
+            title: 'Zwei Tage',
+            description: '48 Stunden geschafft'
+        },
+        three_days: {
+            title: 'Durchbruch',
+            description: '3 Tage geschafft'
+        },
+        five_days: {
+            title: 'Fünf Tage',
+            description: 'Fast eine Woche!'
+        },
+        one_week: {
+            title: 'Eine Woche',
+            description: '7 Tage stark'
+        },
+        ten_days: {
+            title: 'Zehn Tage',
+            description: 'Zweistellig!'
+        },
+        two_weeks: {
+            title: 'Zweite Woche',
+            description: '14 Tage frei'
+        },
+        three_weeks: {
+            title: 'Drei Wochen',
+            description: '21 Tage Power'
+        },
+        one_month: {
+            title: 'Ein Monat',
+            description: '30 Tage Erfolg'
+        },
+        forty_days: {
+            title: 'Vierzig Tage',
+            description: 'Fantastisch!'
+        },
+        fifty_days: {
+            title: 'Champion',
+            description: '50 Tage durch'
+        },
+        two_months: {
+            title: 'Zwei Monate',
+            description: '60 Tage stark'
+        },
+        seventy_days: {
+            title: 'Siebzig Tage',
+            description: 'Unaufhaltbar!'
+        },
+        three_months: {
+            title: 'Drei Monate',
+            description: '90 Tage Freiheit'
+        },
+        hundred_days: {
+            title: 'Hundert Tage',
+            description: '100 Tage Freiheit'
+        },
+        four_months: {
+            title: 'Vier Monate',
+            description: '120 Tage stark'
+        },
+        five_months: {
+            title: 'Fünf Monate',
+            description: '150 Tage durch'
+        },
+        six_months: {
+            title: 'Halbjahr',
+            description: '6 Monate stark'
+        },
+        seven_months: {
+            title: 'Sieben Monate',
+            description: '210 Tage Erfolg'
+        },
+        nine_months: {
+            title: 'Neun Monate',
+            description: '270 Tage frei'
+        },
+        ten_months: {
+            title: 'Zehn Monate',
+            description: '300 Tage Power'
+        },
+        one_year: {
+            title: 'Ein Jahr',
+            description: '365 Tage Erfolg'
+        },
+        five_hundred: {
+            title: 'Fünfhundert',
+            description: '500 Tage Legende'
+        },
+        two_years: {
+            title: 'Zwei Jahre',
+            description: '730 Tage frei'
+        },
+        thousand: {
+            title: 'Tausend Tage',
+            description: 'Absolute Legende!'
+        },
+        three_years: {
+            title: 'Drei Jahre',
+            description: '1095 Tage stark'
+        },
+        five_years: {
+            title: 'Fünf Jahre',
+            description: '1825 Tage Meister'
+        },
+        ten_years: {
+            title: 'Zehn Jahre',
+            description: 'Absolute Ikone!'
+        },
+        save_50: {
+            title: 'Erste 50€',
+            description: '50€ gespart'
+        },
+        save_100: {
+            title: 'Hundert Euro',
+            description: '100€ gespart'
+        },
+        save_250: {
+            title: 'Vierteljahresgehalt',
+            description: '250€ gespart'
+        },
+        save_500: {
+            title: 'Sparer',
+            description: '500€ gespart'
+        },
+        save_750: {
+            title: 'Dreiviertel',
+            description: '750€ gespart'
+        },
+        save_1000: {
+            title: 'Geldmagnet',
+            description: '1000€ gespart'
+        },
+        save_1500: {
+            title: 'Sparschwein',
+            description: '1500€ gespart'
+        },
+        save_2000: {
+            title: 'Zweitausend',
+            description: '2000€ gespart'
+        },
+        save_3000: {
+            title: 'Vermögensaufbau',
+            description: '3000€ gespart'
+        },
+        save_5000: {
+            title: 'Fünftausend',
+            description: '5000€ gespart'
+        },
+        save_10000: {
+            title: 'Zehntausend',
+            description: '10000€ gespart!'
+        },
+        cigs_10: {
+            title: 'Erste Zehn',
+            description: '10 nicht geraucht'
+        },
+        cigs_50: {
+            title: 'Fünfzig weg',
+            description: '50 nicht geraucht'
+        },
+        cigs_100: {
+            title: 'Zähler',
+            description: '100 nicht geraucht'
+        },
+        cigs_250: {
+            title: 'Viertelpack',
+            description: '250 nicht geraucht'
+        },
+        cigs_500: {
+            title: 'Fünfhundert',
+            description: '500 nicht geraucht'
+        },
+        cigs_1000: {
+            title: 'Meister',
+            description: '1000 nicht geraucht'
+        },
+        cigs_2000: {
+            title: 'Zweitausend',
+            description: '2000 nicht geraucht'
+        },
+        cigs_5000: {
+            title: 'Fünftausend',
+            description: '5000 nicht geraucht'
+        },
+        cigs_10000: {
+            title: 'Zehntausend',
+            description: '10000 nicht geraucht!'
+        },
+        life_1h: {
+            title: 'Erste Stunde',
+            description: '1 Stunde Leben gewonnen'
+        },
+        life_12h: {
+            title: 'Halber Tag',
+            description: '12 Stunden Leben gewonnen'
+        },
+        life_24h: {
+            title: 'Ein Tag Leben',
+            description: '24 Stunden Leben gewonnen'
+        },
+        life_48h: {
+            title: 'Zwei Tage Leben',
+            description: '48 Stunden Leben gewonnen'
+        },
+        life_100h: {
+            title: 'Hundert Stunden',
+            description: '100 Stunden Leben gewonnen'
+        },
+        life_1w: {
+            title: 'Eine Woche Leben',
+            description: '168 Stunden Leben gewonnen'
+        },
+        life_500h: {
+            title: 'Fünfhundert Stunden',
+            description: '500 Stunden Leben gewonnen'
+        },
+        life_1000h: {
+            title: 'Tausend Stunden',
+            description: '1000 Stunden Leben gewonnen'
+        },
+        water_100: {
+            title: 'Erste Tropfen',
+            description: '100 Liter Wasser gespart'
+        },
+        water_500: {
+            title: 'Dusche gespart',
+            description: '500 Liter Wasser gespart'
+        },
+        water_1000: {
+            title: 'Badewanne voll',
+            description: '1000 Liter Wasser gespart'
+        },
+        water_5000: {
+            title: 'Kleiner Pool',
+            description: '5000 Liter Wasser gespart'
+        },
+        water_10000: {
+            title: 'Wasserheld',
+            description: '10000 Liter Wasser gespart'
+        },
+        co2_1: {
+            title: 'Grüner Start',
+            description: '1 kg CO₂ vermieden'
+        },
+        co2_5: {
+            title: 'Baumpfleger',
+            description: '5 kg CO₂ vermieden'
+        },
+        co2_10: {
+            title: 'Waldfreund',
+            description: '10 kg CO₂ vermieden'
+        },
+        co2_25: {
+            title: 'Naturschützer',
+            description: '25 kg CO₂ vermieden'
+        },
+        co2_50: {
+            title: 'Klimaheld',
+            description: '50 kg CO₂ vermieden'
+        },
+        co2_100: {
+            title: 'Erdbewahrer',
+            description: '100 kg CO₂ vermieden'
+        },
+        time_10h: {
+            title: 'Zehn Stunden',
+            description: '10 Stunden Zeit gespart'
+        },
+        time_24h: {
+            title: 'Ein Tag Zeit',
+            description: '24 Stunden Zeit gespart'
+        },
+        time_50h: {
+            title: 'Fünfzig Stunden',
+            description: '50 Stunden Zeit gespart'
+        },
+        time_100h: {
+            title: 'Hundert Stunden',
+            description: '100 Stunden Zeit gespart'
+        },
+        time_168h: {
+            title: 'Eine Woche Zeit',
+            description: '168 Stunden Zeit gespart'
+        },
+        time_500h: {
+            title: 'Fünfhundert Stunden',
+            description: '500 Stunden Zeit gespart'
+        },
+        health_1: {
+            title: 'Erste Veränderung',
+            description: '1 Gesundheits-Meilenstein erreicht'
+        },
+        health_3: {
+            title: 'Durchatmen',
+            description: '3 Gesundheits-Meilensteine erreicht'
+        },
+        health_5: {
+            title: 'Spürbar',
+            description: '5 Gesundheits-Meilensteine erreicht'
+        },
+        health_8: {
+            title: 'Auf gutem Weg',
+            description: '8 Gesundheits-Meilensteine erreicht'
+        },
+        health_11: {
+            title: 'Langer Atem',
+            description: '11 Gesundheits-Meilensteine erreicht'
+        },
+        health_14: {
+            title: 'Bergluft',
+            description: '14 Gesundheits-Meilensteine erreicht'
+        }
     },
 
     // Motivations
@@ -1734,23 +1616,12 @@ export default {
         "Jeder rauchfreie Atemzug ist ein Geschenk an dich selbst."
     ],
 
-    // Quit statistics
-    quitStatistics: {
-        day1: '85% geben in den ersten 24 Stunden auf',
-        day3: '90% schaffen nicht die ersten 3 Tage',
-        week1: '95% scheitern in der ersten Woche',
-        month1: '97% geben im ersten Monat auf',
-        month3: 'Nur 2% schaffen 3 Monate',
-        month6: 'Nur 1% erreichen 6 Monate',
-        year1: 'Du gehörst zu den Top 0.5%!'
-    },
-
     // Landing page
     landing: {
         hero: {
             title: 'Werde rauchfrei.',
             titleHighlight: 'Für immer.',
-            subtitle: 'Die kostenlose App, die dich beim Aufhören begleitet. Wissenschaftlich fundiert, ohne Werbung, ohne versteckte Kosten.',
+            subtitle: 'Die kostenlose App, die dich beim Aufhören begleitet. Mit Quellenangaben, ohne Werbung, ohne versteckte Kosten.',
             cta: 'Jetzt starten',
             demo: 'Oder erst mal testen'
         },
@@ -1890,9 +1761,14 @@ export default {
     // Weekly Summary
     weeklySummary: {
         title: 'Dein Wochenrückblick',
+        thisWeek: 'Diese Woche',
+        daysSmokeFree: 'Tage rauchfrei',
+        moneySaved: 'gespart',
+        cigarettesAvoided: 'Zigaretten vermieden',
+        cravingsOvercome: 'Cravings überwunden',
+        keepGoing: 'Weiter so!',
         saved: 'gespart',
         avoided: 'Zigaretten vermieden',
-        cravingsOvercome: 'Cravings überwunden',
         totalDays: 'Tage rauchfrei insgesamt',
         message: 'Weiter so - du machst das großartig!',
         button: 'Alles klar!'
@@ -1915,6 +1791,12 @@ export default {
 
     // Breathing Exercises
     breathingExercises: {
+        '478': {
+            name: '4-7-8 Technik',
+            description: 'Beruhigende Atmung für Entspannung',
+            totalTime: '~1,5 Minuten',
+            benefits: 'Kann beim Entspannen helfen'
+        },
         inhale: 'Einatmen',
         exhale: 'Ausatmen',
         hold: 'Halten',
@@ -1923,14 +1805,8 @@ export default {
         completed: 'Du hast die Übung abgeschlossen',
         box: {
             description: 'Gleichmäßige Atmung für Balance und Fokus',
-            totalTime: '~2 Minuten',
-            benefits: 'Reduziert Stress, verbessert Konzentration'
-        },
-        '478': {
-            name: '4-7-8 Technik',
-            description: 'Beruhigende Atmung für Entspannung',
-            totalTime: '~2.5 Minuten',
-            benefits: 'Hilft beim Einschlafen, reduziert Angst'
+            totalTime: '~1 Minute',
+            benefits: 'Kann beruhigen und beim Fokussieren helfen'
         }
     },
 

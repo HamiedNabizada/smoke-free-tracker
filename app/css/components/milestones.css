@@ -37,6 +37,19 @@
     opacity: 0.5;
 }
 
+.milestone.running {
+    border-left: 4px solid #11998e;
+}
+
+.milestone-source {
+    font-size: 0.85em;
+    opacity: 0.8;
+}
+
+.milestone-source a {
+    color: inherit;
+}
+
 .milestone-header {
     display: flex;
     align-items: center;

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { motivations, quitStatistics, getDailyMotivation } from '../app/js/data/motivations.js';
+import { motivations, getDailyMotivation } from '../app/js/data/motivations.js';
 
 describe('Motivations Data', () => {
   it('should have at least 10 motivation texts', () => {
@@ -28,41 +28,6 @@ describe('Motivations Data', () => {
       const motivationLower = motivation.toLowerCase();
       const hasPositiveWord = positiveWords.some(word => motivationLower.includes(word));
       expect(hasPositiveWord).toBe(true);
-    });
-  });
-});
-
-describe('Quit Statistics', () => {
-  it('should have statistics for key milestones', () => {
-    expect(quitStatistics[1]).toBeDefined();   // Day 1
-    expect(quitStatistics[3]).toBeDefined();   // Day 3
-    expect(quitStatistics[7]).toBeDefined();   // Week 1
-    expect(quitStatistics[30]).toBeDefined();  // Month 1
-    expect(quitStatistics[90]).toBeDefined();  // 3 Months
-    expect(quitStatistics[180]).toBeDefined(); // 6 Months
-    expect(quitStatistics[365]).toBeDefined(); // 1 Year
-  });
-
-  it('should have increasing fail rates over time', () => {
-    const milestones = [1, 3, 7, 30, 90, 180, 365];
-
-    for (let i = 1; i < milestones.length; i++) {
-      expect(quitStatistics[milestones[i]].failRate)
-        .toBeGreaterThanOrEqual(quitStatistics[milestones[i-1]].failRate);
-    }
-  });
-
-  it('should have valid fail rate percentages', () => {
-    Object.values(quitStatistics).forEach(stat => {
-      expect(stat.failRate).toBeGreaterThanOrEqual(0);
-      expect(stat.failRate).toBeLessThanOrEqual(100);
-    });
-  });
-
-  it('should have messages for all statistics', () => {
-    Object.values(quitStatistics).forEach(stat => {
-      expect(stat.message).toBeDefined();
-      expect(stat.message.length).toBeGreaterThan(10);
     });
   });
 });
@@ -115,24 +80,5 @@ describe('getDailyMotivation', () => {
 
     // Should use all motivations at least once
     expect(usedMotivations.size).toBe(motivations.length);
-  });
-});
-
-describe('Statistics Accuracy', () => {
-  it('should show user is in top percentage after milestones', () => {
-    // After 1 year, user is in top 0.5%
-    expect(quitStatistics[365].failRate).toBe(99.5);
-
-    // After 6 months, user is in top 1%
-    expect(quitStatistics[180].failRate).toBe(99);
-
-    // After 3 months, user is in top 2%
-    expect(quitStatistics[90].failRate).toBe(98);
-  });
-
-  it('should have realistic early day statistics', () => {
-    // Most people fail in first few days - 85-95%
-    expect(quitStatistics[1].failRate).toBeGreaterThanOrEqual(80);
-    expect(quitStatistics[7].failRate).toBeGreaterThanOrEqual(90);
   });
 });

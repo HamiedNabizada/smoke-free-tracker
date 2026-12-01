@@ -7,7 +7,7 @@ function calculateGoalByDays(targetDays, userData) {
   const pricePerCigarette = userData.pricePerPack / userData.cigarettesPerPack;
   const cigarettesAvoided = Math.floor(targetDays * userData.cigarettesPerDay);
   const moneySaved = cigarettesAvoided * pricePerCigarette;
-  const lifeGainedMinutes = cigarettesAvoided * 11;
+  const lifeGainedMinutes = cigarettesAvoided * 20;
   const lifeGainedDays = lifeGainedMinutes / (60 * 24);
 
   return {
@@ -21,7 +21,7 @@ function calculateGoalByMoney(targetMoney, userData) {
   const pricePerCigarette = userData.pricePerPack / userData.cigarettesPerPack;
   const cigarettesNeeded = targetMoney / pricePerCigarette;
   const daysNeeded = cigarettesNeeded / userData.cigarettesPerDay;
-  const lifeGainedMinutes = cigarettesNeeded * 11;
+  const lifeGainedMinutes = cigarettesNeeded * 20;
   const lifeGainedDays = lifeGainedMinutes / (60 * 24);
 
   return {
@@ -56,8 +56,8 @@ describe('Goal Calculator - Days Mode', () => {
 
   it('should calculate life gained correctly', () => {
     const result = calculateGoalByDays(10, userData);
-    // 200 cigarettes * 11 min = 2200 min = 1.527 days
-    expect(result.lifeDays).toBeCloseTo(1.527, 2);
+    // 200 cigarettes * 20 min = 4000 min = 2.778 days
+    expect(result.lifeDays).toBeCloseTo(2.778, 2);
   });
 
   it('should handle 30 days goal', () => {
@@ -107,8 +107,8 @@ describe('Goal Calculator - Money Mode', () => {
 
   it('should calculate life gained correctly', () => {
     const result = calculateGoalByMoney(100, userData);
-    // 200 * 11 min = 2200 min = 1.527 days
-    expect(result.lifeDays).toBeCloseTo(1.527, 2);
+    // 200 * 20 min = 4000 min = 2.778 days
+    expect(result.lifeDays).toBeCloseTo(2.778, 2);
   });
 
   it('should handle 1000€ goal', () => {

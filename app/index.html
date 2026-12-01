@@ -93,8 +93,8 @@
 
                 <!-- Health Avatar -->
                 <div class="card health-avatar-card">
-                    <h2 data-i18n="dashboard.healthAvatar.title">🫁 Dein Körper erholt sich</h2>
-                    <p class="health-avatar-subtitle" data-i18n="dashboard.healthAvatar.subtitle">Sieh live, wie sich dein Körper regeneriert!</p>
+                    <h2 data-i18n="dashboard.healthAvatar.title">🫁 Was sich in deinem Körper tut</h2>
+                    <p class="health-avatar-subtitle" data-i18n="dashboard.healthAvatar.subtitle">Welche belegten Veränderungen schon eingetreten sind</p>
 
                     <div class="health-avatar-container">
                         <!-- Tooltip -->
@@ -182,9 +182,9 @@
                             </div>
 
                             <div class="health-stat-item" data-organ="skin">
-                                <div class="health-stat-icon">✨</div>
+                                <div class="health-stat-icon">🧠</div>
                                 <div class="health-stat-content">
-                                    <div class="health-stat-label" data-i18n="dashboard.healthAvatar.skin">Haut</div>
+                                    <div class="health-stat-label" data-i18n="dashboard.healthAvatar.mind">Kopf & Sinne</div>
                                     <div class="health-stat-bar">
                                         <div class="health-stat-fill" id="skinRegenBar"></div>
                                     </div>
@@ -288,31 +288,31 @@
                     <div class="stat-icon">⏳</div>
                     <div class="stat-value" id="lifeGained">0</div>
                     <div class="stat-label" data-i18n="dashboard.stats.lifeGained">Lebenszeit gewonnen</div>
-                    <div class="stat-info" data-i18n="dashboard.stats.lifeGainedInfo">17-22 Min pro Zigarette (Jackson 2025)</div>
+                    <div class="stat-info" data-i18n="dashboard.stats.lifeGainedInfo">Statistisch ~20 Min. pro Zigarette (Jackson 2025)</div>
                 </div>
                 <div class="stat-card danger">
                     <div class="stat-icon">☠️</div>
                     <div class="stat-value" id="toxinsAvoided">0 g</div>
-                    <div class="stat-label" data-i18n="dashboard.stats.toxinsAvoided">Schadstoffe vermieden</div>
-                    <div class="stat-info" data-i18n="dashboard.stats.toxinsAvoidedInfo">Nikotin, Teer & Co.</div>
+                    <div class="stat-label" data-i18n="dashboard.stats.toxinsAvoided">Teer & Nikotin vermieden</div>
+                    <div class="stat-info" data-i18n="dashboard.stats.toxinsAvoidedInfo">Rechnerisch, nach EU-Höchstwerten je Zigarette</div>
                 </div>
                 <div class="stat-card health">
-                    <div class="stat-icon" id="lungIcon">🫁</div>
-                    <div class="stat-value" id="lungHealth">0%</div>
-                    <div class="stat-label" data-i18n="dashboard.stats.lungHealth">Lungengesundheit</div>
-                    <div class="stat-info" data-i18n="dashboard.stats.lungHealthInfo">Regeneration über 10 Jahre</div>
+                    <div class="stat-icon">🫁</div>
+                    <div class="stat-value" id="milestonesReached">0</div>
+                    <div class="stat-label" data-i18n="dashboard.stats.milestonesReached">Gesundheits-Meilensteine</div>
+                    <div class="stat-info" data-i18n="dashboard.stats.milestonesReachedInfo">Belegte Veränderungen, die eingetreten sind</div>
                 </div>
                 <div class="stat-card accent">
                     <div class="stat-icon">⏱️</div>
                     <div class="stat-value" id="timeSaved">0</div>
                     <div class="stat-label" data-i18n="dashboard.stats.timeSaved">Zeit gespart</div>
-                    <div class="stat-info" data-i18n="dashboard.stats.timeSavedInfo">~5 Min. pro Zigarette (inkl. Vorbereitung)</div>
+                    <div class="stat-info" data-i18n="dashboard.stats.timeSavedInfo">Geschätzt ~5 Min. pro Zigarette</div>
                 </div>
                 <div class="stat-card beauty">
-                    <div class="stat-icon">✨</div>
-                    <div class="stat-value" id="skinImprovement">0%</div>
-                    <div class="stat-label" data-i18n="dashboard.stats.skinImprovement">Hautverbesserung</div>
-                    <div class="stat-info" data-i18n="dashboard.stats.skinImprovementInfo">Signifikante Verbesserung ab 6 Monaten (Mailänder Studie)</div>
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-value" id="packsNotBought">0</div>
+                    <div class="stat-label" data-i18n="dashboard.stats.packsNotBought">Packungen nicht gekauft</div>
+                    <div class="stat-info" data-i18n="dashboard.stats.packsNotBoughtInfo">Nach deinen Angaben zur Packungsgröße</div>
                 </div>
             </div>
 
@@ -352,7 +352,7 @@
                     <div class="streak-content">
                         <span id="streakFire" class="streak-fire">🔥</span>
                         <div class="streak-info">
-                            <span class="streak-title" data-i18n="dashboard.streak.title">Du bist am Ball!</span>
+                            <span class="streak-title" data-i18n="dashboard.streak.title">App-Streak</span>
                             <span class="streak-text" id="streakText"></span>
                         </div>
                     </div>
@@ -395,19 +395,19 @@
             <div class="tab-panel" data-panel="statistics" role="tabpanel" id="panel-statistics" aria-labelledby="tab-statistics" tabindex="0">
                 <!-- Health Score with Lotus -->
                 <div class="card health-score-card lotus-card">
-                    <h2><span data-i18n="statistics.lotus.title">🪷 Deine Lotus</span> <span class="lotus-subtitle" data-i18n="statistics.lotus.subtitle">– Gesundheitsscore</span></h2>
+                    <h2><span data-i18n="statistics.lotus.title">🪷 Deine Lotus</span> <span class="lotus-subtitle" data-i18n="statistics.lotus.subtitle">– wächst mit deinen Meilensteinen</span></h2>
                     <div class="lotus-score-container">
                         <div class="lotus-visual">
                             <div id="lotusContainer" class="lotus-container"></div>
                             <div class="lotus-score-display">
                                 <span id="lotusScore" class="lotus-score-value">0</span>
-                                <span class="lotus-score-label" data-i18n="statistics.lotus.outOf">von 100</span>
+                                <span class="lotus-score-label" data-i18n="statistics.lotus.outOf">Meilensteine</span>
                             </div>
                         </div>
                         <div class="lotus-info">
                             <div id="lotusStageName" class="lotus-stage-name">Samen (Stufe 1/5)</div>
                             <div id="lotusStageProgress" class="lotus-stage-progress">Deine Lotus beginnt zu keimen</div>
-                            <div id="lotusNextStage" class="lotus-next-stage">Bei 20 Punkten erscheint der erste Spross</div>
+                            <div id="lotusNextStage" class="lotus-next-stage"></div>
                         </div>
                         <button id="lotusPreviewBtn" class="lotus-preview-btn">
                             <span class="preview-icon">▶</span> <span data-i18n="statistics.lotus.preview">Wachstum ansehen</span>
@@ -418,7 +418,7 @@
 
                 <!-- Future Projection -->
                 <div class="card projection-card">
-                    <h2 data-i18n="statistics.projection.title">🔮 Deine Zukunftsprognose</h2>
+                    <h2 data-i18n="statistics.projection.title">Zukunftsprojektion</h2>
                     <div id="futureProjection" class="projection-content"></div>
                 </div>
 
@@ -482,20 +482,13 @@
 
                 <!-- Detailed Comparison -->
                 <div class="card comparison-card">
-                    <h2 data-i18n="statistics.comparison.title">🏆 Du bist stärker als der Durchschnitt!</h2>
+                    <h2 data-i18n="statistics.comparison.title">Rückfälle: was die Forschung weiß</h2>
                     <div id="comparisonStats" class="comparison-content"></div>
-                    <div id="detailedComparison" class="detailed-comparison"></div>
-                </div>
-
-                <!-- Age Group Comparison -->
-                <div class="card age-comparison-card">
-                    <h2 data-i18n="statistics.ageComparison.title">👥 Vergleich mit deiner Altersgruppe</h2>
-                    <div id="ageGroupComparison" class="age-comparison-content"></div>
                 </div>
 
                 <!-- Milestone Timeline -->
                 <div class="card timeline-card">
-                    <h2 data-i18n="statistics.timeline.title">🎯 Deine Meilenstein-Reise</h2>
+                    <h2 data-i18n="statistics.timeline.title">Meilenstein-Timeline</h2>
                     <div id="milestoneTimeline" class="milestone-timeline"></div>
                 </div>
             </div>
@@ -504,9 +497,7 @@
             <div class="tab-panel" data-panel="help" role="tabpanel" id="panel-help" aria-labelledby="tab-help" tabindex="0">
                 <!-- Craving Button -->
                 <div class="card craving-button-card">
-                    <button id="cravingButton" class="craving-button" data-i18n="sos.button">
-                        🆘 Akutes Verlangen - Jetzt Hilfe!
-                    </button>
+                    <button id="cravingButton" class="craving-button" data-i18n="sos.button">Akutes Verlangen</button>
                     <p class="craving-button-hint" data-i18n="sos.buttonHint">Klicke hier für sofortige Unterstützung mit einem 5-Minuten-Timer</p>
                 </div>
 
@@ -514,7 +505,7 @@
                 <div class="card compact-craving-stats-card">
                     <h2 data-i18n="sos.cravingStats.title">💪 Deine Erfolge gegen Verlangen</h2>
                     <div id="compactCravingStats" class="compact-craving-stats">
-                        <p class="loading-message" data-i18n="common.loading">Lade Statistiken...</p>
+                        <p class="loading-message" data-i18n="common.loading">Laden...</p>
                     </div>
                 </div>
 
@@ -525,28 +516,28 @@
                         <div class="tip-icon">⏱️</div>
                         <div class="tip-content">
                             <h3 data-i18n="sos.tips.fiveMinRule.title">5-Minuten-Regel</h3>
-                            <p data-i18n="sos.tips.fiveMinRule.text">Warte 5 Minuten. Das Verlangen wird von selbst schwächer!</p>
+                            <p data-i18n="sos.tips.fiveMinRule.text">Schieb die Zigarette 5 Minuten auf. Verlangen kommt in Wellen und ebbt wieder ab.</p>
                         </div>
                     </div>
                     <div class="tip">
                         <div class="tip-icon">💧</div>
                         <div class="tip-content">
                             <h3 data-i18n="sos.tips.water.title">Wasser trinken</h3>
-                            <p data-i18n="sos.tips.water.text">Ein großes Glas Wasser trinken lenkt ab und hilft.</p>
+                            <p data-i18n="sos.tips.water.text">Ein großes Glas Wasser trinken lenkt ab.</p>
                         </div>
                     </div>
                     <div class="tip">
                         <div class="tip-icon">🚶</div>
                         <div class="tip-content">
                             <h3 data-i18n="sos.tips.walk.title">Kurzer Spaziergang</h3>
-                            <p data-i18n="sos.tips.walk.text">Bewege dich 5-10 Minuten. Frische Luft hilft!</p>
+                            <p data-i18n="sos.tips.walk.text">Bewege dich 5 bis 15 Minuten. Das senkt in Studien das Verlangen.</p>
                         </div>
                     </div>
                     <div class="tip">
                         <div class="tip-icon">🫁</div>
                         <div class="tip-content">
                             <h3 data-i18n="sos.tips.breathe.title">Tief durchatmen</h3>
-                            <p data-i18n="sos.tips.breathe.text">10x tief ein- und ausatmen. Beruhigt sofort.</p>
+                            <p data-i18n="sos.tips.breathe.text">Langsam und tief ein- und ausatmen. Das kann beruhigen.</p>
                         </div>
                     </div>
                     <div class="tip">
@@ -576,9 +567,9 @@
                         <div class="shocking-fact">
                             <div class="shocking-icon">💀</div>
                             <div class="shocking-content">
-                                <div class="shocking-number" data-i18n="sos.shockingFacts.fact1.number">170.000</div>
+                                <div class="shocking-number" data-i18n="sos.shockingFacts.fact1.number">131.000</div>
                                 <div class="shocking-label" data-i18n="sos.shockingFacts.fact1.label">Tote pro Jahr in Deutschland</div>
-                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact1.detail">Jeder 7. Todesfall durch Rauchen</div>
+                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact1.detail">Jeder 7. Todesfall geht aufs Rauchen zurück (DKFZ 2025)</div>
                             </div>
                         </div>
 
@@ -586,9 +577,9 @@
                         <div class="shocking-fact">
                             <div class="shocking-icon">🌍</div>
                             <div class="shocking-content">
-                                <div class="shocking-number" data-i18n="sos.shockingFacts.fact2.number">8 Mio.</div>
+                                <div class="shocking-number" data-i18n="sos.shockingFacts.fact2.number">> 7 Mio.</div>
                                 <div class="shocking-label" data-i18n="sos.shockingFacts.fact2.label">Tote weltweit pro Jahr</div>
-                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact2.detail">Mehr als Alkohol, AIDS & Drogen zusammen</div>
+                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact2.detail">Darunter über 1,6 Mio. durch Passivrauchen (WHO 2026)</div>
                             </div>
                         </div>
 
@@ -598,7 +589,7 @@
                             <div class="shocking-content">
                                 <div class="shocking-number" data-i18n="sos.shockingFacts.fact3.number">-10 Jahre</div>
                                 <div class="shocking-label" data-i18n="sos.shockingFacts.fact3.label">Lebenserwartung</div>
-                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact3.detail">Raucher sterben im Schnitt 10 Jahre früher</div>
+                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact3.detail">Wer raucht, stirbt im Schnitt mindestens 10 Jahre früher (Jha 2013)</div>
                             </div>
                         </div>
 
@@ -606,9 +597,9 @@
                         <div class="shocking-fact">
                             <div class="shocking-icon">🫁</div>
                             <div class="shocking-content">
-                                <div class="shocking-number" data-i18n="sos.shockingFacts.fact4.number">90%</div>
-                                <div class="shocking-label" data-i18n="sos.shockingFacts.fact4.label">Lungenkrebs durch Rauchen</div>
-                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact4.detail">7x höheres Risiko als Nichtraucher</div>
+                                <div class="shocking-number" data-i18n="sos.shockingFacts.fact4.number">86 %</div>
+                                <div class="shocking-label" data-i18n="sos.shockingFacts.fact4.label">Lungenkrebs durch Rauchen (DE)</div>
+                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact4.detail">15- bis 30-fach höheres Risiko als ohne Rauchen (CDC)</div>
                             </div>
                         </div>
 
@@ -616,9 +607,9 @@
                         <div class="shocking-fact">
                             <div class="shocking-icon">🫀</div>
                             <div class="shocking-content">
-                                <div class="shocking-number" data-i18n="sos.shockingFacts.fact5.number">3x</div>
+                                <div class="shocking-number" data-i18n="sos.shockingFacts.fact5.number">2-4x</div>
                                 <div class="shocking-label" data-i18n="sos.shockingFacts.fact5.label">Herzinfarktrisiko</div>
-                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact5.detail">Schlaganfallrisiko 2-3x höher</div>
+                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact5.detail">Auch das Schlaganfallrisiko ist 2- bis 4-fach erhöht (CDC)</div>
                             </div>
                         </div>
 
@@ -628,7 +619,7 @@
                             <div class="shocking-content">
                                 <div class="shocking-number" data-i18n="sos.shockingFacts.fact6.number">88.000</div>
                                 <div class="shocking-label" data-i18n="sos.shockingFacts.fact6.label">Neue Krebsfälle/Jahr (DE)</div>
-                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact6.detail">Nur durch Rauchen verursacht</div>
+                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact6.detail">Rund jeder 5. Krebsfall geht aufs Rauchen zurück (DKFZ 2025)</div>
                             </div>
                         </div>
 
@@ -636,9 +627,9 @@
                         <div class="shocking-fact">
                             <div class="shocking-icon">💨</div>
                             <div class="shocking-content">
-                                <div class="shocking-number" data-i18n="sos.shockingFacts.fact7.number">90%</div>
-                                <div class="shocking-label" data-i18n="sos.shockingFacts.fact7.label">COPD-Patienten</div>
-                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact7.detail">Sind oder waren Raucher</div>
+                                <div class="shocking-number" data-i18n="sos.shockingFacts.fact7.number">COPD</div>
+                                <div class="shocking-label" data-i18n="sos.shockingFacts.fact7.label">Chronische Lungenkrankheit</div>
+                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact7.detail">Rauchen ist die wichtigste Ursache (DKFZ 2025)</div>
                             </div>
                         </div>
 
@@ -646,9 +637,9 @@
                         <div class="shocking-fact">
                             <div class="shocking-icon">⏱️</div>
                             <div class="shocking-content">
-                                <div class="shocking-number" data-i18n="sos.shockingFacts.fact8.number">17-22 Min</div>
+                                <div class="shocking-number" data-i18n="sos.shockingFacts.fact8.number">~20 Min</div>
                                 <div class="shocking-label" data-i18n="sos.shockingFacts.fact8.label">Lebenszeit pro Zigarette</div>
-                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact8.detail">Jede Zigarette verkürzt dein Leben (Jackson 2025)</div>
+                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact8.detail">Statistisch pro Zigarette (Jackson et al. 2025)</div>
                             </div>
                         </div>
 
@@ -688,7 +679,7 @@
                             <div class="shocking-content">
                                 <div class="shocking-number" data-i18n="sos.shockingFacts.fact12.number">Zahnverlust</div>
                                 <div class="shocking-label" data-i18n="sos.shockingFacts.fact12.label">Zahnfleischerkrankungen</div>
-                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact12.detail">2x höheres Risiko für Zahnausfall</div>
+                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact12.detail">Rauchen ist ein Hauptrisiko für Parodontitis</div>
                             </div>
                         </div>
                     </div>
@@ -709,9 +700,7 @@
                 <a href="impressum.html" data-i18n="footer.imprint">Impressum</a>
                 <a href="https://github.com/HamiedNabizada/smoke-free-tracker" target="_blank">GitHub</a>
             </div>
-            <div class="footer-disclaimer" data-i18n="footer.disclaimer">
-                ⚠️ ByeByeSmoke ist kein medizinisches Gerät. Bei gesundheitlichen Fragen konsultiere einen Arzt.
-            </div>
+            <div class="footer-disclaimer" data-i18n="footer.disclaimer">Kein Ersatz für medizinische Beratung.</div>
         </footer>
     </div>
 
@@ -756,7 +745,7 @@
                     <!-- Exercise Prompt Section -->
                     <div class="exercise-prompt-section" id="exercisePromptSection">
                         <div class="exercise-prompt-header">
-                            <span class="exercise-prompt-badge" data-i18n="sos.exercise.badge">Sofort-Hilfe</span>
+                            <span class="exercise-prompt-badge" data-i18n="sos.exercise.badge">Bewegung</span>
                             <button class="exercise-prompt-refresh" id="exerciseRefreshBtn" title="Andere Übung" aria-label="Andere Übung">
                                 <span class="refresh-icon">↻</span>
                             </button>
@@ -765,7 +754,7 @@
                             <div class="exercise-prompt-icon" id="exercisePromptIcon">🏃</div>
                             <div class="exercise-prompt-text" id="exercisePromptText">Mach jetzt 10 Kniebeugen!</div>
                         </div>
-                        <div class="exercise-prompt-source" data-i18n="sos.exercise.source">Bewegung reduziert Verlangen sofort (12 Studien)</div>
+                        <div class="exercise-prompt-source" data-i18n="sos.exercise.source">Schon 5 bis 15 Minuten Bewegung senken in Studien das Verlangen (Taylor et al. 2007)</div>
                     </div>
 
                     <div class="craving-tip-display" id="cravingTipDisplay">
@@ -781,28 +770,28 @@
                             <span class="exercise-icon">◻️</span>
                             <span class="exercise-info">
                                 <span class="exercise-name" data-i18n="sos.breathing.box.name">Box Breathing</span>
-                                <span class="exercise-detail" data-i18n="sos.breathing.box.detail">4-4-4-4 | ~2 Min | Fokus</span>
+                                <span class="exercise-detail" data-i18n="sos.breathing.box.detail">4-4-4-4 | ~1 Min | Fokus</span>
                             </span>
                         </button>
                         <button class="sos-breathing-btn" id="start478Breathing">
                             <span class="exercise-icon">🌙</span>
                             <span class="exercise-info">
                                 <span class="exercise-name" data-i18n="sos.breathing.478.name">4-7-8 Technik</span>
-                                <span class="exercise-detail" data-i18n="sos.breathing.478.detail">4-7-8 | ~2.5 Min | Entspannung</span>
+                                <span class="exercise-detail" data-i18n="sos.breathing.478.detail">4-7-8 | ~1,5 Min | Entspannung</span>
                             </span>
                         </button>
                         <button class="sos-breathing-btn" id="startUrgeSurfing">
                             <span class="exercise-icon">🌊</span>
                             <span class="exercise-info">
                                 <span class="exercise-name" data-i18n="sos.breathing.urgeSurfing.name">Urge Surfing</span>
-                                <span class="exercise-detail" data-i18n="sos.breathing.urgeSurfing.detail">~5 Min | Achtsamkeit | Evidenzbasiert</span>
+                                <span class="exercise-detail" data-i18n="sos.breathing.urgeSurfing.detail">~3 Min | Achtsamkeit</span>
                             </span>
                         </button>
                         <button class="sos-breathing-btn" id="startPMR">
                             <span class="exercise-icon">💆</span>
                             <span class="exercise-info">
                                 <span class="exercise-name" data-i18n="sos.breathing.pmr.name">Muskelentspannung</span>
-                                <span class="exercise-detail" data-i18n="sos.breathing.pmr.detail">~6 Min | Tiefenentspannung | Evidenzbasiert</span>
+                                <span class="exercise-detail" data-i18n="sos.breathing.pmr.detail">~3,5 Min | Entspannung</span>
                             </span>
                         </button>
                     </div>
@@ -889,12 +878,12 @@
 
             <div class="settings-section">
                 <h3 data-i18n="settings.notifications.title">🔔 Benachrichtigungen</h3>
-                <p class="settings-description" data-i18n="settings.notifications.description">Erhalte motivierende Push-Benachrichtigungen, wenn du wichtige Meilensteine erreichst.</p>
+                <p class="settings-description" data-i18n="settings.notifications.description">Erhalte Benachrichtigungen während die App geöffnet ist.</p>
 
                 <div class="notification-settings">
                     <div class="notification-option">
                         <div class="notification-info">
-                            <div class="notification-label" data-i18n="settings.notifications.push.label">Push-Benachrichtigungen aktivieren</div>
+                            <div class="notification-label" data-i18n="settings.notifications.push.label">Benachrichtigungen aktivieren</div>
                             <div class="notification-description" data-i18n="settings.notifications.push.description">Erlaube der App, dir Benachrichtigungen zu senden</div>
                         </div>
                         <label class="toggle-switch">
@@ -906,7 +895,7 @@
                     <div class="notification-option" id="milestoneNotificationOption">
                         <div class="notification-info">
                             <div class="notification-label" data-i18n="settings.notifications.milestones.label">Meilenstein-Benachrichtigungen</div>
-                            <div class="notification-description" data-i18n="settings.notifications.milestones.description">Erhalte eine Benachrichtigung, wenn du einen Gesundheitsmeilenstein erreichst</div>
+                            <div class="notification-description" data-i18n="settings.notifications.milestones.description">Bei Erreichen eines Gesundheitsmeilensteins</div>
                         </div>
                         <label class="toggle-switch">
                             <input type="checkbox" id="milestonesEnabled" disabled>
@@ -917,7 +906,7 @@
                     <div class="notification-option" id="dailyMotivationOption">
                         <div class="notification-info">
                             <div class="notification-label" data-i18n="settings.notifications.daily.label">Tägliche Motivation</div>
-                            <div class="notification-description" data-i18n="settings.notifications.daily.description">Erhalte einmal täglich eine motivierende Nachricht (10:00 Uhr)</div>
+                            <div class="notification-description" data-i18n="settings.notifications.daily.description">Einmal täglich um 10:00 Uhr (wenn App geöffnet)</div>
                         </div>
                         <label class="toggle-switch">
                             <input type="checkbox" id="dailyMotivationEnabled" disabled>
@@ -928,8 +917,8 @@
             </div>
 
             <div class="settings-section">
-                <h3 data-i18n="settings.export.title">📦 Daten-Backup</h3>
-                <p class="settings-description" data-i18n="settings.export.description">Sichere deine Daten lokal.</p>
+                <h3 data-i18n="settings.export.title">📦 Deine Daten</h3>
+                <p class="settings-description" data-i18n="settings.export.description">Exportiere deine Daten oder teile deine Erfolge.</p>
 
                 <div class="data-actions">
                     <button id="exportDataBtn" class="data-action-btn export-btn">
@@ -1018,34 +1007,34 @@
                 <!-- Slide 2: Hauptfunktionen -->
                 <div class="tutorial-slide" data-slide="2">
                     <div class="tutorial-icon">📊</div>
-                    <h2 data-i18n="tutorial.slide2.title">Die wichtigsten Features</h2>
+                    <h2 data-i18n="tutorial.slide2.title">Die 4 Hauptbereiche</h2>
                     <div class="tutorial-feature-list">
                         <div class="tutorial-feature-item">
                             <div class="feature-icon">📈</div>
                             <div class="feature-content">
-                                <h3 data-i18n="tutorial.slide2.stats.title">Statistiken</h3>
-                                <p data-i18n="tutorial.slide2.stats.text">Sieh wie viel Geld du gespart hast und wie sich deine Gesundheit verbessert.</p>
+                                <h3 data-i18n="tutorial.slide2.stats.title">📊 Dashboard</h3>
+                                <p data-i18n="tutorial.slide2.stats.text">Deine Statistiken auf einen Blick</p>
                             </div>
                         </div>
                         <div class="tutorial-feature-item">
                             <div class="feature-icon">🏥</div>
                             <div class="feature-content">
-                                <h3 data-i18n="tutorial.slide2.milestones.title">Meilensteine</h3>
-                                <p data-i18n="tutorial.slide2.milestones.text">28 Gesundheitsmeilensteine zeigen dir, wie sich dein Körper regeneriert.</p>
+                                <h3 data-i18n="tutorial.slide2.milestones.title">🏥 Meilensteine</h3>
+                                <p data-i18n="tutorial.slide2.milestones.text">Verfolge deine Gesundheitsfortschritte</p>
                             </div>
                         </div>
                         <div class="tutorial-feature-item">
                             <div class="feature-icon">🆘</div>
                             <div class="feature-content">
-                                <h3 data-i18n="tutorial.slide2.craving.title">Craving-Timer</h3>
-                                <p data-i18n="tutorial.slide2.craving.text">5-Minuten-Timer mit Atemübungen hilft dir, Verlangen zu überwinden.</p>
+                                <h3 data-i18n="tutorial.slide2.craving.title">🆘 SOS-Hilfe</h3>
+                                <p data-i18n="tutorial.slide2.craving.text">5-Minuten-Timer bei Verlangen</p>
                             </div>
                         </div>
                         <div class="tutorial-feature-item">
                             <div class="feature-icon">🔔</div>
                             <div class="feature-content">
-                                <h3 data-i18n="tutorial.slide2.notifications.title">Benachrichtigungen</h3>
-                                <p data-i18n="tutorial.slide2.notifications.text">Aktiviere Push-Benachrichtigungen in den Einstellungen für Meilensteine und tägliche Motivation.</p>
+                                <h3 data-i18n="tutorial.slide2.notifications.title">🔔 Benachrichtigungen</h3>
+                                <p data-i18n="tutorial.slide2.notifications.text">Motivierende Push-Nachrichten</p>
                             </div>
                         </div>
                     </div>
@@ -1054,94 +1043,90 @@
                 <!-- Slide 3: Android Installation -->
                 <div class="tutorial-slide" data-slide="3">
                     <div class="tutorial-icon">🤖</div>
-                    <h2 data-i18n="tutorial.slide3.title">Installation auf Android</h2>
+                    <h2 data-i18n="tutorial.slide3.title">Als App installieren</h2>
                     <div class="install-steps">
                         <div class="install-step">
                             <div class="step-number">1</div>
                             <div class="step-content">
-                                <h3 data-i18n="tutorial.slide3.step1.title">Chrome-Menü öffnen</h3>
-                                <p data-i18n="tutorial.slide3.step1.text">Tippe auf die drei Punkte (⋮) oben rechts im Browser.</p>
+                                <h3 data-i18n="tutorial.slide3.step1.title">iOS (Safari)</h3>
+                                <p data-i18n="tutorial.slide3.step1.text">Tippe auf "Teilen" → "Zum Home-Bildschirm"</p>
                             </div>
                         </div>
                         <div class="install-step">
                             <div class="step-number">2</div>
                             <div class="step-content">
-                                <h3 data-i18n="tutorial.slide3.step2.title">"App installieren" wählen</h3>
-                                <p data-i18n="tutorial.slide3.step2.text">Tippe auf "App installieren" oder "Zum Startbildschirm hinzufügen".</p>
+                                <h3 data-i18n="tutorial.slide3.step2.title">Android (Chrome)</h3>
+                                <p data-i18n="tutorial.slide3.step2.text">Tippe auf ⋮ → "App installieren"</p>
                             </div>
                         </div>
                         <div class="install-step">
                             <div class="step-number">3</div>
                             <div class="step-content">
-                                <h3 data-i18n="tutorial.slide3.step3.title">Bestätigen</h3>
-                                <p data-i18n="tutorial.slide3.step3.text">Bestätige die Installation. Die App erscheint nun auf deinem Homescreen!</p>
+                                <h3 data-i18n="tutorial.slide3.step3.title">Desktop</h3>
+                                <p data-i18n="tutorial.slide3.step3.text">Klicke auf das Installations-Symbol in der Adressleiste</p>
                             </div>
                         </div>
                     </div>
-                    <div class="install-note" data-i18n="tutorial.slide3.note">
-                        💡 Die App funktioniert dann wie eine normale App und kann auch offline genutzt werden.
-                    </div>
+                    <div class="install-note" data-i18n="tutorial.slide3.note">Nach der Installation verhält sich die App wie eine native App!</div>
                 </div>
 
                 <!-- Slide 4: iOS Installation -->
                 <div class="tutorial-slide" data-slide="4">
                     <div class="tutorial-icon">🍎</div>
-                    <h2 data-i18n="tutorial.slide4.title">Installation auf iOS (iPhone/iPad)</h2>
+                    <h2 data-i18n="tutorial.slide4.title">Tipps für deinen Erfolg</h2>
                     <div class="install-steps">
                         <div class="install-step">
                             <div class="step-number">1</div>
                             <div class="step-content">
-                                <h3 data-i18n="tutorial.slide4.step1.title">Safari öffnen</h3>
-                                <p data-i18n="tutorial.slide4.step1.text">Öffne diese Seite in Safari (nicht Chrome oder andere Browser!).</p>
+                                <h3 data-i18n="tutorial.slide4.step1.title">5-Minuten-Regel</h3>
+                                <p data-i18n="tutorial.slide4.step1.text">Warte 5 Minuten - das Verlangen vergeht!</p>
                             </div>
                         </div>
                         <div class="install-step">
                             <div class="step-number">2</div>
                             <div class="step-content">
-                                <h3 data-i18n="tutorial.slide4.step2.title">Teilen-Button tippen</h3>
-                                <p data-i18n="tutorial.slide4.step2.text">Tippe unten auf das Teilen-Symbol (□↑).</p>
+                                <h3 data-i18n="tutorial.slide4.step2.title">Wasser trinken</h3>
+                                <p data-i18n="tutorial.slide4.step2.text">Ein großes Glas Wasser hilft sofort.</p>
                             </div>
                         </div>
                         <div class="install-step">
                             <div class="step-number">3</div>
                             <div class="step-content">
-                                <h3 data-i18n="tutorial.slide4.step3.title">"Zum Home-Bildschirm"</h3>
-                                <p data-i18n="tutorial.slide4.step3.text">Scrolle runter und wähle "Zum Home-Bildschirm".</p>
+                                <h3 data-i18n="tutorial.slide4.step3.title">Bewegung</h3>
+                                <p data-i18n="tutorial.slide4.step3.text">Kurzer Spaziergang oder Stretching.</p>
                             </div>
                         </div>
                         <div class="install-step">
                             <div class="step-number">4</div>
                             <div class="step-content">
-                                <h3 data-i18n="tutorial.slide4.step4.title">Hinzufügen bestätigen</h3>
-                                <p data-i18n="tutorial.slide4.step4.text">Tippe oben rechts auf "Hinzufügen". Fertig!</p>
+                                <h3 data-i18n="tutorial.slide4.step4.title">Atemübungen</h3>
+                                <p data-i18n="tutorial.slide4.step4.text">Nutze die integrierten Atemübungen.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="install-note install-note-warning" data-i18n="tutorial.slide4.warning">
-                        ⚠️ Wichtig: Die Installation funktioniert nur in Safari, nicht in Chrome oder anderen Browsern!
-                    </div>
+                    <div class="install-note install-note-warning" data-i18n="tutorial.slide4.warning">💡 Diese Tipps helfen dir durch schwierige Momente:</div>
                 </div>
 
                 <!-- Slide 5: Fertig -->
                 <div class="tutorial-slide" data-slide="5">
                     <div class="tutorial-icon">🎉</div>
-                    <h2 data-i18n="tutorial.slide5.title">Alles klar!</h2>
-                    <p data-i18n="tutorial.slide5.text">Du kennst jetzt die wichtigsten Features und weißt, wie du die App installieren kannst.</p>
+                    <h2 data-i18n="tutorial.slide5.title">Du bist bereit!</h2>
+                    <p data-i18n="tutorial.slide5.text">Jeder Tag ohne Zigarette ist ein Erfolg. Wir glauben an dich!</p>
                     <div class="tutorial-final-tips">
-                        <h3 data-i18n="tutorial.slide5.tipsTitle">Noch ein paar Tipps:</h3>
+                        <h3 data-i18n="tutorial.slide5.tipsTitle">Denk daran:</h3>
                         <ul>
-                            <li data-i18n="tutorial.slide5.tip1">🌙 Nutze den Dark Mode für bessere Lesbarkeit nachts</li>
-                            <li data-i18n="tutorial.slide5.tip2">⚙️ Passe deine Daten in den Einstellungen an</li>
-                            <li data-i18n="tutorial.slide5.tip3">🔔 Aktiviere Benachrichtigungen für Extra-Motivation</li>
-                            <li data-i18n="tutorial.slide5.tip4">📊 Schau dir regelmäßig deine Erfolge an!</li>
+                            <li data-i18n="tutorial.slide5.tip1">💪 Du bist stärker als jedes Verlangen</li>
+                            <li data-i18n="tutorial.slide5.tip2">📊 Nutze die App täglich für Motivation</li>
+                            <li data-i18n="tutorial.slide5.tip3">🆘 Bei Verlangen: SOS-Button drücken</li>
+                            <li data-i18n="tutorial.slide5.tip4">🎉 Feiere jeden Meilenstein!</li>
                         </ul>
                     </div>
-                    <p class="tutorial-final-message" data-i18n="tutorial.slide5.finalMessage">Viel Erfolg auf deinem Weg! 💪</p>
+                    <p class="tutorial-final-message" data-i18n="tutorial.slide5.finalMessage">Los geht's - du schaffst das!</p>
                 </div>
             </div>
 
             <div class="tutorial-navigation">
-                <button id="tutorialPrevBtn" class="tutorial-nav-btn" disabled data-i18n="tutorial.nav.prev">← Zurück</button>
+                <button id="tutorialPrevBtn" class="tutorial-nav-btn" disabled data-i18n="tutorial.nav.prev">Zurück</button>
                 <div class="tutorial-dots" id="tutorialDots">
                     <span class="tutorial-dot active" data-slide="1"></span>
                     <span class="tutorial-dot" data-slide="2"></span>
@@ -1149,7 +1134,7 @@
                     <span class="tutorial-dot" data-slide="4"></span>
                     <span class="tutorial-dot" data-slide="5"></span>
                 </div>
-                <button id="tutorialNextBtn" class="tutorial-nav-btn" data-i18n="tutorial.nav.next">Weiter →</button>
+                <button id="tutorialNextBtn" class="tutorial-nav-btn" data-i18n="tutorial.nav.next">Weiter</button>
             </div>
         </div>
     </div>

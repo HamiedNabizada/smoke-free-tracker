@@ -1,11 +1,10 @@
 import { calculateStats } from '../utils/calculations.js';
 import { getDailyMotivation } from '../data/motivations.js';
-import { quitStatistics } from '../data/motivations.js';
 import { healthMilestones } from '../data/milestones.js';
 import { updateHealthMilestones } from './milestones.js';
 import { updateAchievements } from './achievements.js';
 import { updateChart } from './charts.js';
-import { updateHealthScore, updateMilestoneTimeline, updateFutureProjection, updateDetailedComparison, updateAgeGroupComparison } from './statistics.js';
+import { updateHealthScore, updateMilestoneTimeline, updateFutureProjection } from './statistics.js';
 import { updateHealthAvatar } from './health-avatar.js';
 import { updateProgressVisuals } from './progress-visuals.js';
 import { updateHappeningNow } from './happening-now.js';
@@ -68,12 +67,8 @@ export function updateDashboard() {
     // Update toxins avoided
     document.getElementById('toxinsAvoided').textContent = stats.toxins.toFixed(1) + ' g';
 
-    // Update lung health
-    document.getElementById('lungHealth').textContent = stats.lungHealth + '%';
-    const lungCard = document.getElementById('lungHealth').closest('.stat-card');
-    if (stats.lungHealth > 10) {
-        lungCard.classList.add('improving');
-    }
+    // Erreichte Gesundheits-Meilensteine
+    document.getElementById('milestonesReached').textContent = `${stats.milestonesReached}/${stats.milestonesTotal}`;
 
     // Update time saved
     let timeSavedDisplay;
@@ -89,11 +84,8 @@ export function updateDashboard() {
     // Update CO2 avoided
     document.getElementById('co2Avoided').textContent = stats.co2Avoided.toFixed(2) + ' kg';
 
-    // Update skin improvement (Mailänder Studie: Messungen bei 3, 6, 9 Monaten)
-    const skinEl = document.getElementById('skinImprovement');
-    if (skinEl) {
-        skinEl.textContent = Math.round(stats.skinImprovement) + '%';
-    }
+    // Packungen nicht gekauft
+    document.getElementById('packsNotBought').textContent = Math.floor(stats.packs);
 
     // Update environmental stats
     document.getElementById('waterSaved').textContent = Math.floor(stats.waterSaved).toLocaleString('de-DE');
@@ -128,8 +120,6 @@ export function updateDashboard() {
         updateHealthScore(stats);
         updateMilestoneTimeline(stats);
         updateFutureProjection(stats);
-        updateDetailedComparison(stats);
-        updateAgeGroupComparison(stats);
     }
 
     // Update "What's Happening NOW" (only if milestones tab)
@@ -211,40 +201,23 @@ export function updateNextMilestoneProgress(stats) {
     `;
 }
 
+// Rückfall-Wissen passend zur Phase (Hughes 2004, Hughes 2007, García-Rodríguez 2013)
 export function updateComparisonStats(stats) {
     const container = document.getElementById('comparisonStats');
     if (!container) return;
 
-    // Find the appropriate statistic based on days passed
-    let comparisonStat = null;
-    const checkpoints = [365, 180, 90, 30, 7, 3, 1];
+    let phase;
+    if (stats.days < 7) phase = 'week1';
+    else if (stats.days < 30) phase = 'month1';
+    else if (stats.days < 365) phase = 'year1';
+    else phase = 'longTerm';
 
-    for (const checkpoint of checkpoints) {
-        if (stats.days >= checkpoint) {
-            comparisonStat = quitStatistics[checkpoint];
-            break;
-        }
-    }
-
-    if (comparisonStat) {
-        const statDiv = document.createElement('div');
-        statDiv.className = 'comparison-stat';
-        statDiv.innerHTML = `
-            <h3>${t('dashboard.comparison.exceptional')}</h3>
-            <p>${comparisonStat.message}</p>
-            <p style="margin-top: 10px; font-weight: 600;">${t('dashboard.comparison.topPercent', { percent: 100 - comparisonStat.failRate })}</p>
-        `;
-        container.appendChild(statDiv);
-    } else {
-        const statDiv = document.createElement('div');
-        statDiv.className = 'comparison-stat';
-        statDiv.innerHTML = `
-            <h3>${t('dashboard.comparison.everyMinuteCounts')}</h3>
-            <p>${t('dashboard.comparison.strongerThanMany')}</p>
-            <p style="margin-top: 10px;">${t('dashboard.comparison.firstHoursCritical')}</p>
-        `;
-        container.appendChild(statDiv);
-    }
+    container.innerHTML = `
+        <div class="comparison-stat">
+            <h3>${t(`dashboard.comparison.${phase}.title`)}</h3>
+            <p>${t(`dashboard.comparison.${phase}.text`)}</p>
+        </div>
+    `;
 }
 
 /**
@@ -256,7 +229,7 @@ function findCurrentMilestone(daysPassed) {
         if (daysPassed >= healthMilestones[i].days) {
             currentMilestone = {
                 ...healthMilestones[i],
-                id: i
+                index: i
             };
         } else {
             break;
