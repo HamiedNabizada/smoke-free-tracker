@@ -15,14 +15,14 @@ function tr(key, fallback, params = {}) {
 
 // Exported games list for SOS hub (with fallback texts)
 export const MINI_GAMES = [
-    { id: 'tap', name: 'Tap Challenge', icon: '👆', description: 'Tippe auf die Ziele!' },
+    { id: 'tap', name: 'Punkte tippen', icon: '👆', description: 'Tippe auf die Ziele!' },
     { id: 'memory', name: 'Memory', icon: '🧠', description: 'Finde die Paare!' }
 ];
 
 // Get localized games list
 export function getLocalizedGames() {
     return [
-        { id: 'tap', name: 'Tap Challenge', icon: '👆', description: tr('miniGames.tap.description', 'Tippe auf die Ziele!') },
+        { id: 'tap', name: tr('miniGames.tap.name', 'Punkte tippen'), icon: '👆', description: tr('miniGames.tap.description', 'Tippe auf die Ziele!') },
         { id: 'memory', name: 'Memory', icon: '🧠', description: tr('miniGames.memory.description', 'Finde die Paare!') }
     ];
 }
@@ -66,7 +66,7 @@ function showGameSelection() {
             <div class="game-selection">
                 <button class="game-option" data-game="tap">
                     <span class="game-icon">👆</span>
-                    <span class="game-name">Tap Challenge</span>
+                    <span class="game-name">${tr('miniGames.tap.name', 'Punkte tippen')}</span>
                     <span class="game-desc">${tapDesc}</span>
                 </button>
 
@@ -162,7 +162,7 @@ function startTapGame(container) {
 
     container.innerHTML = `
         <button class="mini-game-close" id="closeGameModal">✕</button>
-        <h2>👆 Tap Challenge</h2>
+        <h2>👆 ${tr('miniGames.tap.name', 'Punkte tippen')}</h2>
         <div class="game-stats">
             <div class="game-stat">
                 <span class="stat-label">${pointsLabel}</span>

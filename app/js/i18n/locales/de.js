@@ -511,6 +511,13 @@ export default {
     },
 
     // SOS / Help
+    emailHint: {
+        title: 'Fortschritt absichern',
+        text: 'Wenn du dein Passwort vergisst, kommst du ohne hinterlegte E-Mail-Adresse nicht mehr an deine Daten. Du kannst freiwillig eine angeben.',
+        add: 'E-Mail-Adresse hinterlegen',
+        dismiss: 'Nein danke, nicht mehr anzeigen'
+    },
+
     preparation: {
         title: 'Dein Rauchstopp ist geplant',
         date: 'Los geht es am {date}',
@@ -690,7 +697,7 @@ export default {
         },
         exercise: {
             badge: 'Bewegung',
-            source: 'Schon 5 bis 15 Minuten Bewegung senken in Studien das Verlangen (Taylor et al. 2007)',
+            source: 'Schon 5 bis 15 Minuten zügige Bewegung senken in Studien das Verlangen (Singh 2026)',
             nrt: 'Hast du Nikotinspray, Lutschtabletten oder Kaugummi da? Nimm sie jetzt, wie in der Packungsbeilage beschrieben.'
         },
         breathing: {
@@ -701,17 +708,17 @@ export default {
             },
             title: 'Atemübungen',
             exerciseTitle: 'Atemübung',
-            boxBreathing: 'Box Breathing',
+            boxBreathing: 'Box-Atmung',
             boxBreathingDesc: '4 Sekunden ein, 4 halten, 4 aus, 4 halten',
             technique478: '4-7-8 Technik',
             technique478Desc: '4 Sekunden ein, 7 halten, 8 aus',
             stop: 'Übung beenden',
             box: {
-                name: 'Box Breathing',
+                name: 'Box-Atmung',
                 detail: '4-4-4-4 | ~1 Min | Fokus'
             },
             urgeSurfing: {
-                name: 'Urge Surfing',
+                name: 'Welle reiten',
                 detail: '~3 Min | Achtsamkeit'
             },
             pmr: {
@@ -721,7 +728,7 @@ export default {
         },
         games: {
             title: 'Ablenkungsspiele',
-            tapChallenge: 'Tap Challenge',
+            tapChallenge: 'Punkte tippen',
             tapChallengeDesc: 'Tippe so schnell du kannst',
             memory: 'Memory',
             memoryDesc: 'Finde die Paare',
@@ -1146,120 +1153,48 @@ export default {
 
     // Tutorial
     tutorial: {
-        title: 'Willkommen bei ByeByeSmoke!',
-        close: 'Tutorial schließen',
-        srTitle: 'Tutorial',
-        skip: 'Überspringen',
+        close: 'Anleitung schließen',
+        srTitle: 'Anleitung',
         next: 'Weiter',
         prev: 'Zurück',
         finish: 'Fertig',
-        // Navigation (HTML data-i18n keys)
-        nav: {
-            next: 'Weiter',
-            prev: 'Zurück'
-        },
-        // Slide 1: Willkommen
-        slide1: {
+        areas: {
             title: 'Willkommen bei ByeByeSmoke!',
-            text: 'Lass uns dir die wichtigsten Features zeigen und wie du die App als PWA installieren kannst.',
-            feature1: '📊 Verfolge deinen Fortschritt',
-            feature2: '🏥 Gesundheitsmeilensteine',
-            feature3: '🆘 Hilfe bei Verlangen',
-            feature4: '🔔 Push-Benachrichtigungen',
-            feature5: '📱 Als App installieren'
+            text: 'Die App hat fünf Bereiche:',
+            overview: 'Rauchfreie Zeit, gespartes Geld und nicht gerauchte Zigaretten',
+            milestones: 'Was sich im Körper verändert, mit Quellen',
+            achievements: 'Abzeichen für das, was du geschafft hast',
+            statistics: 'Dein Verlauf und deine Sparziele',
+            help: 'SOS-Timer, Atemübungen und Tipps bei Verlangen'
         },
-        // Slide 2: Features
-        slide2: {
-            title: 'Die 4 Hauptbereiche',
-            stats: {
-                title: '📊 Dashboard',
-                text: 'Deine Statistiken auf einen Blick'
-            },
-            milestones: {
-                title: '🏥 Meilensteine',
-                text: 'Verfolge deine Gesundheitsfortschritte'
-            },
-            craving: {
-                title: '🆘 SOS-Hilfe',
-                text: '5-Minuten-Timer bei Verlangen'
-            },
-            notifications: {
-                title: '🔔 Benachrichtigungen',
-                text: 'Motivierende Push-Nachrichten'
-            }
+        account: {
+            title: 'Gut zu wissen',
+            lapseTitle: 'Wieder geraucht?',
+            lapseText: 'Trag unter Einstellungen eine Raucherphase ein. Dein bisheriger Fortschritt bleibt erhalten.',
+            dateTitle: 'Noch nicht so weit?',
+            dateText: 'Du kannst ein Rauchstopp-Datum in der Zukunft wählen und dich darauf vorbereiten.',
+            emailTitle: 'Passwort vergessen?',
+            emailText: 'Mit einer E-Mail-Adresse in den Einstellungen kannst du es zurücksetzen. Sie ist freiwillig.'
         },
-        // Slide 3: App installieren
-        slide3: {
+        craving: {
+            title: 'Wenn das Verlangen kommt',
+            sosTitle: 'SOS-Timer starten',
+            sosText: 'Fünf Minuten überbrücken, mit Tipps, Atemübungen oder einem Spiel.',
+            moveTitle: 'Kurz bewegen',
+            moveText: 'Geh 5 bis 15 Minuten zügig oder steig Treppen.',
+            waterTitle: 'Etwas trinken',
+            waterText: 'Ein großes Glas Wasser lenkt ab.'
+        },
+        install: {
             title: 'Als App installieren',
-            step1: {
-                title: 'iOS (Safari)',
-                text: 'Tippe auf "Teilen" → "Zum Home-Bildschirm"'
-            },
-            step2: {
-                title: 'Android (Chrome)',
-                text: 'Tippe auf ⋮ → "App installieren"'
-            },
-            step3: {
-                title: 'Desktop',
-                text: 'Klicke auf das Installations-Symbol in der Adressleiste'
-            },
-            note: 'Nach der Installation verhält sich die App wie eine native App!'
-        },
-        // Slide 4: Tipps
-        slide4: {
-            title: 'Tipps für deinen Erfolg',
-            warning: '💡 Diese Tipps helfen dir durch schwierige Momente:',
-            step1: {
-                title: '5-Minuten-Regel',
-                text: 'Warte 5 Minuten - das Verlangen vergeht!'
-            },
-            step2: {
-                title: 'Wasser trinken',
-                text: 'Ein großes Glas Wasser hilft sofort.'
-            },
-            step3: {
-                title: 'Bewegung',
-                text: 'Kurzer Spaziergang oder Stretching.'
-            },
-            step4: {
-                title: 'Atemübungen',
-                text: 'Nutze die integrierten Atemübungen.'
-            }
-        },
-        // Slide 5: Los geht's
-        slide5: {
-            title: 'Du bist bereit!',
-            text: 'Jeder Tag ohne Zigarette ist ein Erfolg. Wir glauben an dich!',
-            tipsTitle: 'Denk daran:',
-            tip1: '💪 Du bist stärker als jedes Verlangen',
-            tip2: '📊 Nutze die App täglich für Motivation',
-            tip3: '🆘 Bei Verlangen: SOS-Button drücken',
-            tip4: '🎉 Feiere jeden Meilenstein!',
-            finalMessage: 'Los geht\'s - du schaffst das!'
-        },
-        // Legacy slides array
-        slides: [
-            {
-                title: 'Dein Begleiter',
-                content: 'Diese App begleitet dich auf deinem Weg in ein rauchfreies Leben. Verfolge deinen Fortschritt und bleib motiviert!'
-            },
-            {
-                title: 'Dashboard',
-                content: 'Im Dashboard siehst du alle wichtigen Statistiken auf einen Blick: gesparte Zeit, Geld und deine Gesundheitsfortschritte.'
-            },
-            {
-                title: 'Meilensteine',
-                content: 'Feiere jeden Erfolg! Dein Körper erholt sich kontinuierlich - hier siehst du genau, was passiert.'
-            },
-            {
-                title: 'SOS-Hilfe',
-                content: 'Bei akutem Verlangen hilft dir der Craving-Timer mit Atemübungen und Ablenkungsspielen.'
-            },
-            {
-                title: 'Los geht\'s!',
-                content: 'Du bist bereit! Jeder Tag ohne Zigarette ist ein Erfolg. Wir glauben an dich!'
-            }
-        ]
+            iosTitle: 'iPhone und iPad (Safari)',
+            iosText: 'Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“.',
+            androidTitle: 'Android (Chrome)',
+            androidText: 'Tippe auf ⋮ und dann auf „App installieren“.',
+            desktopTitle: 'Computer',
+            desktopText: 'Klicke auf das Installationssymbol in der Adressleiste.',
+            note: 'ByeByeSmoke liegt dann als Symbol auf deinem Gerät und öffnet sich auch ohne Internet.'
+        }
     },
 
     // Weekly summary
@@ -1901,6 +1836,7 @@ export default {
         title: 'Ablenkungsspiele',
         intro: 'Lenke dich für ein paar Minuten ab!',
         tap: {
+            name: 'Punkte tippen',
             description: 'Tippe auf die Ziele!',
             fullDesc: 'Tippe auf die Ziele so schnell wie möglich!',
             hint: 'Tippe auf die Kreise!'

@@ -341,10 +341,27 @@ function getDemoCravingEvents() {
 // ============================================
 
 // Firebase needs an email per account. Without a real one it is built from the username.
-const PLACEHOLDER_DOMAIN = '@byebyesmoke.app';
+// New accounts use a subdomain of our own site, older ones keep the second domain.
+const PLACEHOLDER_DOMAINS = ['@konto.byebyesmoke.de', '@byebyesmoke.app'];
 
-function toLoginEmail(usernameOrEmail) {
-  return usernameOrEmail.includes('@') ? usernameOrEmail : usernameOrEmail + PLACEHOLDER_DOMAIN;
+function isPlaceholderEmail(email) {
+  return PLACEHOLDER_DOMAINS.some((domain) => email.endsWith(domain));
+}
+
+// Try the possible addresses of a username one after the other
+async function signIn(usernameOrEmail, password) {
+  const emails = usernameOrEmail.includes('@')
+    ? [usernameOrEmail]
+    : PLACEHOLDER_DOMAINS.map((domain) => usernameOrEmail + domain);
+
+  for (const [i, email] of emails.entries()) {
+    try {
+      return await signInWithEmailAndPassword(auth, email, password);
+    } catch (error) {
+      const unknown = ['auth/user-not-found', 'auth/wrong-password', 'auth/invalid-credential'].includes(error.code);
+      if (!unknown || i === emails.length - 1) throw error;
+    }
+  }
 }
 
 // Check if user is authenticated
@@ -384,7 +401,7 @@ async function registerUser(username, password, userData) {
 
   try {
     // Create user with email-like username (Firebase requires email format)
-    const email = toLoginEmail(username);
+    const email = username + PLACEHOLDER_DOMAINS[0];
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
     const user = userCredential.user;
     endDemo();
@@ -422,8 +439,7 @@ async function registerUser(username, password, userData) {
 // Login user
 async function loginUser(username, password) {
   try {
-    const email = toLoginEmail(username);
-    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+    const userCredential = await signIn(username, password);
     endDemo();
     return { success: true, user: userCredential.user };
   } catch (error) {
@@ -636,7 +652,7 @@ async function changePassword(currentPassword, newPassword) {
 // The confirmed email address of the account, or null if there is none
 function getAccountEmail() {
   const email = getCurrentUser()?.email;
-  return email && !email.endsWith(PLACEHOLDER_DOMAIN) ? email : null;
+  return email && !isPlaceholderEmail(email) ? email : null;
 }
 
 // Send a confirmation link to a new email address. The address (and with it the

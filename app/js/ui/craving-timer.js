@@ -140,6 +140,10 @@ export function initializeCravingTimer() {
         });
     }
 
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay && !overlay.classList.contains('hidden')) closeCravingOverlay();
+    });
+
     // Initialize tabs
     initializeTabs();
 
@@ -1252,8 +1256,12 @@ function startCravingTimer() {
     // Start countdown
     if (timerInterval) clearInterval(timerInterval);
 
+    // Measure against the clock: with the phone locked, intervals are paused
+    const endTime = Date.now() + secondsRemaining * 1000;
+    let nextTipAt = secondsRemaining - 30;
+
     timerInterval = setInterval(() => {
-        secondsRemaining--;
+        secondsRemaining = Math.max(0, Math.round((endTime - Date.now()) / 1000));
 
         // Update timer display
         const minutes = Math.floor(secondsRemaining / 60);
@@ -1261,7 +1269,8 @@ function startCravingTimer() {
         timerDisplay.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
 
         // Change tip every 30 seconds
-        if (secondsRemaining % 30 === 0 && secondsRemaining > 0) {
+        if (secondsRemaining <= nextTipAt && secondsRemaining > 0) {
+            nextTipAt = secondsRemaining - 30;
             showRandomTip();
         }
 

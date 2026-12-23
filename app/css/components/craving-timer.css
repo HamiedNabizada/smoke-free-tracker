@@ -65,6 +65,8 @@
 
 .craving-overlay.hidden {
     opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0s 0.3s;
     pointer-events: none;
 }
 
@@ -76,7 +78,7 @@
     color: white;
     padding-top: 1rem;
     padding-bottom: 2rem;
-    margin: auto 0;
+    margin: 0;
 }
 
 /* Close Button */
@@ -770,7 +772,9 @@
 
 /* Success Message */
 .craving-success {
-    position: absolute;
+    position: fixed;
+    z-index: 20;
+    box-sizing: border-box;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -789,6 +793,7 @@
     opacity: 0;
     pointer-events: none;
     transform: translate(-50%, -50%) scale(0.8);
+    visibility: hidden;
 }
 
 .success-icon {

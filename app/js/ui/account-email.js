@@ -1,8 +1,35 @@
-import { getAccountEmail, requestEmailChange } from '../firebase-auth.js';
+import { getAccountEmail, getCurrentUser, isDemoMode, requestEmailChange } from '../firebase-auth.js';
 import { t } from '../i18n/i18n.js';
+
+const HINT_KEY = 'email_hint_dismissed';
+const HINT_AFTER_MS = 3 * 24 * 60 * 60 * 1000;
+
+// One-time hint on the overview for accounts without an email address
+function initializeEmailHint() {
+    const card = document.getElementById('emailHintCard');
+    if (!card || isDemoMode() || getAccountEmail() || localStorage.getItem(HINT_KEY)) return;
+
+    // Not right after signing up
+    const created = Date.parse(getCurrentUser()?.metadata?.creationTime);
+    if (Date.now() - created < HINT_AFTER_MS) return;
+
+    const dismiss = () => {
+        localStorage.setItem(HINT_KEY, '1');
+        card.classList.add('phase-hidden');
+    };
+    document.getElementById('emailHintDismiss').addEventListener('click', dismiss);
+    document.getElementById('emailHintAdd').addEventListener('click', () => {
+        dismiss();
+        document.getElementById('accountEmailDetails').open = true;
+        document.getElementById('settingsBtn').click();
+    });
+    card.classList.remove('phase-hidden');
+}
 
 // Needs the signed-in user, so call it after checkAuth()
 export function initializeAccountEmail() {
+    initializeEmailHint();
+
     const form = document.getElementById('changeEmailForm');
     if (!form) return;
 

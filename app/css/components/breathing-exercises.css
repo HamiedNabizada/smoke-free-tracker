@@ -343,3 +343,35 @@
         font-size: 2rem;
     }
 }
+
+/* Im SOS-Fenster: Zähler im Kreis, Anweisung darunter (die Texte sind für den Kreis zu lang) */
+#sosBreathingActive .breathing-exercise-display {
+    width: auto;
+    height: auto;
+    min-height: 230px;
+    justify-content: flex-start;
+    padding-top: 175px;
+    box-sizing: border-box;
+}
+
+#sosBreathingActive .breathing-exercise-circle {
+    top: 18px;
+    left: 50%;
+    width: 130px;
+    height: 130px;
+    margin-left: -65px;
+    box-sizing: border-box;
+}
+
+#sosBreathingActive .breathing-phase-timer {
+    position: absolute;
+    top: 18px;
+    left: 0;
+    right: 0;
+    line-height: 130px;
+}
+
+#sosBreathingActive .breathing-instruction {
+    color: white;
+    margin-bottom: 0;
+}

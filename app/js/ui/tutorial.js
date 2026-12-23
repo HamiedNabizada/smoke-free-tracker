@@ -15,7 +15,7 @@ function tr(key, fallback, params = {}) {
 }
 
 let currentSlide = 1;
-const totalSlides = 5;
+const totalSlides = 4;
 
 /**
  * Initialize tutorial
@@ -35,17 +35,23 @@ export function initializeTutorial() {
         tutorialModal.classList.remove('hidden');
         currentSlide = 1;
         showSlide(1);
+        tutorialCloseBtn.focus();
     });
+
+    const closeTutorial = () => {
+        tutorialModal.classList.add('hidden');
+        tutorialBtn.focus();
+    };
 
     // Close tutorial
     tutorialCloseBtn.addEventListener('click', () => {
-        tutorialModal.classList.add('hidden');
+        closeTutorial();
     });
 
     // Close when clicking outside
     tutorialModal.addEventListener('click', (e) => {
         if (e.target === tutorialModal) {
-            tutorialModal.classList.add('hidden');
+            closeTutorial();
         }
     });
 
@@ -64,7 +70,7 @@ export function initializeTutorial() {
             showSlide(currentSlide);
         } else {
             // Close on last slide
-            tutorialModal.classList.add('hidden');
+            closeTutorial();
         }
     });
 
@@ -87,7 +93,7 @@ export function initializeTutorial() {
                 currentSlide++;
                 showSlide(currentSlide);
             } else if (e.key === 'Escape') {
-                tutorialModal.classList.add('hidden');
+                closeTutorial();
             }
         }
     });
@@ -117,6 +123,9 @@ function showSlide(slideNum) {
             dot.classList.add('active');
         }
     });
+
+    // Oben anfangen, auch wenn die vorige Seite gescrollt war
+    document.querySelector('.tutorial-modal-content').scrollTop = 0;
 
     // Update buttons
     const prevBtn = document.getElementById('tutorialPrevBtn');

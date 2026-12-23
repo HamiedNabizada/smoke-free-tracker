@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'byebyesmoke-v21';
+const CACHE_VERSION = 'byebyesmoke-v22';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DYNAMIC_CACHE = `${CACHE_VERSION}-dynamic`;
 

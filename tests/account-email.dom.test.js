@@ -88,12 +88,55 @@ describe('E-Mail-Adresse hinterlegen', () => {
     });
 });
 
+describe('Hinweis auf der Übersicht', () => {
+    const setup = () => {
+        document.body.innerHTML = `
+            <div id="emailHintCard" class="phase-hidden"><button id="emailHintAdd"></button><button id="emailHintDismiss"></button></div>
+            <button id="settingsBtn"></button><details id="accountEmailDetails"></details>`;
+        initializeAccountEmail();
+        return document.getElementById('emailHintCard');
+    };
+    beforeEach(() => localStorage.removeItem('email_hint_dismissed'));
+
+    it('erscheint ohne Adresse und bleibt nach dem Wegklicken weg', () => {
+        const card = setup();
+        expect(card.classList.contains('phase-hidden')).toBe(false);
+        document.getElementById('emailHintDismiss').click();
+        expect(card.classList.contains('phase-hidden')).toBe(true);
+        expect(setup().classList.contains('phase-hidden')).toBe(true);
+    });
+
+    it('kommt nicht direkt nach der Registrierung', () => {
+        fb.auth.currentUser = { ...user, metadata: { creationTime: new Date().toUTCString() } };
+        expect(setup().classList.contains('phase-hidden')).toBe(true);
+        fb.auth.currentUser = { ...user, metadata: { creationTime: new Date(Date.now() - 4 * 86400000).toUTCString() } };
+        expect(setup().classList.contains('phase-hidden')).toBe(false);
+    });
+
+    it('erscheint nicht mit hinterlegter Adresse und nicht in der Demo', () => {
+        fb.auth.currentUser = { uid: 'u1', email: 'anna@example.org' };
+        expect(setup().classList.contains('phase-hidden')).toBe(true);
+        fb.auth.currentUser = user;
+        startDemo();
+        expect(setup().classList.contains('phase-hidden')).toBe(true);
+    });
+});
+
 describe('Anmelden und Zurücksetzen', () => {
     it('nimmt Benutzername und E-Mail-Adresse an', async () => {
         await loginUser('anna', 'x');
-        expect(fb.signIn.mock.calls[0][1]).toBe('anna@byebyesmoke.app');
         await loginUser('anna@example.org', 'x');
-        expect(fb.signIn.mock.calls[1][1]).toBe('anna@example.org');
+        expect(fb.signIn.mock.calls.map((call) => call[1])).toEqual(['anna@konto.byebyesmoke.de', 'anna@example.org']);
+    });
+
+    it('findet auch ältere Konten, probiert bei anderen Fehlern aber nicht weiter', async () => {
+        fb.signIn.mockRejectedValueOnce({ code: 'auth/invalid-credential' });
+        await loginUser('anna', 'x');
+        expect(fb.signIn.mock.calls.map((call) => call[1])).toEqual(['anna@konto.byebyesmoke.de', 'anna@byebyesmoke.app']);
+
+        fb.signIn.mockReset().mockRejectedValue({ code: 'auth/network-request-failed' });
+        await expect(loginUser('anna', 'x')).rejects.toThrow();
+        expect(fb.signIn).toHaveBeenCalledTimes(1);
     });
 
     it('weist nur beim Benutzernamen auf die hinterlegte Adresse hin', async () => {

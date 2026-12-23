@@ -510,6 +510,13 @@ export default {
     },
 
     // SOS / Help
+    emailHint: {
+        title: 'Protect your progress',
+        text: 'If you forget your password, you cannot get back to your data without a stored email address. Adding one is optional.',
+        add: 'Add an email address',
+        dismiss: 'No thanks, do not show again'
+    },
+
     preparation: {
         title: 'Your quit day is planned',
         date: 'You start on {date}',
@@ -689,7 +696,7 @@ export default {
         },
         exercise: {
             badge: 'Movement',
-            source: 'In studies, 5 to 15 minutes of activity reduced cravings (Taylor et al. 2007)',
+            source: 'In studies, 5 to 15 minutes of brisk activity reduced cravings (Singh 2026)',
             nrt: 'Do you have nicotine spray, lozenges or gum at hand? Use them now as described in the package leaflet.'
         },
         breathing: {
@@ -1145,120 +1152,48 @@ export default {
 
     // Tutorial
     tutorial: {
-        title: 'Welcome to ByeByeSmoke!',
-        close: 'Close tutorial',
-        srTitle: 'Tutorial',
-        skip: 'Skip',
+        close: 'Close guide',
+        srTitle: 'Guide',
         next: 'Next',
         prev: 'Back',
-        finish: 'Finish',
-        // Navigation (HTML data-i18n keys)
-        nav: {
-            next: 'Next',
-            prev: 'Back'
-        },
-        // Slide 1: Welcome
-        slide1: {
+        finish: 'Done',
+        areas: {
             title: 'Welcome to ByeByeSmoke!',
-            text: 'Let us show you the most important features and how to install the app as a PWA.',
-            feature1: '📊 Track your progress',
-            feature2: '🏥 Health milestones',
-            feature3: '🆘 Help with cravings',
-            feature4: '🔔 Push notifications',
-            feature5: '📱 Install as app'
+            text: 'The app has five areas:',
+            overview: 'Smoke-free time, money saved and cigarettes not smoked',
+            milestones: 'What changes in your body, with sources',
+            achievements: 'Badges for what you have managed so far',
+            statistics: 'Your progress and savings goals',
+            help: 'SOS timer, breathing exercises and tips for cravings'
         },
-        // Slide 2: Features
-        slide2: {
-            title: 'The 4 main areas',
-            stats: {
-                title: '📊 Dashboard',
-                text: 'Your statistics at a glance'
-            },
-            milestones: {
-                title: '🏥 Milestones',
-                text: 'Track your health progress'
-            },
-            craving: {
-                title: '🆘 SOS Help',
-                text: '5-minute timer for cravings'
-            },
-            notifications: {
-                title: '🔔 Notifications',
-                text: 'Motivational push messages'
-            }
+        account: {
+            title: 'Good to know',
+            lapseTitle: 'Smoked again?',
+            lapseText: 'Add a smoking period in the settings. The progress you have made is kept.',
+            dateTitle: 'Not ready yet?',
+            dateText: 'You can choose a quit date in the future and prepare for it.',
+            emailTitle: 'Forgot your password?',
+            emailText: 'With an email address in the settings you can reset it. Adding one is optional.'
         },
-        // Slide 3: Install app
-        slide3: {
-            title: 'Install as App',
-            step1: {
-                title: 'iOS (Safari)',
-                text: 'Tap "Share" → "Add to Home Screen"'
-            },
-            step2: {
-                title: 'Android (Chrome)',
-                text: 'Tap ⋮ → "Install app"'
-            },
-            step3: {
-                title: 'Desktop',
-                text: 'Click the install icon in the address bar'
-            },
-            note: 'After installation, the app behaves like a native app!'
+        craving: {
+            title: 'When a craving hits',
+            sosTitle: 'Start the SOS timer',
+            sosText: 'Get through five minutes with tips, breathing exercises or a game.',
+            moveTitle: 'Move for a bit',
+            moveText: 'Walk briskly or climb stairs for 5 to 15 minutes.',
+            waterTitle: 'Drink something',
+            waterText: 'A large glass of water is a good distraction.'
         },
-        // Slide 4: Tips
-        slide4: {
-            title: 'Tips for your success',
-            warning: '💡 These tips help you through difficult moments:',
-            step1: {
-                title: '5-minute rule',
-                text: 'Wait 5 minutes - the craving will pass!'
-            },
-            step2: {
-                title: 'Drink water',
-                text: 'A large glass of water helps immediately.'
-            },
-            step3: {
-                title: 'Movement',
-                text: 'Short walk or stretching.'
-            },
-            step4: {
-                title: 'Breathing exercises',
-                text: 'Use the integrated breathing exercises.'
-            }
-        },
-        // Slide 5: Let's go
-        slide5: {
-            title: 'You are ready!',
-            text: 'Every day without a cigarette is a success. We believe in you!',
-            tipsTitle: 'Remember:',
-            tip1: '💪 You are stronger than any craving',
-            tip2: '📊 Use the app daily for motivation',
-            tip3: '🆘 When craving: press the SOS button',
-            tip4: '🎉 Celebrate every milestone!',
-            finalMessage: 'Let\'s go - you can do this!'
-        },
-        // Legacy slides array
-        slides: [
-            {
-                title: 'Your Companion',
-                content: 'This app accompanies you on your path to a smoke-free life. Track your progress and stay motivated!'
-            },
-            {
-                title: 'Dashboard',
-                content: 'The dashboard shows all important statistics at a glance: saved time, money, and your health progress.'
-            },
-            {
-                title: 'Milestones',
-                content: 'Celebrate every success! Your body recovers continuously - here you can see exactly what\'s happening.'
-            },
-            {
-                title: 'SOS Help',
-                content: 'For acute cravings, the craving timer helps with breathing exercises and distraction games.'
-            },
-            {
-                title: 'Let\'s go!',
-                content: 'You\'re ready! Every day without a cigarette is a success. We believe in you!'
-            }
-        ]
+        install: {
+            title: 'Install as an app',
+            iosTitle: 'iPhone and iPad (Safari)',
+            iosText: 'Tap “Share”, then “Add to Home Screen”.',
+            androidTitle: 'Android (Chrome)',
+            androidText: 'Tap ⋮, then “Install app”.',
+            desktopTitle: 'Computer',
+            desktopText: 'Click the install icon in the address bar.',
+            note: 'ByeByeSmoke then sits on your device as an icon and also opens without internet.'
+        }
     },
 
     // Weekly summary
@@ -1900,6 +1835,7 @@ export default {
         title: 'Distraction Games',
         intro: 'Distract yourself for a few minutes!',
         tap: {
+            name: 'Tap Challenge',
             description: 'Tap the targets!',
             fullDesc: 'Tap the targets as fast as you can!',
             hint: 'Tap the circles!'

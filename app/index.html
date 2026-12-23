@@ -65,7 +65,7 @@
         </nav>
 
         <!-- Main Dashboard -->
-        <main id="dashboard" class="dashboard" aria-live="polite">
+        <main id="dashboard" class="dashboard">
             <!-- Tab Panel: Übersicht -->
             <div class="tab-panel active" data-panel="overview" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
                 <!-- Offene Raucherphase -->
@@ -87,6 +87,14 @@
                     <p class="smoking-phase-card-text" id="smokingPhaseText"></p>
                     <p class="smoking-phase-card-progress" id="smokingPhaseProgress"></p>
                     <button type="button" class="smoking-phase-end-btn" id="endSmokingPhaseBtn" data-i18n="smokingPhases.card.end">Ich bin wieder rauchfrei</button>
+                </div>
+
+                <!-- Hinweis: noch keine E-Mail-Adresse -->
+                <div class="card email-hint-card phase-hidden" id="emailHintCard">
+                    <h2 data-i18n="emailHint.title">Fortschritt absichern</h2>
+                    <p data-i18n="emailHint.text">Wenn du dein Passwort vergisst, kommst du ohne hinterlegte E-Mail-Adresse nicht mehr an deine Daten. Du kannst freiwillig eine angeben.</p>
+                    <button type="button" class="smoking-phase-end-btn" id="emailHintAdd" data-i18n="emailHint.add">E-Mail-Adresse hinterlegen</button>
+                    <button type="button" class="email-hint-dismiss" id="emailHintDismiss" data-i18n="emailHint.dismiss">Nein danke, nicht mehr anzeigen</button>
                 </div>
 
                 <!-- Daily Motivation -->
@@ -810,7 +818,7 @@
                             <div class="exercise-prompt-icon" id="exercisePromptIcon">🏃</div>
                             <div class="exercise-prompt-text" id="exercisePromptText">Mach jetzt 10 Kniebeugen!</div>
                         </div>
-                        <div class="exercise-prompt-source" data-i18n="sos.exercise.source">Schon 5 bis 15 Minuten Bewegung senken in Studien das Verlangen (Taylor et al. 2007)</div>
+                        <div class="exercise-prompt-source" data-i18n="sos.exercise.source">Schon 5 bis 15 Minuten zügige Bewegung senken in Studien das Verlangen (Singh 2026)</div>
                     </div>
 
                     <div class="sos-quick-help">
@@ -830,7 +838,7 @@
                         <button class="sos-breathing-btn" id="startBoxBreathing">
                             <span class="exercise-icon">◻️</span>
                             <span class="exercise-info">
-                                <span class="exercise-name" data-i18n="sos.breathing.box.name">Box Breathing</span>
+                                <span class="exercise-name" data-i18n="sos.breathing.box.name">Box-Atmung</span>
                                 <span class="exercise-detail" data-i18n="sos.breathing.box.detail">4-4-4-4 | ~1 Min | Fokus</span>
                             </span>
                         </button>
@@ -844,7 +852,7 @@
                         <button class="sos-breathing-btn" id="startUrgeSurfing">
                             <span class="exercise-icon">🌊</span>
                             <span class="exercise-info">
-                                <span class="exercise-name" data-i18n="sos.breathing.urgeSurfing.name">Urge Surfing</span>
+                                <span class="exercise-name" data-i18n="sos.breathing.urgeSurfing.name">Welle reiten</span>
                                 <span class="exercise-detail" data-i18n="sos.breathing.urgeSurfing.detail">~3 Min | Achtsamkeit</span>
                             </span>
                         </button>
@@ -919,7 +927,7 @@
                     </form>
                     <p class="change-password-message" id="changePasswordMessage" role="status"></p>
                 </details>
-                <details class="change-password">
+                <details class="change-password" id="accountEmailDetails">
                     <summary data-i18n="settings.accountEmail.title">E-Mail-Adresse hinterlegen</summary>
                     <p class="settings-description" id="accountEmailStatus"></p>
                     <p class="settings-description" data-i18n="settings.accountEmail.description">Freiwillig: Damit kannst du dein Passwort zurücksetzen, wenn du es vergisst. Nach der Bestätigung meldest du dich mit dieser Adresse an, nicht mehr mit deinem Benutzernamen.</p>
@@ -1110,155 +1118,148 @@
     <!-- Tutorial Modal -->
     <div id="tutorialModal" class="tutorial-modal hidden" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
         <div class="tutorial-modal-content">
-            <button id="tutorialCloseBtn" class="tutorial-close-btn" data-i18n-aria="tutorial.close" aria-label="Tutorial schließen">✕</button>
-            <h2 id="tutorialTitle" class="sr-only" data-i18n="tutorial.srTitle">Tutorial</h2>
+            <button id="tutorialCloseBtn" class="tutorial-close-btn" data-i18n-aria="tutorial.close" aria-label="Anleitung schließen">✕</button>
+            <h2 id="tutorialTitle" class="sr-only" data-i18n="tutorial.srTitle">Anleitung</h2>
 
             <div class="tutorial-slides">
-                <!-- Slide 1: Willkommen -->
                 <div class="tutorial-slide active" data-slide="1">
-                    <div class="tutorial-icon">👋</div>
-                    <h2 data-i18n="tutorial.slide1.title">Willkommen bei ByeByeSmoke!</h2>
-                    <p data-i18n="tutorial.slide1.text">Lass uns dir die wichtigsten Features zeigen und wie du die App als PWA installieren kannst.</p>
-                    <ul class="tutorial-features">
-                        <li data-i18n="tutorial.slide1.feature1">📊 Verfolge deinen Fortschritt</li>
-                        <li data-i18n="tutorial.slide1.feature2">🏥 Gesundheitsmeilensteine</li>
-                        <li data-i18n="tutorial.slide1.feature3">🆘 Hilfe bei Verlangen</li>
-                        <li data-i18n="tutorial.slide1.feature4">🔔 Push-Benachrichtigungen</li>
-                        <li data-i18n="tutorial.slide1.feature5">📱 Als App installieren</li>
-                    </ul>
-                </div>
-
-                <!-- Slide 2: Hauptfunktionen -->
-                <div class="tutorial-slide" data-slide="2">
-                    <div class="tutorial-icon">📊</div>
-                    <h2 data-i18n="tutorial.slide2.title">Die 4 Hauptbereiche</h2>
+                    <div class="tutorial-icon" aria-hidden="true">👋</div>
+                    <h2 data-i18n="tutorial.areas.title">Willkommen bei ByeByeSmoke!</h2>
+                    <p data-i18n="tutorial.areas.text">Die App hat fünf Bereiche:</p>
                     <div class="tutorial-feature-list">
                         <div class="tutorial-feature-item">
-                            <div class="feature-icon">📈</div>
+                            <div class="feature-icon" aria-hidden="true">📊</div>
                             <div class="feature-content">
-                                <h3 data-i18n="tutorial.slide2.stats.title">📊 Dashboard</h3>
-                                <p data-i18n="tutorial.slide2.stats.text">Deine Statistiken auf einen Blick</p>
+                                <h3 data-i18n="nav.overview">Übersicht</h3>
+                                <p data-i18n="tutorial.areas.overview">Rauchfreie Zeit, gespartes Geld und nicht gerauchte Zigaretten</p>
                             </div>
                         </div>
                         <div class="tutorial-feature-item">
-                            <div class="feature-icon">🏥</div>
+                            <div class="feature-icon" aria-hidden="true">🏥</div>
                             <div class="feature-content">
-                                <h3 data-i18n="tutorial.slide2.milestones.title">🏥 Meilensteine</h3>
-                                <p data-i18n="tutorial.slide2.milestones.text">Verfolge deine Gesundheitsfortschritte</p>
+                                <h3 data-i18n="nav.milestones">Meilensteine</h3>
+                                <p data-i18n="tutorial.areas.milestones">Was sich im Körper verändert, mit Quellen</p>
                             </div>
                         </div>
                         <div class="tutorial-feature-item">
-                            <div class="feature-icon">🆘</div>
+                            <div class="feature-icon" aria-hidden="true">🏆</div>
                             <div class="feature-content">
-                                <h3 data-i18n="tutorial.slide2.craving.title">🆘 SOS-Hilfe</h3>
-                                <p data-i18n="tutorial.slide2.craving.text">5-Minuten-Timer bei Verlangen</p>
+                                <h3 data-i18n="nav.achievements">Erfolge</h3>
+                                <p data-i18n="tutorial.areas.achievements">Abzeichen für das, was du geschafft hast</p>
                             </div>
                         </div>
                         <div class="tutorial-feature-item">
-                            <div class="feature-icon">🔔</div>
+                            <div class="feature-icon" aria-hidden="true">📈</div>
                             <div class="feature-content">
-                                <h3 data-i18n="tutorial.slide2.notifications.title">🔔 Benachrichtigungen</h3>
-                                <p data-i18n="tutorial.slide2.notifications.text">Motivierende Push-Nachrichten</p>
+                                <h3 data-i18n="nav.statistics">Statistiken</h3>
+                                <p data-i18n="tutorial.areas.statistics">Dein Verlauf und deine Sparziele</p>
+                            </div>
+                        </div>
+                        <div class="tutorial-feature-item">
+                            <div class="feature-icon" aria-hidden="true">🆘</div>
+                            <div class="feature-content">
+                                <h3 data-i18n="nav.help">Hilfe</h3>
+                                <p data-i18n="tutorial.areas.help">SOS-Timer, Atemübungen und Tipps bei Verlangen</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Slide 3: Android Installation -->
+                <div class="tutorial-slide" data-slide="2">
+                    <div class="tutorial-icon" aria-hidden="true">⚙️</div>
+                    <h2 data-i18n="tutorial.account.title">Gut zu wissen</h2>
+                    <div class="tutorial-feature-list">
+                        <div class="tutorial-feature-item">
+                            <div class="feature-icon" aria-hidden="true">🚬</div>
+                            <div class="feature-content">
+                                <h3 data-i18n="tutorial.account.lapseTitle">Wieder geraucht?</h3>
+                                <p data-i18n="tutorial.account.lapseText">Trag unter Einstellungen eine Raucherphase ein. Dein bisheriger Fortschritt bleibt erhalten.</p>
+                            </div>
+                        </div>
+                        <div class="tutorial-feature-item">
+                            <div class="feature-icon" aria-hidden="true">📅</div>
+                            <div class="feature-content">
+                                <h3 data-i18n="tutorial.account.dateTitle">Noch nicht so weit?</h3>
+                                <p data-i18n="tutorial.account.dateText">Du kannst ein Rauchstopp-Datum in der Zukunft wählen und dich darauf vorbereiten.</p>
+                            </div>
+                        </div>
+                        <div class="tutorial-feature-item">
+                            <div class="feature-icon" aria-hidden="true">✉️</div>
+                            <div class="feature-content">
+                                <h3 data-i18n="tutorial.account.emailTitle">Passwort vergessen?</h3>
+                                <p data-i18n="tutorial.account.emailText">Mit einer E-Mail-Adresse in den Einstellungen kannst du es zurücksetzen. Sie ist freiwillig.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="tutorial-slide" data-slide="3">
-                    <div class="tutorial-icon">🤖</div>
-                    <h2 data-i18n="tutorial.slide3.title">Als App installieren</h2>
-                    <div class="install-steps">
-                        <div class="install-step">
-                            <div class="step-number">1</div>
-                            <div class="step-content">
-                                <h3 data-i18n="tutorial.slide3.step1.title">iOS (Safari)</h3>
-                                <p data-i18n="tutorial.slide3.step1.text">Tippe auf "Teilen" → "Zum Home-Bildschirm"</p>
+                    <div class="tutorial-icon" aria-hidden="true">🆘</div>
+                    <h2 data-i18n="tutorial.craving.title">Wenn das Verlangen kommt</h2>
+                    <div class="tutorial-feature-list">
+                        <div class="tutorial-feature-item">
+                            <div class="feature-icon" aria-hidden="true">⏱️</div>
+                            <div class="feature-content">
+                                <h3 data-i18n="tutorial.craving.sosTitle">SOS-Timer starten</h3>
+                                <p data-i18n="tutorial.craving.sosText">Fünf Minuten überbrücken, mit Tipps, Atemübungen oder einem Spiel.</p>
                             </div>
                         </div>
-                        <div class="install-step">
-                            <div class="step-number">2</div>
-                            <div class="step-content">
-                                <h3 data-i18n="tutorial.slide3.step2.title">Android (Chrome)</h3>
-                                <p data-i18n="tutorial.slide3.step2.text">Tippe auf ⋮ → "App installieren"</p>
+                        <div class="tutorial-feature-item">
+                            <div class="feature-icon" aria-hidden="true">🚶</div>
+                            <div class="feature-content">
+                                <h3 data-i18n="tutorial.craving.moveTitle">Kurz bewegen</h3>
+                                <p data-i18n="tutorial.craving.moveText">Geh 5 bis 15 Minuten zügig oder steig Treppen.</p>
                             </div>
                         </div>
-                        <div class="install-step">
-                            <div class="step-number">3</div>
-                            <div class="step-content">
-                                <h3 data-i18n="tutorial.slide3.step3.title">Desktop</h3>
-                                <p data-i18n="tutorial.slide3.step3.text">Klicke auf das Installations-Symbol in der Adressleiste</p>
+                        <div class="tutorial-feature-item">
+                            <div class="feature-icon" aria-hidden="true">💧</div>
+                            <div class="feature-content">
+                                <h3 data-i18n="tutorial.craving.waterTitle">Etwas trinken</h3>
+                                <p data-i18n="tutorial.craving.waterText">Ein großes Glas Wasser lenkt ab.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="install-note" data-i18n="tutorial.slide3.note">Nach der Installation verhält sich die App wie eine native App!</div>
                 </div>
 
-                <!-- Slide 4: iOS Installation -->
                 <div class="tutorial-slide" data-slide="4">
-                    <div class="tutorial-icon">🍎</div>
-                    <h2 data-i18n="tutorial.slide4.title">Tipps für deinen Erfolg</h2>
-                    <div class="install-steps">
-                        <div class="install-step">
-                            <div class="step-number">1</div>
-                            <div class="step-content">
-                                <h3 data-i18n="tutorial.slide4.step1.title">5-Minuten-Regel</h3>
-                                <p data-i18n="tutorial.slide4.step1.text">Warte 5 Minuten - das Verlangen vergeht!</p>
+                    <div class="tutorial-icon" aria-hidden="true">📱</div>
+                    <h2 data-i18n="tutorial.install.title">Als App installieren</h2>
+                    <div class="tutorial-feature-list">
+                        <div class="tutorial-feature-item">
+                            <div class="feature-icon" aria-hidden="true">🍎</div>
+                            <div class="feature-content">
+                                <h3 data-i18n="tutorial.install.iosTitle">iPhone und iPad (Safari)</h3>
+                                <p data-i18n="tutorial.install.iosText">Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“.</p>
                             </div>
                         </div>
-                        <div class="install-step">
-                            <div class="step-number">2</div>
-                            <div class="step-content">
-                                <h3 data-i18n="tutorial.slide4.step2.title">Wasser trinken</h3>
-                                <p data-i18n="tutorial.slide4.step2.text">Ein großes Glas Wasser hilft sofort.</p>
+                        <div class="tutorial-feature-item">
+                            <div class="feature-icon" aria-hidden="true">🤖</div>
+                            <div class="feature-content">
+                                <h3 data-i18n="tutorial.install.androidTitle">Android (Chrome)</h3>
+                                <p data-i18n="tutorial.install.androidText">Tippe auf ⋮ und dann auf „App installieren“.</p>
                             </div>
                         </div>
-                        <div class="install-step">
-                            <div class="step-number">3</div>
-                            <div class="step-content">
-                                <h3 data-i18n="tutorial.slide4.step3.title">Bewegung</h3>
-                                <p data-i18n="tutorial.slide4.step3.text">Kurzer Spaziergang oder Stretching.</p>
-                            </div>
-                        </div>
-                        <div class="install-step">
-                            <div class="step-number">4</div>
-                            <div class="step-content">
-                                <h3 data-i18n="tutorial.slide4.step4.title">Atemübungen</h3>
-                                <p data-i18n="tutorial.slide4.step4.text">Nutze die integrierten Atemübungen.</p>
+                        <div class="tutorial-feature-item">
+                            <div class="feature-icon" aria-hidden="true">💻</div>
+                            <div class="feature-content">
+                                <h3 data-i18n="tutorial.install.desktopTitle">Computer</h3>
+                                <p data-i18n="tutorial.install.desktopText">Klicke auf das Installationssymbol in der Adressleiste.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="install-note install-note-warning" data-i18n="tutorial.slide4.warning">💡 Diese Tipps helfen dir durch schwierige Momente:</div>
-                </div>
-
-                <!-- Slide 5: Fertig -->
-                <div class="tutorial-slide" data-slide="5">
-                    <div class="tutorial-icon">🎉</div>
-                    <h2 data-i18n="tutorial.slide5.title">Du bist bereit!</h2>
-                    <p data-i18n="tutorial.slide5.text">Jeder Tag ohne Zigarette ist ein Erfolg. Wir glauben an dich!</p>
-                    <div class="tutorial-final-tips">
-                        <h3 data-i18n="tutorial.slide5.tipsTitle">Denk daran:</h3>
-                        <ul>
-                            <li data-i18n="tutorial.slide5.tip1">💪 Du bist stärker als jedes Verlangen</li>
-                            <li data-i18n="tutorial.slide5.tip2">📊 Nutze die App täglich für Motivation</li>
-                            <li data-i18n="tutorial.slide5.tip3">🆘 Bei Verlangen: SOS-Button drücken</li>
-                            <li data-i18n="tutorial.slide5.tip4">🎉 Feiere jeden Meilenstein!</li>
-                        </ul>
-                    </div>
-                    <p class="tutorial-final-message" data-i18n="tutorial.slide5.finalMessage">Los geht's - du schaffst das!</p>
+                    <div class="install-note" data-i18n="tutorial.install.note">ByeByeSmoke liegt dann als Symbol auf deinem Gerät und öffnet sich auch ohne Internet.</div>
                 </div>
             </div>
 
             <div class="tutorial-navigation">
-                <button id="tutorialPrevBtn" class="tutorial-nav-btn" disabled data-i18n="tutorial.nav.prev">Zurück</button>
+                <button id="tutorialPrevBtn" class="tutorial-nav-btn" disabled data-i18n="tutorial.prev">Zurück</button>
                 <div class="tutorial-dots" id="tutorialDots">
                     <span class="tutorial-dot active" data-slide="1"></span>
                     <span class="tutorial-dot" data-slide="2"></span>
                     <span class="tutorial-dot" data-slide="3"></span>
                     <span class="tutorial-dot" data-slide="4"></span>
-                    <span class="tutorial-dot" data-slide="5"></span>
                 </div>
-                <button id="tutorialNextBtn" class="tutorial-nav-btn" data-i18n="tutorial.nav.next">Weiter</button>
+                <button id="tutorialNextBtn" class="tutorial-nav-btn" data-i18n="tutorial.next">Weiter</button>
             </div>
         </div>
     </div>

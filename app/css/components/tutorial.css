@@ -70,7 +70,6 @@
 
 /* Tutorial Slides */
 .tutorial-slides {
-    min-height: 400px;
     position: relative;
 }
 
@@ -124,25 +123,7 @@
     color: #a0aec0;
 }
 
-/* Slide 1: Features List */
-.tutorial-features {
-    list-style: none;
-    padding: 0;
-    margin: 30px 0;
-}
-
-.tutorial-features li {
-    padding: 15px;
-    margin: 10px 0;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border-radius: 10px;
-    font-size: 1.1rem;
-    text-align: center;
-    font-weight: 600;
-}
-
-/* Slide 2: Feature Items */
+/* Einträge je Seite */
 .tutorial-feature-list {
     display: flex;
     flex-direction: column;
@@ -194,63 +175,6 @@
     color: #a0aec0;
 }
 
-/* Slides 3 & 4: Installation Steps */
-.install-steps {
-    margin: 30px 0;
-}
-
-.install-step {
-    display: flex;
-    gap: 20px;
-    margin-bottom: 25px;
-    padding: 20px;
-    background: #f7fafc;
-    border-radius: 12px;
-}
-
-.dark-mode .install-step {
-    background: rgba(255, 255, 255, 0.05);
-}
-
-.step-number {
-    width: 40px;
-    height: 40px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.3rem;
-    font-weight: 700;
-    flex-shrink: 0;
-}
-
-.step-content {
-    flex: 1;
-}
-
-.step-content h3 {
-    margin: 0 0 8px 0;
-    color: #333;
-    font-size: 1.1rem;
-}
-
-.dark-mode .step-content h3 {
-    color: #e2e8f0;
-}
-
-.step-content p {
-    margin: 0;
-    text-align: left;
-    font-size: 0.95rem;
-    color: #666;
-}
-
-.dark-mode .step-content p {
-    color: #a0aec0;
-}
-
 .install-note {
     padding: 15px;
     background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
@@ -261,71 +185,21 @@
     margin-top: 20px;
 }
 
-.install-note-warning {
-    background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
-}
-
-/* Slide 5: Final Tips */
-.tutorial-final-tips {
-    background: #f7fafc;
-    padding: 20px;
-    border-radius: 12px;
-    margin: 20px 0;
-}
-
-.dark-mode .tutorial-final-tips {
-    background: rgba(255, 255, 255, 0.05);
-}
-
-.tutorial-final-tips h3 {
-    margin-top: 0;
-    color: #667eea;
-    font-size: 1.2rem;
-}
-
-.dark-mode .tutorial-final-tips h3 {
-    color: #90cdf4;
-}
-
-.tutorial-final-tips ul {
-    list-style: none;
-    padding: 0;
-    margin: 15px 0 0 0;
-}
-
-.tutorial-final-tips li {
-    padding: 10px 0;
-    color: #333;
-    font-size: 1rem;
-}
-
-.dark-mode .tutorial-final-tips li {
-    color: #e2e8f0;
-}
-
-.tutorial-final-message {
-    font-size: 1.3rem;
-    font-weight: 700;
-    text-align: center;
-    color: #667eea !important;
-    margin-top: 20px;
-}
-
-.dark-mode .tutorial-final-message {
-    color: #90cdf4 !important;
-}
-
 /* Navigation */
 .tutorial-navigation {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 40px;
-    padding-top: 20px;
+    position: sticky;
+    bottom: -40px;
+    margin: 20px -40px -40px;
+    padding: 16px 40px;
+    background: white;
     border-top: 2px solid #e0e0e0;
 }
 
 .dark-mode .tutorial-navigation {
+    background: #2d3748;
     border-top-color: rgba(255, 255, 255, 0.1);
 }
 
@@ -392,7 +266,8 @@
     }
 
     .tutorial-icon {
-        font-size: 3rem;
+        font-size: 2.2rem;
+        margin-bottom: 8px;
     }
 
     .tutorial-slide h2 {
@@ -403,13 +278,18 @@
         font-size: 1rem;
     }
 
-    .tutorial-features li {
-        font-size: 1rem;
-        padding: 12px;
+    .tutorial-feature-list {
+        gap: 10px;
     }
 
     .tutorial-feature-item {
-        padding: 15px;
+        padding: 10px 12px;
+    }
+
+    .tutorial-navigation {
+        bottom: -30px;
+        margin: 16px -20px -30px;
+        padding: 12px 20px;
     }
 
     .feature-icon {
@@ -417,17 +297,6 @@
     }
 
     .feature-content h3 {
-        font-size: 1.1rem;
-    }
-
-    .install-step {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .step-number {
-        width: 35px;
-        height: 35px;
         font-size: 1.1rem;
     }
 
