@@ -1,6 +1,6 @@
 import { calculateStats } from '../utils/calculations.js';
 import { updateCompactCravingStats } from './craving-stats.js';
-import { recordCraving, getCravingCount } from '../firebase-auth.js';
+import { recordCraving, getCravingCount, showToast } from '../firebase-auth.js';
 import { MINI_GAMES } from './mini-games.js';
 import { t, isInitialized } from '../i18n/i18n.js';
 
@@ -1200,6 +1200,21 @@ function endMemoryGame(container, moves) {
 
 // ========== MAIN TIMER FUNCTIONS ==========
 
+// One SOS session is counted at most once (double clicks, timer end + close)
+let cravingCounted = false;
+
+async function countCravingOnce() {
+    if (cravingCounted) return;
+    cravingCounted = true;
+
+    try {
+        await recordCraving();
+    } catch (error) {
+        console.error('Error counting craving:', error);
+        showToast(tr('cravingTimer.countFailed', 'Das Verlangen konnte nicht gezählt werden.'), 5000, 'error');
+    }
+}
+
 function openSosHub() {
     const overlay = document.getElementById('cravingOverlay');
     overlay.classList.remove('hidden');
@@ -1222,6 +1237,7 @@ function startCravingTimer() {
 
     // Reset state
     secondsRemaining = 300;
+    cravingCounted = false;
     if (cravingSuccess) cravingSuccess.classList.add('hidden');
     if (sosContent) sosContent.classList.remove('hidden');
     if (sosTabs) sosTabs.classList.remove('hidden');
@@ -1298,9 +1314,10 @@ async function showSuccessMessage() {
     let currentCount = 0;
 
     if (shouldCount) {
-        await recordCraving();
+        await countCravingOnce();
         const result = await getCravingCount();
-        currentCount = result.count;
+        // Offline the cache may not know today's total yet
+        currentCount = Math.max(result.count, 1);
         updateCompactCravingStats();
     }
 
@@ -1366,7 +1383,7 @@ function startBreathingAnimation() {
     }, 4000);
 }
 
-async function closeCravingOverlay() {
+function closeCravingOverlay() {
     const overlay = document.getElementById('cravingOverlay');
     const countCheckbox = document.getElementById('countCravingCheckbox');
     const cravingSuccess = document.getElementById('cravingSuccess');
@@ -1377,8 +1394,8 @@ async function closeCravingOverlay() {
 
     // Only count if checkbox is checked, some time was spent, and NOT already counted
     if (countCheckbox && countCheckbox.checked && timeSpent >= 10 && !isSuccessScreenVisible) {
-        await recordCraving();
-        updateCompactCravingStats();
+        // Not awaited: closing must work even if counting fails or hangs
+        countCravingOnce().then(updateCompactCravingStats);
     }
 
     // Hide overlay

@@ -4,7 +4,7 @@
 
 import { calculateStats } from '../utils/calculations.js';
 import { auth, db, getUserData, isDemoMode, getDemoCravingEvents } from '../firebase-auth.js';
-import { collection, query, where, getDocs, orderBy } from '../firebase-init.js';
+import { collection, query, where, getDocs } from '../firebase-init.js';
 import { t, isInitialized } from '../i18n/i18n.js';
 
 // Helper for translation with fallback
@@ -143,32 +143,28 @@ async function getCravingEventsForExport() {
     const user = auth.currentUser;
     if (!user) return [];
 
-    try {
-        // Return demo data in demo mode
-        if (isDemoMode()) {
-            return getDemoCravingEvents();
-        }
-
-        const cravingsQuery = query(
-            collection(db, 'craving_events'),
-            where('user_id', '==', user.uid),
-            orderBy('date', 'desc')
-        );
-        const snapshot = await getDocs(cravingsQuery);
-
-        const events = [];
-        snapshot.forEach(docSnap => {
-            events.push({
-                date: docSnap.data().date,
-                count: docSnap.data().count
-            });
-        });
-
-        return events;
-    } catch (error) {
-        console.error('[DataExport] Error loading craving events:', error);
-        return [];
+    // Return demo data in demo mode
+    if (isDemoMode()) {
+        return getDemoCravingEvents();
     }
+
+    // No orderBy: it would need a composite index. Errors go to the caller,
+    // so an incomplete export is not reported as a success.
+    const cravingsQuery = query(
+        collection(db, 'craving_events'),
+        where('user_id', '==', user.uid)
+    );
+    const snapshot = await getDocs(cravingsQuery);
+
+    const events = [];
+    snapshot.forEach(docSnap => {
+        events.push({
+            date: docSnap.data().date,
+            count: docSnap.data().count
+        });
+    });
+
+    return events.sort((a, b) => b.date.localeCompare(a.date));
 }
 
 /**

@@ -6,6 +6,7 @@
 import { auth, db, isDemoMode, blockDemoWrite, checkWriteLimit, incrementWriteCount } from '../firebase-auth.js';
 import { doc, getDoc, updateDoc } from '../firebase-init.js';
 import { t, isInitialized } from '../i18n/i18n.js';
+import { localDateKey } from '../utils/date.js';
 
 // Helper for translation with fallback
 function tr(key, fallback, params = {}) {
@@ -37,9 +38,27 @@ export async function initializeNotifications() {
     setupNotificationToggles();
 
     // Check if notifications are already granted
-    if (Notification.permission === 'granted') {
+    if (window.Notification?.permission === 'granted') {
         document.getElementById('notificationsEnabled').checked = notificationSettings.enabled;
         enableNotificationOptions(notificationSettings.enabled);
+
+        // Timers do not survive a reload
+        if (notificationSettings.enabled) {
+            scheduleNotifications();
+        }
+    }
+}
+
+/**
+ * Show a notification. Android Chrome does not allow new Notification(),
+ * so the service worker is used where one is registered.
+ */
+export async function showAppNotification(title, options) {
+    const registration = await navigator.serviceWorker?.getRegistration();
+    if (registration?.active) {
+        await registration.showNotification(title, options);
+    } else {
+        new Notification(title, options);
     }
 }
 
@@ -81,7 +100,7 @@ async function loadNotificationSettings() {
             document.getElementById('milestonesEnabled').checked = notificationSettings.milestones;
             document.getElementById('dailyMotivationEnabled').checked = notificationSettings.dailyMotivation;
 
-            if (notificationSettings.enabled && Notification.permission === 'granted') {
+            if (notificationSettings.enabled && window.Notification?.permission === 'granted') {
                 enableNotificationOptions(true);
             }
         }
@@ -248,6 +267,9 @@ function scheduleMilestoneNotifications() {
     // Milestone checks happen in checkMilestoneNotifications() called from dashboard
 }
 
+// Last known value of health_milestones_notified, saves a read every minute
+let lastNotifiedCount = null;
+
 /**
  * Check if user reached a new milestone and send notification
  */
@@ -261,24 +283,28 @@ export async function checkMilestoneNotifications(currentMilestone) {
     // Skip in demo mode
     if (isDemoMode()) return;
 
+    const reachedCount = currentMilestone ? currentMilestone.index + 1 : 0;
+    if (lastNotifiedCount !== null && reachedCount <= lastNotifiedCount) return;
+
     try {
         // Anzahl bereits gemeldeter Meilensteine (eigenes Feld, unabhängig von der alten Listenposition)
         const docRef = doc(db, 'users', user.uid);
         const docSnap = await getDoc(docRef);
         const notifiedCount = docSnap.data()?.health_milestones_notified;
-        const reachedCount = currentMilestone ? currentMilestone.index + 1 : 0;
 
         // Erster Lauf nach der Umstellung: nur merken, keine Nachmeldung alter Meilensteine
         if (notifiedCount === undefined || notifiedCount === null) {
             await updateDoc(docRef, { health_milestones_notified: reachedCount });
+            lastNotifiedCount = reachedCount;
             return;
         }
+        lastNotifiedCount = notifiedCount;
 
         if (currentMilestone && reachedCount > notifiedCount) {
             const milestoneTitle = tr('notifications.milestoneReached', 'Meilenstein erreicht!');
             const title = tr(`milestonesData.${currentMilestone.id}.title`, currentMilestone.title);
             const description = tr(`milestonesData.${currentMilestone.id}.description`, currentMilestone.description);
-            new Notification(`🎉 ${milestoneTitle}`, {
+            await showAppNotification(`🎉 ${milestoneTitle}`, {
                 body: `${title}\n${description}`,
                 icon: './icon.png',
                 badge: './icon.png',
@@ -287,6 +313,7 @@ export async function checkMilestoneNotifications(currentMilestone) {
             });
 
             await updateDoc(docRef, { health_milestones_notified: reachedCount });
+            lastNotifiedCount = reachedCount;
 
             console.log('[Notifications] Milestone notification sent:', currentMilestone.id);
         }
@@ -295,33 +322,23 @@ export async function checkMilestoneNotifications(currentMilestone) {
     }
 }
 
+// Day for which the motivation is already handled (saves reads)
+let motivationDoneDate = null;
+
 /**
- * Schedule daily motivation notification (10:00 AM)
+ * Schedule daily motivation notification (from 10:00 AM)
  */
 function scheduleDailyMotivation() {
     console.log('[Notifications] Daily motivation activated');
+    cancelDailyMotivation();
 
-    // Check every minute if it's time to send
-    const intervalId = setInterval(() => {
-        const now = new Date();
-        const hours = now.getHours();
-        const minutes = now.getMinutes();
-
-        // Send at 10:00 AM
-        if (hours === 10 && minutes === 0) {
-            sendDailyMotivation();
-        }
-    }, 60000); // Check every minute
-
-    // Store interval ID for cancellation
-    window.dailyMotivationInterval = intervalId;
-
-    // Also check immediately if we're past 10 AM today and haven't sent yet
+    // Background timers are throttled, so "from 10:00" instead of exactly 10:00
+    window.dailyMotivationInterval = setInterval(checkTodaysMotivation, 60000);
     checkTodaysMotivation();
 }
 
 /**
- * Check if we already sent today's motivation
+ * Send today's motivation if it is due and has not been sent yet
  */
 async function checkTodaysMotivation() {
     const user = auth.currentUser;
@@ -330,19 +347,20 @@ async function checkTodaysMotivation() {
     // Skip in demo mode
     if (isDemoMode()) return;
 
+    const now = new Date();
+    const today = localDateKey(now);
+    if (now.getHours() < 10 || motivationDoneDate === today) return;
+    motivationDoneDate = today;
+
     try {
         const docRef = doc(db, 'users', user.uid);
         const docSnap = await getDoc(docRef);
-        const lastSent = docSnap.data()?.last_daily_motivation;
 
-        const today = new Date().toISOString().split('T')[0];
-        const now = new Date();
-
-        // If we haven't sent today and it's past 10 AM, send now
-        if ((!lastSent || lastSent !== today) && now.getHours() >= 10) {
-            sendDailyMotivation();
+        if (docSnap.data()?.last_daily_motivation !== today) {
+            await sendDailyMotivation();
         }
     } catch (error) {
+        motivationDoneDate = null; // try again
         console.error('[Notifications] Error checking daily motivation:', error);
     }
 }
@@ -375,7 +393,7 @@ async function sendDailyMotivation() {
     const randomMotivation = motivations[Math.floor(Math.random() * motivations.length)];
     const dailyTitle = tr('notifications.dailyMotivation', 'Tägliche Motivation');
 
-    new Notification(`💪 ${dailyTitle}`, {
+    await showAppNotification(`💪 ${dailyTitle}`, {
         body: randomMotivation,
         icon: './icon.png',
         badge: './icon.png',
@@ -385,7 +403,7 @@ async function sendDailyMotivation() {
 
     // Update last sent date
     try {
-        const today = new Date().toISOString().split('T')[0];
+        const today = localDateKey();
         const docRef = doc(db, 'users', user.uid);
         await updateDoc(docRef, {
             last_daily_motivation: today
@@ -410,14 +428,14 @@ function cancelDailyMotivation() {
 /**
  * Send test notification
  */
-export function sendTestNotification() {
+export async function sendTestNotification() {
     if (Notification.permission !== 'granted') {
         console.warn('[Notifications] Permission not granted');
         return;
     }
 
     const testBody = tr('notifications.testSuccess', 'Benachrichtigungen funktionieren!');
-    new Notification('🎉 ByeByeSmoke', {
+    await showAppNotification('🎉 ByeByeSmoke', {
         body: testBody,
         icon: './icon.png',
         badge: './icon.png',

@@ -459,6 +459,7 @@ export default {
             willGain: '{time} Lebenszeit gewonnen haben',
             alerts: {
                 invalidDays: 'Bitte gib eine gültige Anzahl an Tagen ein!',
+                noPrice: 'Trage in den Einstellungen einen Packungspreis über 0 ein, um ein Geldziel zu berechnen.',
                 invalidMoney: 'Bitte gib einen gültigen Geldbetrag ein!'
             },
             achieved: '{percent}% erreicht',
@@ -681,6 +682,7 @@ export default {
 
     // Craving Timer (inline game/breathing translations)
     cravingTimer: {
+        countFailed: 'Das Verlangen konnte nicht gezählt werden.',
         tips: {
             breathe: 'Atme tief ein und langsam aus. Zähle dabei bis 4.',
             strong: 'Du bist stärker als jedes Verlangen. Du schaffst das!',
@@ -1208,6 +1210,9 @@ export default {
 
     // Auth
     auth: {
+        deletePasswordPrompt: 'Gib zur Bestätigung dein Passwort ein. Dein Account und alle Daten werden gelöscht.',
+        deleteWrongPassword: 'Falsches Passwort. Es wurde nichts gelöscht.',
+        deleteCancel: 'Abbrechen',
         notLoggedIn: 'Nicht angemeldet',
         registerFailed: 'Registrierung fehlgeschlagen',
         usernameTaken: 'Benutzername bereits vergeben',

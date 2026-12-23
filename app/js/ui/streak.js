@@ -5,6 +5,7 @@
  */
 
 import { t } from '../i18n/i18n.js';
+import { localDateKey } from '../utils/date.js';
 
 const STREAK_KEYS = {
     LAST_VISIT: 'streak_last_visit',
@@ -16,7 +17,7 @@ const STREAK_KEYS = {
  * Returns current streak count
  */
 export function initializeStreak() {
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDateKey();
     const lastVisit = localStorage.getItem(STREAK_KEYS.LAST_VISIT);
     let streak = parseInt(localStorage.getItem(STREAK_KEYS.COUNT) || '0', 10);
 

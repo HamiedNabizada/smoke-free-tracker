@@ -3,6 +3,8 @@
  * Stores changes when offline and syncs when back online
  */
 
+import { localDateKey } from './date.js';
+
 const QUEUE_KEY = 'byebyesmoke_offline_queue';
 let isOnline = navigator.onLine;
 let isSyncing = false;
@@ -272,7 +274,7 @@ export function queueCravingRecord() {
     addToQueue({
         type: 'record_craving',
         data: {
-            date: now.toISOString().split('T')[0],
+            date: localDateKey(now),
             hour: now.getHours(),
             dayOfWeek: now.getDay()
         }

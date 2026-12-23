@@ -1,6 +1,7 @@
 // Firebase Authentication Helper Functions (Modular API)
 
 import { t, isInitialized } from './i18n/i18n.js';
+import { localDateKey, parseDateKey } from './utils/date.js';
 
 // Helper for translation with fallback
 function tr(key, fallback, params = {}) {
@@ -19,18 +20,19 @@ import {
   createUserWithEmailAndPassword,
   signOut,
   updateProfile,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
   doc,
   getDoc,
   setDoc,
   updateDoc,
-  deleteDoc,
   collection,
   query,
   where,
   getDocs,
   writeBatch,
-  runTransaction,
-  serverTimestamp
+  serverTimestamp,
+  increment
 } from './firebase-init.js';
 
 // ============================================
@@ -61,6 +63,12 @@ function invalidateCache(key) {
     _cache.delete(key);
 }
 
+function invalidateCachePrefix(prefix) {
+    for (const key of _cache.keys()) {
+        if (key.startsWith(prefix)) _cache.delete(key);
+    }
+}
+
 function clearUserCache() {
     _cache.clear();
 }
@@ -76,7 +84,7 @@ const WRITE_LIMITS = {
 };
 
 function getWriteCountKey(type) {
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDateKey();
     return `write_count_${type}_${today}`;
 }
 
@@ -277,7 +285,7 @@ function getDemoCravingEvents() {
   function getDateDaysAgo(days) {
     const date = new Date();
     date.setDate(date.getDate() - days);
-    return date.toISOString().split('T')[0];
+    return localDateKey(date);
   }
 
   return [
@@ -459,6 +467,70 @@ async function updateUserData(updates, options = {}) {
   }
 }
 
+// Ask for the password in a modal (window.prompt would show it in plain text).
+// Resolves with null if the user cancels.
+function askPassword() {
+  return new Promise((resolve) => {
+    const modal = document.createElement('div');
+    modal.className = 'settings-modal';
+    modal.innerHTML = `
+      <form class="settings-modal-content" id="reauthForm">
+        <div class="form-group">
+          <label for="reauthPassword">${tr('auth.deletePasswordPrompt', 'Gib zur Bestätigung dein Passwort ein. Dein Account und alle Daten werden gelöscht.')}</label>
+          <input type="password" id="reauthPassword" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="delete-account-btn">${tr('auth.deleteAccountAction', 'Account löschen')}</button>
+        <button type="button" class="save-settings-btn" id="reauthCancel">${tr('auth.deleteCancel', 'Abbrechen')}</button>
+      </form>
+    `;
+    document.body.appendChild(modal);
+
+    const input = modal.querySelector('#reauthPassword');
+    const close = (value) => {
+      modal.remove();
+      resolve(value);
+    };
+    modal.querySelector('#reauthForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      close(input.value);
+    });
+    modal.querySelector('#reauthCancel').addEventListener('click', () => close(null));
+    input.focus();
+  });
+}
+
+const BATCH_LIMIT = 500; // Firestore maximum per writeBatch
+
+// Delete all data and then the auth user. Needs a fresh login.
+async function deleteUserDataAndAccount(user) {
+  const userRef = doc(db, 'users', user.uid);
+  const userSnap = await getDoc(userRef);
+  const cravingsSnapshot = await getDocs(query(
+    collection(db, 'craving_events'),
+    where('user_id', '==', user.uid)
+  ));
+
+  // User document last: if a batch fails, the account stays usable
+  const refs = [...cravingsSnapshot.docs.map((docSnap) => docSnap.ref), userRef];
+  for (let i = 0; i < refs.length; i += BATCH_LIMIT) {
+    const batch = writeBatch(db);
+    refs.slice(i, i + BATCH_LIMIT).forEach((ref) => batch.delete(ref));
+    await batch.commit();
+  }
+
+  try {
+    await user.delete();
+  } catch (error) {
+    // Without the user document the app cannot start, so put it back
+    if (userSnap.exists()) {
+      await setDoc(userRef, userSnap.data());
+    }
+    throw error;
+  }
+}
+
+let _deletionInProgress = false;
+
 // Delete user account
 async function deleteAccount() {
   // Block delete in demo mode
@@ -466,34 +538,32 @@ async function deleteAccount() {
     return false;
   }
 
+  if (_deletionInProgress) return false;
+
   if (!confirm(tr('auth.deleteConfirm', 'Bist du sicher, dass du deinen Account löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden!'))) {
     return false;
   }
 
+  _deletionInProgress = true;
   try {
     const user = auth.currentUser;
     if (!user) {
       throw new Error(tr('auth.notLoggedIn', 'Nicht angemeldet'));
     }
 
-    // Delete user data from Firestore
-    await deleteDoc(doc(db, 'users', user.uid));
+    if (!navigator.onLine) {
+      alert(tr('network.noConnection', 'Keine Internetverbindung'));
+      return false;
+    }
 
-    // Delete all craving events
-    const cravingsQuery = query(
-      collection(db, 'craving_events'),
-      where('user_id', '==', user.uid)
-    );
-    const cravingsSnapshot = await getDocs(cravingsQuery);
+    // Reauthenticate BEFORE deleting anything, otherwise user.delete() can
+    // fail with auth/requires-recent-login after the data is already gone
+    const password = await askPassword();
+    if (!password) return false;
+    await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password));
 
-    const batch = writeBatch(db);
-    cravingsSnapshot.docs.forEach((docSnap) => {
-      batch.delete(docSnap.ref);
-    });
-    await batch.commit();
-
-    // Delete Firebase Auth user
-    await user.delete();
+    await deleteUserDataAndAccount(user);
+    clearUserCache();
 
     alert(tr('auth.deleteSuccess', 'Account erfolgreich gelöscht'));
     window.location.href = 'login.html';
@@ -501,13 +571,14 @@ async function deleteAccount() {
   } catch (error) {
     console.error('Delete account error:', error);
 
-    if (error.code === 'auth/requires-recent-login') {
-      alert(tr('auth.deleteReloginRequired', 'Bitte melde dich erneut an, um deinen Account zu löschen.'));
-      await logoutUser();
+    if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+      alert(tr('auth.deleteWrongPassword', 'Falsches Passwort. Es wurde nichts gelöscht.'));
     } else {
       alert(tr('auth.deleteError', 'Fehler beim Löschen des Accounts: {message}', { message: error.message }));
     }
     return false;
+  } finally {
+    _deletionInProgress = false;
   }
 }
 
@@ -536,42 +607,24 @@ async function recordCraving() {
     }
 
     const now = new Date();
-    const today = now.toISOString().split('T')[0];
+    const today = localDateKey(now);
     const currentHour = now.getHours();
     const dayOfWeek = now.getDay(); // 0 = Sunday, 6 = Saturday
     const docRef = doc(db, 'craving_events', `${user.uid}_${today}`);
 
-    // Use Firestore transaction to increment count
-    await runTransaction(db, async (transaction) => {
-      const docSnap = await transaction.get(docRef);
-
-      if (!docSnap.exists()) {
-        // Initialize hours object with current hour having count 1
-        const hours = {};
-        hours[currentHour] = 1;
-
-        transaction.set(docRef, {
-          user_id: user.uid,
-          date: today,
-          day_of_week: dayOfWeek,
-          count: 1,
-          hours: hours,
-          timestamp: serverTimestamp()
-        });
-        return 1;
-      } else {
-        const data = docSnap.data();
-        const newCount = (data.count || 0) + 1;
-        const hours = data.hours || {};
-        hours[currentHour] = (hours[currentHour] || 0) + 1;
-
-        transaction.update(docRef, {
-          count: newCount,
-          hours: hours,
-          day_of_week: dayOfWeek // Update in case it wasn't set before
-        });
-        return newCount;
-      }
+    // No transaction: it fails offline. increment() is atomic as well and the
+    // persistent cache syncs it later. The promise only settles once the server
+    // has confirmed, so it must not be awaited.
+    setDoc(docRef, {
+      user_id: user.uid,
+      date: today,
+      day_of_week: dayOfWeek,
+      count: increment(1),
+      hours: { [currentHour]: increment(1) },
+      timestamp: serverTimestamp()
+    }, { merge: true }).catch((error) => {
+      console.error('Record craving error:', error);
+      showToast(tr('cravingTimer.countFailed', 'Das Verlangen konnte nicht gezählt werden.'), 5000, 'error');
     });
 
     // Track write
@@ -579,7 +632,8 @@ async function recordCraving() {
 
     // Invalidate craving cache after recording
     invalidateCache('craving_today_' + user.uid);
-    invalidateCache('craving_history_' + user.uid);
+    invalidateCachePrefix('craving_history_' + user.uid); // one key per range
+    invalidateCache('craving_heatmap_' + user.uid);
 
     return true;
   } catch (error) {
@@ -593,10 +647,10 @@ async function getCravingCount() {
   try {
     const user = auth.currentUser;
     if (!user) {
-      return { count: 0, date: new Date().toISOString().split('T')[0] };
+      return { count: 0, date: localDateKey() };
     }
 
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDateKey();
 
     // Return demo data in demo mode
     if (isDemoMode()) {
@@ -631,7 +685,7 @@ async function getCravingCount() {
     return result;
   } catch (error) {
     console.error('Get craving count error:', error);
-    return { count: 0, date: new Date().toISOString().split('T')[0] };
+    return { count: 0, date: localDateKey() };
   }
 }
 
@@ -672,7 +726,7 @@ async function getCravingHeatmapData() {
     // Get last 30 days of craving events
     const thirtyDaysAgo = new Date();
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-    const startDate = thirtyDaysAgo.toISOString().split('T')[0];
+    const startDate = localDateKey(thirtyDaysAgo);
 
     const cravingsQuery = query(
       collection(db, 'craving_events'),
@@ -687,7 +741,7 @@ async function getCravingHeatmapData() {
 
     snapshot.docs.forEach(docSnap => {
       const data = docSnap.data();
-      const dayOfWeek = data.day_of_week !== undefined ? data.day_of_week : new Date(data.date).getDay();
+      const dayOfWeek = data.day_of_week !== undefined ? data.day_of_week : parseDateKey(data.date).getDay();
       const hours = data.hours || {};
 
       Object.keys(hours).forEach(hour => {
