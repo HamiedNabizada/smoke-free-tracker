@@ -629,6 +629,7 @@ export default {
 
     // Craving Timer (inline game/breathing translations)
     cravingTimer: {
+        countFailed: 'Das Verlangen konnte nicht gezählt werden.',
         tips: {
             breathe: 'Atme tief ein und langsam aus. Zähle dabei bis 4.',
             strong: 'Du bist stärker als jedes Verlangen. Du schaffst das!',

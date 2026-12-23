@@ -30,8 +30,8 @@ import {
   where,
   getDocs,
   writeBatch,
-  runTransaction,
-  serverTimestamp
+  serverTimestamp,
+  increment
 } from './firebase-init.js';
 
 // ============================================
@@ -540,37 +540,19 @@ async function recordCraving() {
     const dayOfWeek = now.getDay(); // 0 = Sunday, 6 = Saturday
     const docRef = doc(db, 'craving_events', `${user.uid}_${today}`);
 
-    // Use Firestore transaction to increment count
-    await runTransaction(db, async (transaction) => {
-      const docSnap = await transaction.get(docRef);
-
-      if (!docSnap.exists()) {
-        // Initialize hours object with current hour having count 1
-        const hours = {};
-        hours[currentHour] = 1;
-
-        transaction.set(docRef, {
-          user_id: user.uid,
-          date: today,
-          day_of_week: dayOfWeek,
-          count: 1,
-          hours: hours,
-          timestamp: serverTimestamp()
-        });
-        return 1;
-      } else {
-        const data = docSnap.data();
-        const newCount = (data.count || 0) + 1;
-        const hours = data.hours || {};
-        hours[currentHour] = (hours[currentHour] || 0) + 1;
-
-        transaction.update(docRef, {
-          count: newCount,
-          hours: hours,
-          day_of_week: dayOfWeek // Update in case it wasn't set before
-        });
-        return newCount;
-      }
+    // No transaction: it fails offline. increment() is atomic as well and the
+    // persistent cache syncs it later. The promise only settles once the server
+    // has confirmed, so it must not be awaited.
+    setDoc(docRef, {
+      user_id: user.uid,
+      date: today,
+      day_of_week: dayOfWeek,
+      count: increment(1),
+      hours: { [currentHour]: increment(1) },
+      timestamp: serverTimestamp()
+    }, { merge: true }).catch((error) => {
+      console.error('Record craving error:', error);
+      showToast(tr('cravingTimer.countFailed', 'Das Verlangen konnte nicht gezählt werden.'), 5000, 'error');
     });
 
     // Track write

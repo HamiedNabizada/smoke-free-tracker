@@ -628,6 +628,7 @@ export default {
 
     // Craving Timer (inline game/breathing translations)
     cravingTimer: {
+        countFailed: 'The craving could not be counted.',
         tips: {
             breathe: 'Breathe in deeply and exhale slowly. Count to 4.',
             strong: 'You are stronger than any craving. You can do this!',
