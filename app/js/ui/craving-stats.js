@@ -34,7 +34,7 @@ export async function getCravingHistory(days = 30) {
         if (isDemoMode()) {
             const demoEvents = getDemoCravingEvents();
             const startDate = new Date();
-            startDate.setDate(startDate.getDate() - days);
+            startDate.setDate(startDate.getDate() - (days - 1));
             const startDateStr = localDateKey(startDate);
             return demoEvents.filter(e => e.date >= startDateStr);
         }
@@ -49,7 +49,7 @@ export async function getCravingHistory(days = 30) {
 
         const endDate = new Date();
         const startDate = new Date();
-        startDate.setDate(startDate.getDate() - days);
+        startDate.setDate(startDate.getDate() - (days - 1)); // includes today
 
         const startDateStr = localDateKey(startDate);
         const endDateStr = localDateKey(endDate);
@@ -110,7 +110,8 @@ export async function updateCompactCravingStats() {
 
         // Calculate weekly average
         const weekTotal = last7Days.reduce((sum, day) => sum + day.count, 0);
-        const weekAvg = last7Days.length > 0 ? (weekTotal / last7Days.length).toFixed(1) : 0;
+        // Days without cravings have no entry but still count
+        const weekAvg = weekTotal > 0 ? (weekTotal / 7).toFixed(1) : 0;
 
         // Calculate monthly total
         const monthTotal = last30Days.reduce((sum, day) => sum + day.count, 0);

@@ -62,6 +62,12 @@ function invalidateCache(key) {
     _cache.delete(key);
 }
 
+function invalidateCachePrefix(prefix) {
+    for (const key of _cache.keys()) {
+        if (key.startsWith(prefix)) _cache.delete(key);
+    }
+}
+
 function clearUserCache() {
     _cache.clear();
 }
@@ -560,7 +566,8 @@ async function recordCraving() {
 
     // Invalidate craving cache after recording
     invalidateCache('craving_today_' + user.uid);
-    invalidateCache('craving_history_' + user.uid);
+    invalidateCachePrefix('craving_history_' + user.uid); // one key per range
+    invalidateCache('craving_heatmap_' + user.uid);
 
     return true;
   } catch (error) {
