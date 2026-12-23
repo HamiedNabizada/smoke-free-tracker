@@ -5,8 +5,6 @@
 export default {
     // App-wide
     app: {
-        name: 'ByeByeSmoke',
-        tagline: 'Your path to a smoke-free life',
         loadError: 'Your data could not be loaded. Please check your internet connection and reload the page.',
         reload: 'Reload'
     },
@@ -131,8 +129,6 @@ export default {
 
     // Header
     header: {
-        skipToContent: 'Skip to content',
-        language: 'Change language',
         share: 'Share',
         darkMode: 'Toggle dark mode',
         tutorial: 'Help & Guide',
@@ -143,10 +139,7 @@ export default {
     // Demo mode
     demo: {
         banner: 'Demo mode active',
-        hint: 'All data is sample data.',
-        register: 'Register now',
         registerLink: 'Sign up for free',
-        login: 'Log in',
         actionBlocked: '{operation} is not available in test mode.\n\nRegister for free to use all features!'
     },
 
@@ -226,13 +219,6 @@ export default {
 
     // Dashboard / Overview
     dashboard: {
-        motivation: {
-            title: 'Daily Motivation'
-        },
-        bodyRecovery: {
-            title: 'Your body is recovering',
-            subtitle: 'Watch your body heal in real-time!'
-        },
         healthAvatar: {
             title: '🫁 What is changing in your body',
             titleDuringPhase: 'Where your recovery stands',
@@ -244,9 +230,6 @@ export default {
         },
         progress: {
             title: 'Your Progress',
-            days: 'Days',
-            money: 'Money',
-            cigarettes: 'Cigarettes',
             goalDays: 'Goal: {count} days',
             goalMoney: 'Goal: {amount}',
             goalCigarettes: 'Goal: {count}',
@@ -257,7 +240,6 @@ export default {
         stats: {
             daysSmokeFree: 'Time smoke-free',
             daysSmokeFreeInfo: 'Since you quit',
-            sinceStopped: 'Since you quit',
             moneySaved: 'Money saved',
             basedOn: 'Based on {cigs} cigs/day at {price}',
             cigarettesNotSmoked: 'Not smoked',
@@ -266,11 +248,8 @@ export default {
             lifeGainedInfo: 'Statistically ~20 min per cigarette (Jackson 2025)',
             toxinsAvoided: 'Tar & nicotine avoided',
             toxinsAvoidedInfo: 'Calculated from EU limits per cigarette',
-            toxinsInfo: 'Calculated from EU limits per cigarette',
             timeSaved: 'Time saved',
             timeSavedInfo: 'Estimated ~5 min per cigarette',
-            co2Avoided: 'CO₂ avoided',
-            co2Info: '~14 g CO₂ per cigarette (Zafeiridou 2018)',
             milestonesReached: 'Health milestones',
             milestonesReachedInfo: 'Documented changes that have happened',
             packsNotBought: 'Packs not bought',
@@ -284,13 +263,9 @@ export default {
             treesInfo: '~1 tree is needed for drying per 300 cigarettes',
             co2: 'CO₂ avoided',
             co2Info: '~14g CO₂ per cigarette (production + transport)',
-            waterSaved: 'Liters of water saved',
-            treesProtected: 'Trees protected',
-            co2Avoided: 'CO₂ avoided'
         },
         streak: {
             title: 'App streak',
-            days: 'Days in a row',
             text: 'You have been using the app for {count} days in a row. Keep it up!'
         },
         nextMilestone: {
@@ -323,8 +298,6 @@ export default {
         heart: 'Heart',
         lungs: 'Lungs',
         blood: 'Blood vessels',
-        brain: 'Brain',
-        skin: 'Skin'
     },
 
     // Health Avatar Status & Tooltips
@@ -346,12 +319,7 @@ export default {
 
     // Milestones Section
     milestonesSection: {
-        title: 'Health Milestones',
-        subtitle: 'What is documented after quitting, with typical time spans',
-        happeningNow: 'What is happening NOW in your body',
         reached: 'Reached',
-        inProgress: 'In progress',
-        upcoming: 'Upcoming',
         timeRemaining: '{time} remaining',
         running: 'In progress',
         returningInDays: 'Back in {count} days',
@@ -373,29 +341,8 @@ export default {
         typicallyDone: 'Typically complete in {time}'
     },
 
-    // Achievements (HTML data-i18n key)
-    // Achievements Section
-    achievementsSection: {
-        title: 'Your Achievements',
-        subtitle: 'Celebrate your milestones',
-        unlocked: 'Unlocked',
-        locked: 'Not yet reached',
-        progress: '{current} of {total}',
-        categories: {
-            time: 'Time',
-            money: 'Money',
-            cigarettes: 'Cigarettes',
-            life: 'Life time',
-            lung: 'Lung health',
-            water: 'Water',
-            co2: 'CO₂',
-            timeSaved: 'Time saved'
-        }
-    },
-
     // Statistics
     statistics: {
-        title: 'Your Statistics',
         healthScore: {
             viewSources: 'View sources'
         },
@@ -430,7 +377,6 @@ export default {
                 fullBloom: 'Full bloom',
                 fullBloomDesc: 'Your lotus shines in full splendor!'
             },
-            nextStage: 'Next stage: {stage}',
             explanation: 'The lotus grows with every documented change in your body that you have reached. It is a motivational aid, not a medical measurement.'
         },
         comparison: {
@@ -471,16 +417,7 @@ export default {
             howMuchMoney: 'How much money (€)?',
             daysPlaceholder: 'e.g. 100',
             moneyPlaceholder: 'e.g. 2000',
-            daysLabel: 'In how many days?',
-            moneyLabel: 'How much money to save?',
             calculate: 'Calculate',
-            result: 'Result',
-            inDays: 'In {days} days you will:',
-            toSave: 'To save {amount}:',
-            needDays: 'you need {days} days',
-            willSave: 'have saved {amount}',
-            willAvoid: 'have avoided {count} cigarettes',
-            willGain: 'have gained {time} of life',
             alerts: {
                 invalidDays: 'Please enter a valid number of days!',
                 noPrice: 'Enter a pack price above 0 in the settings to calculate a money goal.',
@@ -548,20 +485,6 @@ export default {
     sos: {
         button: 'Acute craving',
         buttonHint: 'Click here for immediate support with a 5-minute timer',
-        hint: 'Click here for immediate support',
-        timer: {
-            title: 'Craving Timer',
-            remaining: 'remaining',
-            breatheIn: 'Breathe in',
-            breatheOut: 'Breathe out',
-            hold: 'Hold',
-            tip: 'Tip'
-        },
-        tabs: {
-            tips: 'Tips',
-            breathing: 'Breathing',
-            games: 'Games'
-        },
         tips: {
             title: '💡 Tips for acute cravings',
             nrt: {
@@ -663,23 +586,23 @@ export default {
             },
             fact9: {
                 number: 'Smoker\'s leg',
-                label: 'Amputation risk',
-                detail: 'Circulation problems in legs'
+                label: 'Poor circulation in the legs',
+                detail: 'Smoking raises the risk of narrowed leg arteries (CDC)'
             },
             fact10: {
                 number: 'Blindness',
-                label: 'Retinal degeneration',
-                detail: 'Smoking damages the eyes'
+                label: 'Macular degeneration',
+                detail: 'The risk is about twice as high as without smoking (CDC)'
             },
             fact11: {
                 number: 'Infertility',
-                label: 'Erectile dysfunction',
-                detail: 'Poor sperm quality'
+                label: 'In women and men',
+                detail: 'Smoking can also lead to erectile dysfunction (CDC)'
             },
             fact12: {
                 number: 'Tooth loss',
                 label: 'Gum disease',
-                detail: 'Smoking is a major risk factor for gum disease'
+                detail: 'The risk is about twice as high as without smoking (CDC)'
             },
             reminder: '<strong>Every craving passes.</strong> Remember why you quit.'
         },
@@ -695,6 +618,7 @@ export default {
             }
         },
         exercise: {
+            another: 'Another exercise',
             badge: 'Movement',
             source: 'In studies, 5 to 15 minutes of brisk activity reduced cravings (Singh 2026)',
             nrt: 'Do you have nicotine spray, lozenges or gum at hand? Use them now as described in the package leaflet.'
@@ -705,12 +629,7 @@ export default {
                 name: '4-7-8 Technique',
                 detail: '4-7-8 | ~1.5 min | Relaxation'
             },
-            title: 'Breathing Exercises',
             exerciseTitle: 'Breathing Exercise',
-            boxBreathing: 'Box Breathing',
-            boxBreathingDesc: '4 seconds in, 4 hold, 4 out, 4 hold',
-            technique478: '4-7-8 Technique',
-            technique478Desc: '4 seconds in, 7 hold, 8 out',
             stop: 'Stop exercise',
             box: {
                 name: 'Box Breathing',
@@ -725,48 +644,13 @@ export default {
                 detail: '~3.5 min | Relaxation'
             }
         },
-        games: {
-            title: 'Distraction Games',
-            tapChallenge: 'Tap Challenge',
-            tapChallengeDesc: 'Tap as fast as you can',
-            memory: 'Memory',
-            memoryDesc: 'Find the pairs',
-            breathTrainer: 'Breath Trainer',
-            breathTrainerDesc: 'Follow the breathing rhythm'
-        },
         success: {
             title: 'You did it!',
             message: 'You overcame the craving!',
-            timeHeld: 'You held on for {time}.',
-            cravingCount: 'That was your {count}. craving overcome today!',
-            notCounted: 'Not counted as craving.'
         },
-        countAsCraving: 'Count as craving',
-        dontCount: 'Don\'t count',
-        stop: 'Stop',
         cravingStats: {
             title: '💪 Your victories over cravings',
-            today: 'Overcome today',
-            weekAvg: 'Avg per day (7 days)',
-            monthTotal: 'Total (30 days)',
-            trendDecreasing: 'Trend: Decreasing',
-            trendIncreasing: 'Trend: Increasing',
-            trendStable: 'Trend: Stable'
         },
-        heatmap: {
-            title: 'Craving Heatmap',
-            loading: 'Loading heatmap...',
-            noData: 'No craving data yet.',
-            hint: 'Use the craving timer to track your cravings.',
-            insights: 'Insights',
-            peakDay: 'Most cravings on {day}',
-            peakTime: 'Critical time: {time}',
-            noCravingDay: 'No cravings on {day} - well done!',
-            notEnoughData: 'Not enough data for insights yet',
-            total: 'Total: {count} cravings in the last 30 days',
-            less: 'Less',
-            more: 'More'
-        }
     },
 
     // Craving Timer (inline game/breathing translations)
@@ -877,10 +761,6 @@ export default {
             super: 'Super!',
             good: 'Good!',
             keepPracticing: 'Keep practicing!',
-            breatheIn: 'Breathe in...',
-            breatheOut: 'Breathe out...',
-            breaths: 'breaths',
-            breatheResult: '5 deep breaths - well done!',
             moves: 'Moves',
             found: 'Found',
             perfect: 'Perfect!',
@@ -898,28 +778,6 @@ export default {
             totalDays: 'Total smoke-free: <strong>{days} days</strong>',
             saved: 'Saved: <strong>{amount}</strong>'
         }
-    },
-
-    // Craving tips
-    cravingTips: [
-        'Breathe in deeply and exhale slowly. Count to 4.',
-        'Drink a large glass of cold water.',
-        'Go outside for some fresh air.',
-        'Chew some gum or suck on a candy.',
-        'Distract yourself with a quick game.',
-        'Remember your reasons for quitting.',
-        'The craving will pass in a few minutes!',
-        'You are stronger than any craving. You can do this!',
-        'Think about the money you\'re saving.',
-        'Imagine how good it feels to breathe freely.',
-        'Call a friend or send a message.',
-        'Do 10 squats or push-ups.'
-    ],
-
-    // Shocking facts
-    shockingFacts: {
-        title: 'Did you know?',
-        facts: ['Cigarette smoke contains over 7,000 substances, about 250 of them harmful and over 90 carcinogenic or possibly carcinogenic (DKFZ 2025).', 'People who smoke lose at least 10 years of life on average (Jha et al. 2013).', 'Tobacco kills more than 7 million people worldwide every year (WHO 2026).', 'Second-hand smoke kills over 1.6 million non-smokers every year (WHO 2026).', 'About 4.5 trillion cigarette butts end up in the environment every year (WHO 2022).', 'People who smoke are 15 to 30 times more likely to get lung cancer than non-smokers (CDC).', 'Statistically, one pack costs about 7 hours of life (Jackson et al. 2025).', 'Tobacco farming uses about 22 billion tonnes of water worldwide per year (WHO 2022).', 'In Germany, about 86% of lung cancer cases are caused by smoking (DKFZ 2025).', 'People who quit at 25 to 34 gain back about 10 years of life on average (Jha et al. 2013).', 'After about 2 weeks without smoking, blood platelets clump together less (Morita et al. 2005).', '1 to 2 years after quitting, the risk of a heart attack drops clearly (US Surgeon General 2020).']
     },
 
     // Settings
@@ -998,22 +856,6 @@ export default {
                 title: 'Export data',
                 description: 'Download all your data as a JSON file'
             },
-            shareSuccess: {
-                title: 'Share success',
-                description: 'Share your smoke-free time with others'
-            },
-            badge: {
-                title: 'Create success badge',
-                description: 'Create a badge with your statistics'
-            },
-            shareImage: {
-                title: 'Share as image',
-                description: 'Create an image for Instagram, WhatsApp & more'
-            },
-            pdf: {
-                title: 'Create PDF report',
-                description: 'Export your statistics as a PDF document'
-            }
         },
         // Danger zone (HTML data-i18n keys)
         danger: {
@@ -1021,32 +863,11 @@ export default {
             warning: 'This action cannot be undone!',
             deleteAccount: 'Delete account'
         },
-        // Legacy keys
-        accountInfo: 'Account Info',
-        username: 'Username',
-        email: 'Email',
-        memberSince: 'Member since',
-        quitSettings: 'Quit Settings',
-        quitDate: 'Quit date',
-        cigarettesPerDay: 'Cigarettes per day',
-        pricePerPack: 'Price per pack (€)',
-        cigarettesPerPack: 'Cigarettes per pack',
         save: 'Save',
         saving: 'Saving...',
         saveSuccess: 'Data saved successfully! The page will reload.',
         saveError: 'Error saving data: {message}',
         logoutError: 'Logout failed. Please try again.',
-        cancel: 'Cancel',
-        dataManagement: 'Data Management',
-        exportData: 'Export data',
-        exportDataDesc: 'Download all your data as a JSON file',
-        shareSuccess: 'Share success',
-        shareSuccessDesc: 'Share your progress with others',
-        shareImage: 'Share as image',
-        shareImageDesc: 'Create an image of your progress',
-        deleteAccount: 'Delete account',
-        deleteAccountDesc: 'Delete your account and all data',
-        deleteConfirm: 'Are you sure? This action cannot be undone.',
         validation: {
             quitDateInvalid: 'Please enter a valid quit date.',
             quitDateTooFar: 'The quit date can be at most one year in the future.',
@@ -1199,7 +1020,6 @@ export default {
     // Weekly summary
     // Footer
     footer: {
-        madeWith: 'Made with heart for your health',
         about: 'About ByeByeSmoke',
         privacy: 'Privacy',
         imprint: 'Imprint',
@@ -1242,17 +1062,6 @@ export default {
     common: {
         loading: 'Loading...',
         close: 'Close',
-        yes: 'Yes',
-        no: 'No',
-        ok: 'OK',
-        cancel: 'Cancel',
-        save: 'Save',
-        error: 'Error',
-        success: 'Success',
-        confirm: 'Confirm',
-        back: 'Back',
-        next: 'Next',
-        of: 'of'
     },
 
     // Auth
@@ -1274,20 +1083,7 @@ export default {
         deleteAccountAction: 'Delete account',
         deleteConfirm: 'Are you sure you want to delete your account? This action cannot be undone!',
         deleteSuccess: 'Account successfully deleted',
-        deleteReloginRequired: 'Please log in again to delete your account.',
         deleteError: 'Error deleting account: {message}',
-        login: 'Log in',
-        register: 'Register',
-        logout: 'Log out',
-        email: 'Email',
-        password: 'Password',
-        confirmPassword: 'Confirm password',
-        forgotPassword: 'Forgot password?',
-        noAccount: 'No account yet?',
-        hasAccount: 'Already registered?',
-        loginError: 'Login failed',
-        registerError: 'Registration failed',
-        tryDemo: 'Try demo'
     },
 
     // Milestones data (translations for milestone items)
@@ -1728,85 +1524,6 @@ export default {
         "Every smoke-free breath is a gift to yourself."
     ],
 
-    // Landing page
-    landing: {
-        hero: {
-            title: 'Become smoke-free.',
-            titleHighlight: 'Forever.',
-            subtitle: 'The free app that supports you while you quit. With sources, ad-free, no hidden costs.',
-            cta: 'Start now',
-            demo: 'Or try it first'
-        },
-        features: {
-            title: 'Everything you need',
-            subtitle: 'Science-based features for your success',
-            healthTracking: {
-                title: 'Health Tracking',
-                description: 'Track how your body recovers day by day'
-            },
-            savings: {
-                title: 'Savings Calculator',
-                description: 'See how much money you\'ve already saved'
-            },
-            milestones: {
-                title: 'Milestones',
-                description: '28 scientific health milestones'
-            },
-            sosHelp: {
-                title: 'SOS Help',
-                description: 'Breathing exercises and games against acute cravings'
-            },
-            statistics: {
-                title: 'Detailed Statistics',
-                description: 'Health score and progress analyses'
-            },
-            privacy: {
-                title: 'Privacy',
-                description: 'Your data belongs to you. No ads, no tracking.'
-            },
-            offline: {
-                title: 'Works Offline',
-                description: 'Functions even without internet connection'
-            },
-            free: {
-                title: '100% Free',
-                description: 'No hidden costs, no premium version'
-            }
-        },
-        howItWorks: {
-            title: 'How it works',
-            step1: {
-                title: 'Register',
-                description: 'Create a free account'
-            },
-            step2: {
-                title: 'Set up',
-                description: 'Enter your quit date and smoking habits'
-            },
-            step3: {
-                title: 'Stay strong',
-                description: 'Track your progress and stay motivated'
-            }
-        },
-        stats: {
-            title: 'Did you know?',
-            cigarettesPerYear: 'Cigarettes an average smoker smokes per year',
-            costPerYear: 'A smoker spends on average per year',
-            lifeYearsLost: 'Years of life a smoker loses on average'
-        },
-        cta: {
-            title: 'Ready for your smoke-free life?',
-            subtitle: 'Thousands have done it. You can too.',
-            button: 'Start for free'
-        },
-        footer: {
-            privacy: 'Privacy',
-            imprint: 'Imprint',
-            sources: 'Sources',
-            github: 'GitHub'
-        }
-    },
-
     // Notifications
     notifications: {
         enableNotifications: 'Enable notifications',
@@ -1832,54 +1549,19 @@ export default {
 
     // Mini Games
     miniGames: {
-        title: 'Distraction Games',
-        intro: 'Distract yourself for a few minutes!',
         tap: {
             name: 'Tap Challenge',
             description: 'Tap the targets!',
-            fullDesc: 'Tap the targets as fast as you can!',
-            hint: 'Tap the circles!'
-        },
-        breathe: {
-            title: 'Breath Trainer',
-            desc: 'Follow the rhythm and breathe deeply.',
-            instruction: 'Breathe in...',
-            breaths: 'breaths',
-            relaxed: 'Relaxed!',
-            feelBetter: 'You took 5 deep breaths. Feel better?'
         },
         memory: {
             description: 'Find the pairs!',
-            fullDesc: 'Find the matching pairs!',
-            moves: 'Moves',
-            found: 'Found'
         },
-        labels: {
-            points: 'Points',
-            time: 'Time'
-        },
-        results: {
-            incredible: 'Incredible! You are a pro!',
-            veryGood: 'Very well done!',
-            goodWork: 'Good work!',
-            keepPracticing: 'Keep practicing!',
-            perfect: 'Perfect! Amazing memory!',
-            practiceMoreMemory: 'Practice makes perfect!'
-        },
-        done: 'Done!',
-        playAgain: 'Play again',
-        otherGames: 'Other games'
     },
 
     // Weekly Summary
     weeklySummary: {
         title: 'Your weekly summary',
-        thisWeek: 'This week',
-        daysSmokeFree: 'Days smoke-free',
-        moneySaved: 'saved',
-        cigarettesAvoided: 'Cigarettes avoided',
         cravingsOvercome: 'Cravings overcome',
-        keepGoing: 'Keep going!',
         saved: 'saved',
         avoided: 'Cigarettes avoided',
         totalDays: 'Days smoke-free total',
@@ -1927,12 +1609,12 @@ export default {
     charts: {
         moneySaved: 'Money saved (€)',
         cigarettesNotSmoked: 'Cigarettes not smoked',
-        euroAxis: 'Euro (€)',
-        cigarettesAxis: 'Cigarettes'
     },
 
     // Craving Stats
     cravingStats: {
+        totalOvercome: 'Overcome in total',
+        maxPerDay: 'Most in one day',
         trend: {
             decreasing: 'Trend: Decreasing',
             increasing: 'Trend: Increasing',
@@ -1944,9 +1626,6 @@ export default {
         loadError: 'Could not load statistics.',
         chartLabel: 'Cravings overcome'
     },
-
-    // Days of week (short)
-    weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
 
     // Months
     months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']

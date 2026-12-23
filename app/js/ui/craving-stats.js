@@ -249,15 +249,15 @@ export async function updateCravingChart() {
             summaryContainer.innerHTML = `
                 <div class="craving-summary-item">
                     <div class="summary-value">${total}</div>
-                    <div class="summary-label">Gesamt überwunden</div>
+                    <div class="summary-label">${tr('cravingStats.totalOvercome', 'Gesamt überwunden')}</div>
                 </div>
                 <div class="craving-summary-item">
                     <div class="summary-value">${avg}</div>
-                    <div class="summary-label">Ø pro Tag</div>
+                    <div class="summary-label">${tr('cravingStats.avgPerDay', 'Ø pro Tag')}</div>
                 </div>
                 <div class="craving-summary-item">
                     <div class="summary-value">${max}</div>
-                    <div class="summary-label">Maximum an einem Tag</div>
+                    <div class="summary-label">${tr('cravingStats.maxPerDay', 'Maximum an einem Tag')}</div>
                 </div>
             `;
         }

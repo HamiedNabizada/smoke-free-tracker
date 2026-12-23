@@ -1,7 +1,7 @@
 import { calculateStats } from '../utils/calculations.js';
 import { updateCompactCravingStats } from './craving-stats.js';
 import { recordCraving, getCravingCount, showToast } from '../firebase-auth.js';
-import { MINI_GAMES } from './mini-games.js';
+import { getLocalizedGames } from './mini-games.js';
 import { t, isInitialized } from '../i18n/i18n.js';
 import { formatCurrency } from '../i18n/formatters.js';
 
@@ -837,9 +837,9 @@ function stopBreathingExercise() {
 
 function populateGamesList() {
     const gamesList = document.getElementById('sosGamesList');
-    if (!gamesList || !MINI_GAMES) return;
+    if (!gamesList) return;
 
-    gamesList.innerHTML = MINI_GAMES.map(game => `
+    gamesList.innerHTML = getLocalizedGames().map(game => `
         <button class="sos-game-btn" data-game="${game.id}">
             <span class="game-icon">${game.icon}</span>
             <span class="game-info">
@@ -871,9 +871,6 @@ function startGameInline(gameType) {
         case 'tap':
             renderTapGame(gameActive);
             break;
-        case 'breathe':
-            renderBreatheGame(gameActive);
-            break;
         case 'memory':
             renderMemoryGame(gameActive);
             break;
@@ -881,10 +878,6 @@ function startGameInline(gameType) {
 }
 
 function closeGameInline() {
-    // Clear all breathe game timeouts
-    breatheGameTimeouts.forEach(t => clearTimeout(t));
-    breatheGameTimeouts = [];
-
     const gamesList = document.getElementById('sosGamesList');
     const gameActiveEl = document.getElementById('sosGameActive');
 
@@ -903,7 +896,6 @@ let gameScore = 0;
 let gameTimer = null;
 let targetTimer = null;
 let timeRemaining = 30;
-let breatheGameTimeouts = []; // Track all breathe game timeouts
 
 function renderTapGame(container) {
     gameScore = 0;
@@ -1009,98 +1001,6 @@ function endTapGame(container) {
     `;
 
     document.getElementById('playAgainBtn').addEventListener('click', () => renderTapGame(container));
-    document.getElementById('gameBackBtn').addEventListener('click', closeGameInline);
-}
-
-function renderBreatheGame(container) {
-    let breathCount = 0;
-    const totalBreaths = 5;
-    let phase = 'inhale';
-    gameActive = true;
-    breatheGameTimeouts = []; // Clear previous timeouts
-
-    const breatheInText = tr('cravingTimer.games.breatheIn', 'Atme ein...');
-    const breatheOutText = tr('cravingTimer.games.breatheOut', 'Atme aus...');
-    const breathsLabel = tr('cravingTimer.games.breaths', 'Atemzüge');
-    const backLabel = tr('cravingTimer.games.back', 'Zurück');
-
-    container.innerHTML = `
-        <div class="inline-game breathe-game">
-            <p class="breathe-instruction" id="breatheInstruction">${breatheInText}</p>
-            <div class="breathe-circle-container">
-                <div class="breathe-circle" id="breatheCircle"></div>
-            </div>
-            <div class="breathe-progress">
-                <span id="breatheCount">0</span> / ${totalBreaths} ${breathsLabel}
-            </div>
-            <button class="game-back-btn" id="gameBackBtn">${backLabel}</button>
-        </div>
-    `;
-
-    document.getElementById('gameBackBtn').addEventListener('click', () => {
-        gameActive = false;
-        closeGameInline();
-    });
-
-    const circle = document.getElementById('breatheCircle');
-    const instruction = document.getElementById('breatheInstruction');
-
-    function breatheCycle() {
-        if (!gameActive) return;
-
-        if (phase === 'inhale') {
-            instruction.textContent = breatheInText;
-            circle.classList.add('inhale');
-            circle.classList.remove('exhale');
-
-            const t1 = setTimeout(() => {
-                if (!gameActive) return;
-                phase = 'exhale';
-                instruction.textContent = breatheOutText;
-                circle.classList.add('exhale');
-                circle.classList.remove('inhale');
-
-                const t2 = setTimeout(() => {
-                    if (!gameActive) return;
-                    breathCount++;
-                    const countEl = document.getElementById('breatheCount');
-                    if (countEl) countEl.textContent = breathCount;
-                    phase = 'inhale';
-
-                    if (breathCount >= totalBreaths) {
-                        endBreatheGame(container);
-                    } else {
-                        breatheCycle();
-                    }
-                }, 4000);
-                breatheGameTimeouts.push(t2);
-            }, 4000);
-            breatheGameTimeouts.push(t1);
-        }
-    }
-
-    breatheCycle();
-}
-
-function endBreatheGame(container) {
-    gameActive = false;
-
-    const resultMessage = tr('cravingTimer.games.breatheResult', '5 tiefe Atemzüge - gut gemacht!');
-    const playAgainLabel = tr('cravingTimer.games.playAgain', 'Nochmal');
-    const backLabel = tr('cravingTimer.games.back', 'Zurück');
-
-    container.innerHTML = `
-        <div class="inline-game game-result">
-            <div class="result-icon">✨</div>
-            <p class="result-message">${resultMessage}</p>
-            <div class="game-actions">
-                <button class="game-btn-primary" id="playAgainBtn">${playAgainLabel}</button>
-                <button class="game-btn-secondary" id="gameBackBtn">${backLabel}</button>
-            </div>
-        </div>
-    `;
-
-    document.getElementById('playAgainBtn').addEventListener('click', () => renderBreatheGame(container));
     document.getElementById('gameBackBtn').addEventListener('click', closeGameInline);
 }
 
@@ -1435,10 +1335,6 @@ function closeCravingOverlay() {
         clearTimeout(targetTimer);
         targetTimer = null;
     }
-    // Clear breathe game timeouts
-    breatheGameTimeouts.forEach(t => clearTimeout(t));
-    breatheGameTimeouts = [];
-
     closeGameInline();
 
     // Reset state

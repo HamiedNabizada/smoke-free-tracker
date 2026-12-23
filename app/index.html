@@ -149,7 +149,7 @@
                                 <g id="heart" class="organ-heart">
                                     <path d="M100 140 L110 130 Q115 125 115 120 Q115 110 105 110 Q100 110 100 115 Q100 110 95 110 Q85 110 85 120 Q85 125 90 130 Z"
                                           fill="#ff6b6b" class="organ-fill" />
-                                    <title>Herz</title>
+                                    <title data-i18n="avatar.heart">Herz</title>
                                 </g>
 
                                 <!-- Lungs (left and right) -->
@@ -158,7 +158,7 @@
                                     <ellipse cx="80" cy="140" rx="18" ry="35" fill="#95a5a6" class="organ-fill lung-left" />
                                     <!-- Right lung -->
                                     <ellipse cx="120" cy="140" rx="18" ry="35" fill="#95a5a6" class="organ-fill lung-right" />
-                                    <title>Lungen</title>
+                                    <title data-i18n="avatar.lungs">Lungen</title>
                                 </g>
 
                                 <!-- Blood vessels (simplified) -->
@@ -166,7 +166,7 @@
                                     <line x1="100" y1="130" x2="80" y2="150" stroke="#e74c3c" stroke-width="3" class="vessel" opacity="0.6" />
                                     <line x1="100" y1="130" x2="120" y2="150" stroke="#e74c3c" stroke-width="3" class="vessel" opacity="0.6" />
                                     <line x1="100" y1="145" x2="100" y2="180" stroke="#e74c3c" stroke-width="3" class="vessel" opacity="0.6" />
-                                    <title>Blutgefäße</title>
+                                    <title data-i18n="avatar.blood">Blutgefäße</title>
                                 </g>
 
                                 <!-- Skin indicator (glow around body) -->
@@ -712,8 +712,8 @@
                             <div class="shocking-icon">🦵</div>
                             <div class="shocking-content">
                                 <div class="shocking-number" data-i18n="sos.shockingFacts.fact9.number">Raucherbein</div>
-                                <div class="shocking-label" data-i18n="sos.shockingFacts.fact9.label">Amputation droht</div>
-                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact9.detail">Durchblutungsstörungen in Beinen</div>
+                                <div class="shocking-label" data-i18n="sos.shockingFacts.fact9.label">Durchblutungsstörung der Beine</div>
+                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact9.detail">Rauchen erhöht das Risiko für verengte Beinarterien (CDC)</div>
                             </div>
                         </div>
 
@@ -722,8 +722,8 @@
                             <div class="shocking-icon">👁️</div>
                             <div class="shocking-content">
                                 <div class="shocking-number" data-i18n="sos.shockingFacts.fact10.number">Erblindung</div>
-                                <div class="shocking-label" data-i18n="sos.shockingFacts.fact10.label">Netzhautdegeneration</div>
-                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact10.detail">Rauchen schädigt die Augen</div>
+                                <div class="shocking-label" data-i18n="sos.shockingFacts.fact10.label">Makuladegeneration</div>
+                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact10.detail">Das Risiko ist etwa doppelt so hoch wie ohne Rauchen (CDC)</div>
                             </div>
                         </div>
 
@@ -732,8 +732,8 @@
                             <div class="shocking-icon">🍼</div>
                             <div class="shocking-content">
                                 <div class="shocking-number" data-i18n="sos.shockingFacts.fact11.number">Unfruchtbarkeit</div>
-                                <div class="shocking-label" data-i18n="sos.shockingFacts.fact11.label">Potenzstörungen</div>
-                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact11.detail">Schlechte Spermienqualität</div>
+                                <div class="shocking-label" data-i18n="sos.shockingFacts.fact11.label">Bei Frauen und Männern</div>
+                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact11.detail">Rauchen kann außerdem zu Potenzstörungen führen (CDC)</div>
                             </div>
                         </div>
 
@@ -743,7 +743,7 @@
                             <div class="shocking-content">
                                 <div class="shocking-number" data-i18n="sos.shockingFacts.fact12.number">Zahnverlust</div>
                                 <div class="shocking-label" data-i18n="sos.shockingFacts.fact12.label">Zahnfleischerkrankungen</div>
-                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact12.detail">Rauchen ist ein Hauptrisiko für Parodontitis</div>
+                                <div class="shocking-detail" data-i18n="sos.shockingFacts.fact12.detail">Das Risiko ist etwa doppelt so hoch wie ohne Rauchen (CDC)</div>
                             </div>
                         </div>
                     </div>
@@ -810,7 +810,7 @@
                     <div class="exercise-prompt-section" id="exercisePromptSection">
                         <div class="exercise-prompt-header">
                             <span class="exercise-prompt-badge" data-i18n="sos.exercise.badge">Bewegung</span>
-                            <button class="exercise-prompt-refresh" id="exerciseRefreshBtn" title="Andere Übung" aria-label="Andere Übung">
+                            <button class="exercise-prompt-refresh" id="exerciseRefreshBtn" data-i18n-title="sos.exercise.another" data-i18n-aria="sos.exercise.another" title="Andere Übung" aria-label="Andere Übung">
                                 <span class="refresh-icon">↻</span>
                             </button>
                         </div>
@@ -828,7 +828,7 @@
 
                     <div class="craving-tip-display" id="cravingTipDisplay">
                         <div class="tip-icon-large">💪</div>
-                        <div class="tip-text" id="cravingTipText">Atme tief ein und aus. Du schaffst das!</div>
+                        <div class="tip-text" id="cravingTipText"></div>
                     </div>
                 </div>
 

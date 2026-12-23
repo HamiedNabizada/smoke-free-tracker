@@ -6,8 +6,6 @@
 export default {
     // App-wide
     app: {
-        name: 'ByeByeSmoke',
-        tagline: 'Dein Weg in ein rauchfreies Leben',
         loadError: 'Deine Daten konnten nicht geladen werden. Bitte prüfe deine Internetverbindung und lade die Seite neu.',
         reload: 'Neu laden'
     },
@@ -132,8 +130,6 @@ export default {
 
     // Header
     header: {
-        skipToContent: 'Zum Inhalt springen',
-        language: 'Sprache wechseln',
         share: 'Teilen',
         darkMode: 'Dark Mode umschalten',
         tutorial: 'Hilfe & Anleitung',
@@ -144,10 +140,7 @@ export default {
     // Demo mode
     demo: {
         banner: 'Demo-Modus aktiv',
-        hint: 'Alle Daten sind Beispieldaten.',
-        register: 'Jetzt registrieren',
         registerLink: 'Kostenlos registrieren',
-        login: 'Anmelden',
         actionBlocked: '{operation} ist im Test-Modus nicht möglich.\n\nRegistriere dich kostenlos, um alle Funktionen zu nutzen!'
     },
 
@@ -227,13 +220,6 @@ export default {
 
     // Dashboard / Overview
     dashboard: {
-        motivation: {
-            title: 'Tägliche Motivation'
-        },
-        bodyRecovery: {
-            title: 'Dein Körper erholt sich',
-            subtitle: 'Sieh live, wie sich dein Körper regeneriert!'
-        },
         healthAvatar: {
             title: '🫁 Was sich in deinem Körper tut',
             titleDuringPhase: 'Stand deiner Erholung',
@@ -245,9 +231,6 @@ export default {
         },
         progress: {
             title: 'Dein Fortschritt',
-            days: 'Tage',
-            money: 'Geld',
-            cigarettes: 'Zigaretten',
             goalDays: 'Ziel: {count} Tage',
             goalMoney: 'Ziel: {amount}',
             goalCigarettes: 'Ziel: {count}',
@@ -258,7 +241,6 @@ export default {
         stats: {
             daysSmokeFree: 'Zeit rauchfrei',
             daysSmokeFreeInfo: 'Seit deinem Rauchstopp',
-            sinceStopped: 'Seit deinem Rauchstopp',
             moneySaved: 'Geld gespart',
             basedOn: 'Basierend auf {cigs} Zig./Tag à {price}',
             cigarettesNotSmoked: 'Nicht geraucht',
@@ -267,11 +249,8 @@ export default {
             lifeGainedInfo: 'Statistisch ~20 Min. pro Zigarette (Jackson 2025)',
             toxinsAvoided: 'Teer & Nikotin vermieden',
             toxinsAvoidedInfo: 'Rechnerisch, nach EU-Höchstwerten je Zigarette',
-            toxinsInfo: 'Rechnerisch, nach EU-Höchstwerten je Zigarette',
             timeSaved: 'Zeit gespart',
             timeSavedInfo: 'Geschätzt ~5 Min. pro Zigarette',
-            co2Avoided: 'CO₂ vermieden',
-            co2Info: '~14 g CO₂ pro Zigarette (Zafeiridou 2018)',
             milestonesReached: 'Gesundheits-Meilensteine',
             milestonesReachedInfo: 'Belegte Veränderungen, die eingetreten sind',
             packsNotBought: 'Packungen nicht gekauft',
@@ -285,13 +264,9 @@ export default {
             treesInfo: 'Pro 300 Zigaretten wird ~1 Baum für Trocknung benötigt',
             co2: 'CO₂ vermieden',
             co2Info: '~14g CO₂ pro Zigarette (Produktion + Transport)',
-            waterSaved: 'Liter Wasser gespart',
-            treesProtected: 'Bäume geschützt',
-            co2Avoided: 'CO₂ vermieden'
         },
         streak: {
             title: 'App-Streak',
-            days: 'Tage in Folge',
             text: 'Du nutzt die App bereits {count} Tage in Folge. Weiter so!'
         },
         nextMilestone: {
@@ -324,8 +299,6 @@ export default {
         heart: 'Herz',
         lungs: 'Lungen',
         blood: 'Blutgefäße',
-        brain: 'Gehirn',
-        skin: 'Haut'
     },
 
     // Health Avatar Status & Tooltips
@@ -347,12 +320,7 @@ export default {
 
     // Milestones Section
     milestonesSection: {
-        title: 'Gesundheitsmeilensteine',
-        subtitle: 'Was nach dem Rauchstopp belegt ist, mit typischen Zeitspannen',
-        happeningNow: 'Was passiert JETZT in deinem Körper',
         reached: 'Erreicht',
-        inProgress: 'In Bearbeitung',
-        upcoming: 'Kommend',
         timeRemaining: 'Noch {time}',
         running: 'Läuft gerade',
         returningInDays: 'Kommt in {count} Tagen zurück',
@@ -374,29 +342,8 @@ export default {
         typicallyDone: 'Typischerweise abgeschlossen in {time}'
     },
 
-    // Achievements (HTML data-i18n key)
-    // Achievements Section
-    achievementsSection: {
-        title: 'Deine Erfolge',
-        subtitle: 'Feiere deine Meilensteine',
-        unlocked: 'Freigeschaltet',
-        locked: 'Noch nicht erreicht',
-        progress: '{current} von {total}',
-        categories: {
-            time: 'Zeit',
-            money: 'Geld',
-            cigarettes: 'Zigaretten',
-            life: 'Lebenszeit',
-            lung: 'Lungengesundheit',
-            water: 'Wasser',
-            co2: 'CO₂',
-            timeSaved: 'Zeit gespart'
-        }
-    },
-
     // Statistics
     statistics: {
-        title: 'Deine Statistiken',
         healthScore: {
             viewSources: 'Quellen einsehen'
         },
@@ -431,7 +378,6 @@ export default {
                 fullBloom: 'Volle Blüte',
                 fullBloomDesc: 'Deine Lotus erstrahlt in voller Pracht!'
             },
-            nextStage: 'Nächste Stufe: {stage}',
             explanation: 'Die Lotus wächst mit jeder belegten Veränderung in deinem Körper, die du erreicht hast. Sie ist eine Motivationshilfe und keine medizinische Messung.'
         },
         comparison: {
@@ -472,16 +418,7 @@ export default {
             howMuchMoney: 'Wie viel Geld (€)?',
             daysPlaceholder: 'z.B. 100',
             moneyPlaceholder: 'z.B. 2000',
-            daysLabel: 'In wie vielen Tagen?',
-            moneyLabel: 'Wie viel Geld sparen?',
             calculate: 'Berechnen',
-            result: 'Ergebnis',
-            inDays: 'In {days} Tagen wirst du:',
-            toSave: 'Um {amount} zu sparen:',
-            needDays: 'brauchst du {days} Tage',
-            willSave: '{amount} gespart haben',
-            willAvoid: '{count} Zigaretten vermieden haben',
-            willGain: '{time} Lebenszeit gewonnen haben',
             alerts: {
                 invalidDays: 'Bitte gib eine gültige Anzahl an Tagen ein!',
                 noPrice: 'Trage in den Einstellungen einen Packungspreis über 0 ein, um ein Geldziel zu berechnen.',
@@ -549,20 +486,6 @@ export default {
     sos: {
         button: 'Akutes Verlangen',
         buttonHint: 'Klicke hier für sofortige Unterstützung mit einem 5-Minuten-Timer',
-        hint: 'Klicke hier für sofortige Unterstützung',
-        timer: {
-            title: 'Craving-Timer',
-            remaining: 'verbleibend',
-            breatheIn: 'Einatmen',
-            breatheOut: 'Ausatmen',
-            hold: 'Halten',
-            tip: 'Tipp'
-        },
-        tabs: {
-            tips: 'Tipps',
-            breathing: 'Atmen',
-            games: 'Spiele'
-        },
         tips: {
             title: '💡 Tipps gegen akutes Verlangen',
             nrt: {
@@ -664,23 +587,23 @@ export default {
             },
             fact9: {
                 number: 'Raucherbein',
-                label: 'Amputation droht',
-                detail: 'Durchblutungsstörungen in Beinen'
+                label: 'Durchblutungsstörung der Beine',
+                detail: 'Rauchen erhöht das Risiko für verengte Beinarterien (CDC)'
             },
             fact10: {
                 number: 'Erblindung',
-                label: 'Netzhautdegeneration',
-                detail: 'Rauchen schädigt die Augen'
+                label: 'Makuladegeneration',
+                detail: 'Das Risiko ist etwa doppelt so hoch wie ohne Rauchen (CDC)'
             },
             fact11: {
                 number: 'Unfruchtbarkeit',
-                label: 'Potenzstörungen',
-                detail: 'Schlechte Spermienqualität'
+                label: 'Bei Frauen und Männern',
+                detail: 'Rauchen kann außerdem zu Potenzstörungen führen (CDC)'
             },
             fact12: {
                 number: 'Zahnverlust',
                 label: 'Zahnfleischerkrankungen',
-                detail: 'Rauchen ist ein Hauptrisiko für Parodontitis'
+                detail: 'Das Risiko ist etwa doppelt so hoch wie ohne Rauchen (CDC)'
             },
             reminder: '<strong>Jedes Verlangen geht vorbei.</strong> Denk daran, warum du aufgehört hast.'
         },
@@ -696,6 +619,7 @@ export default {
             }
         },
         exercise: {
+            another: 'Andere Übung',
             badge: 'Bewegung',
             source: 'Schon 5 bis 15 Minuten zügige Bewegung senken in Studien das Verlangen (Singh 2026)',
             nrt: 'Hast du Nikotinspray, Lutschtabletten oder Kaugummi da? Nimm sie jetzt, wie in der Packungsbeilage beschrieben.'
@@ -706,12 +630,7 @@ export default {
                 name: '4-7-8 Technik',
                 detail: '4-7-8 | ~1,5 Min | Entspannung'
             },
-            title: 'Atemübungen',
             exerciseTitle: 'Atemübung',
-            boxBreathing: 'Box-Atmung',
-            boxBreathingDesc: '4 Sekunden ein, 4 halten, 4 aus, 4 halten',
-            technique478: '4-7-8 Technik',
-            technique478Desc: '4 Sekunden ein, 7 halten, 8 aus',
             stop: 'Übung beenden',
             box: {
                 name: 'Box-Atmung',
@@ -726,48 +645,13 @@ export default {
                 detail: '~3,5 Min | Entspannung'
             }
         },
-        games: {
-            title: 'Ablenkungsspiele',
-            tapChallenge: 'Punkte tippen',
-            tapChallengeDesc: 'Tippe so schnell du kannst',
-            memory: 'Memory',
-            memoryDesc: 'Finde die Paare',
-            breathTrainer: 'Atem-Trainer',
-            breathTrainerDesc: 'Folge dem Atemrhythmus'
-        },
         success: {
             title: 'Geschafft!',
             message: 'Du hast das Verlangen überwunden!',
-            timeHeld: 'Du hast {time} durchgehalten.',
-            cravingCount: 'Das war dein {count}. überwundenes Verlangen heute!',
-            notCounted: 'Nicht als Verlangen gezählt.'
         },
-        countAsCraving: 'Als Verlangen zählen',
-        dontCount: 'Nicht zählen',
-        stop: 'Beenden',
         cravingStats: {
             title: '💪 Deine Erfolge gegen Verlangen',
-            today: 'Heute überwunden',
-            weekAvg: 'Ø pro Tag (7 Tage)',
-            monthTotal: 'Gesamt (30 Tage)',
-            trendDecreasing: 'Trend: Abnehmend',
-            trendIncreasing: 'Trend: Zunehmend',
-            trendStable: 'Trend: Stabil'
         },
-        heatmap: {
-            title: 'Verlangen-Heatmap',
-            loading: 'Lade Heatmap...',
-            noData: 'Noch keine Verlangen-Daten vorhanden.',
-            hint: 'Nutze den Craving-Timer, um deine Verlangen zu tracken.',
-            insights: 'Erkenntnisse',
-            peakDay: 'Höchstes Verlangen am {day}',
-            peakTime: 'Kritischste Uhrzeit: {time} Uhr',
-            noCravingDay: 'Kein Verlangen am {day} - gut gemacht!',
-            notEnoughData: 'Noch nicht genug Daten für Erkenntnisse',
-            total: 'Gesamt: {count} Verlangen in den letzten 30 Tagen',
-            less: 'Weniger',
-            more: 'Mehr'
-        }
     },
 
     // Craving Timer (inline game/breathing translations)
@@ -878,10 +762,6 @@ export default {
             super: 'Super!',
             good: 'Gut!',
             keepPracticing: 'Weiter üben!',
-            breatheIn: 'Atme ein...',
-            breatheOut: 'Atme aus...',
-            breaths: 'Atemzüge',
-            breatheResult: '5 tiefe Atemzüge - gut gemacht!',
             moves: 'Züge',
             found: 'Gefunden',
             perfect: 'Perfekt!',
@@ -899,28 +779,6 @@ export default {
             totalDays: 'Gesamt rauchfrei: <strong>{days} Tage</strong>',
             saved: 'Gespart: <strong>{amount}</strong>'
         }
-    },
-
-    // Craving tips
-    cravingTips: [
-        'Atme tief ein und langsam aus. Zähle dabei bis 4.',
-        'Trinke ein großes Glas kaltes Wasser.',
-        'Geh kurz an die frische Luft.',
-        'Kaue einen Kaugummi oder lutsche einen Bonbon.',
-        'Lenke dich mit einem kurzen Spiel ab.',
-        'Erinnere dich an deine Gründe aufzuhören.',
-        'Das Verlangen vergeht in wenigen Minuten!',
-        'Du bist stärker als jedes Verlangen. Du schaffst das!',
-        'Denk an das Geld, das du sparst.',
-        'Stell dir vor, wie gut sich freies Atmen anfühlt.',
-        'Ruf einen Freund an oder schreib eine Nachricht.',
-        'Mach 10 Kniebeugen oder Liegestütze.'
-    ],
-
-    // Shocking facts
-    shockingFacts: {
-        title: 'Wusstest du?',
-        facts: ['Zigarettenrauch enthält über 7.000 Substanzen, rund 250 davon schädlich und über 90 krebserregend oder möglicherweise krebserregend (DKFZ 2025).', 'Wer raucht, verliert im Schnitt mindestens 10 Lebensjahre (Jha et al. 2013).', 'Tabak tötet weltweit jedes Jahr mehr als 7 Millionen Menschen (WHO 2026).', 'Passivrauchen tötet jährlich über 1,6 Millionen Nichtrauchende (WHO 2026).', 'Jedes Jahr landen weltweit rund 4,5 Billionen Zigarettenkippen in der Umwelt (WHO 2022).', 'Wer raucht, hat ein 15- bis 30-fach höheres Lungenkrebsrisiko als Nichtrauchende (CDC).', 'Eine Schachtel kostet statistisch rund 7 Stunden Lebenszeit (Jackson et al. 2025).', 'Der Tabakanbau verbraucht weltweit rund 22 Milliarden Tonnen Wasser pro Jahr (WHO 2022).', 'In Deutschland gehen rund 86 % der Lungenkrebsfälle aufs Rauchen zurück (DKFZ 2025).', 'Wer mit 25 bis 34 Jahren aufhört, gewinnt im Schnitt rund 10 Lebensjahre zurück (Jha et al. 2013).', 'Schon nach etwa 2 Wochen ohne Rauch verklumpen die Blutplättchen weniger (Morita et al. 2005).', '1 bis 2 Jahre nach dem Rauchstopp sinkt das Herzinfarktrisiko deutlich (US Surgeon General 2020).']
     },
 
     // Settings
@@ -999,22 +857,6 @@ export default {
                 title: 'Daten exportieren',
                 description: 'Lade alle deine Daten als JSON-Datei herunter'
             },
-            shareSuccess: {
-                title: 'Erfolg teilen',
-                description: 'Teile deine rauchfreie Zeit mit anderen'
-            },
-            badge: {
-                title: 'Erfolgs-Badge erstellen',
-                description: 'Erstelle ein Badge mit deinen Statistiken'
-            },
-            shareImage: {
-                title: 'Als Bild teilen',
-                description: 'Erstelle ein Bild für Instagram, WhatsApp & Co.'
-            },
-            pdf: {
-                title: 'PDF-Report erstellen',
-                description: 'Exportiere deine Statistiken als PDF-Dokument'
-            }
         },
         // Danger zone (HTML data-i18n keys)
         danger: {
@@ -1022,32 +864,11 @@ export default {
             warning: 'Diese Aktion kann nicht rückgängig gemacht werden!',
             deleteAccount: 'Account löschen'
         },
-        // Legacy keys
-        accountInfo: 'Account-Info',
-        username: 'Benutzername',
-        email: 'E-Mail',
-        memberSince: 'Mitglied seit',
-        quitSettings: 'Rauchstopp-Einstellungen',
-        quitDate: 'Aufhördatum',
-        cigarettesPerDay: 'Zigaretten pro Tag',
-        pricePerPack: 'Preis pro Packung (€)',
-        cigarettesPerPack: 'Zigaretten pro Packung',
         save: 'Speichern',
         saving: 'Speichern...',
         saveSuccess: 'Daten erfolgreich gespeichert! Die Seite wird neu geladen.',
         saveError: 'Fehler beim Speichern der Daten: {message}',
         logoutError: 'Logout fehlgeschlagen. Bitte versuche es erneut.',
-        cancel: 'Abbrechen',
-        dataManagement: 'Datenverwaltung',
-        exportData: 'Daten exportieren',
-        exportDataDesc: 'Lade alle deine Daten als JSON-Datei herunter',
-        shareSuccess: 'Erfolg teilen',
-        shareSuccessDesc: 'Teile deinen Fortschritt mit anderen',
-        shareImage: 'Als Bild teilen',
-        shareImageDesc: 'Erstelle ein Bild deines Fortschritts',
-        deleteAccount: 'Account löschen',
-        deleteAccountDesc: 'Lösche deinen Account und alle Daten',
-        deleteConfirm: 'Bist du sicher? Diese Aktion kann nicht rückgängig gemacht werden.',
         validation: {
             quitDateInvalid: 'Bitte gib ein gültiges Rauchstopp-Datum ein.',
             quitDateTooFar: 'Das Rauchstopp-Datum darf höchstens ein Jahr in der Zukunft liegen.',
@@ -1200,7 +1021,6 @@ export default {
     // Weekly summary
     // Footer
     footer: {
-        madeWith: 'Mit Herz für deine Gesundheit',
         about: 'Über ByeByeSmoke',
         privacy: 'Datenschutz',
         imprint: 'Impressum',
@@ -1243,17 +1063,6 @@ export default {
     common: {
         loading: 'Laden...',
         close: 'Schließen',
-        yes: 'Ja',
-        no: 'Nein',
-        ok: 'OK',
-        cancel: 'Abbrechen',
-        save: 'Speichern',
-        error: 'Fehler',
-        success: 'Erfolg',
-        confirm: 'Bestätigen',
-        back: 'Zurück',
-        next: 'Weiter',
-        of: 'von'
     },
 
     // Auth
@@ -1275,20 +1084,7 @@ export default {
         deleteAccountAction: 'Account löschen',
         deleteConfirm: 'Bist du sicher, dass du deinen Account löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden!',
         deleteSuccess: 'Account erfolgreich gelöscht',
-        deleteReloginRequired: 'Bitte melde dich erneut an, um deinen Account zu löschen.',
         deleteError: 'Fehler beim Löschen des Accounts: {message}',
-        login: 'Anmelden',
-        register: 'Registrieren',
-        logout: 'Abmelden',
-        email: 'E-Mail',
-        password: 'Passwort',
-        confirmPassword: 'Passwort bestätigen',
-        forgotPassword: 'Passwort vergessen?',
-        noAccount: 'Noch kein Account?',
-        hasAccount: 'Schon registriert?',
-        loginError: 'Anmeldung fehlgeschlagen',
-        registerError: 'Registrierung fehlgeschlagen',
-        tryDemo: 'Demo testen'
     },
 
     // Milestones data
@@ -1729,85 +1525,6 @@ export default {
         "Jeder rauchfreie Atemzug ist ein Geschenk an dich selbst."
     ],
 
-    // Landing page
-    landing: {
-        hero: {
-            title: 'Werde rauchfrei.',
-            titleHighlight: 'Für immer.',
-            subtitle: 'Die kostenlose App, die dich beim Aufhören begleitet. Mit Quellenangaben, ohne Werbung, ohne versteckte Kosten.',
-            cta: 'Jetzt starten',
-            demo: 'Oder erst mal testen'
-        },
-        features: {
-            title: 'Alles, was du brauchst',
-            subtitle: 'Wissenschaftlich fundierte Features für deinen Erfolg',
-            healthTracking: {
-                title: 'Gesundheits-Tracking',
-                description: 'Verfolge, wie sich dein Körper Tag für Tag erholt'
-            },
-            savings: {
-                title: 'Ersparnis-Rechner',
-                description: 'Sieh, wie viel Geld du bereits gespart hast'
-            },
-            milestones: {
-                title: 'Meilensteine',
-                description: '28 wissenschaftliche Gesundheitsmeilensteine'
-            },
-            sosHelp: {
-                title: 'SOS-Hilfe',
-                description: 'Atemübungen und Spiele gegen akutes Verlangen'
-            },
-            statistics: {
-                title: 'Detaillierte Statistiken',
-                description: 'Health Score und Fortschrittsanalysen'
-            },
-            privacy: {
-                title: 'Datenschutz',
-                description: 'Deine Daten gehören dir. Keine Werbung, kein Tracking.'
-            },
-            offline: {
-                title: 'Offline verfügbar',
-                description: 'Funktioniert auch ohne Internetverbindung'
-            },
-            free: {
-                title: '100% Kostenlos',
-                description: 'Keine versteckten Kosten, keine Premium-Version'
-            }
-        },
-        howItWorks: {
-            title: 'So funktioniert\'s',
-            step1: {
-                title: 'Registrieren',
-                description: 'Erstelle kostenlos einen Account'
-            },
-            step2: {
-                title: 'Einrichten',
-                description: 'Gib dein Aufhördatum und deine Rauchgewohnheiten an'
-            },
-            step3: {
-                title: 'Durchhalten',
-                description: 'Verfolge deinen Fortschritt und bleib motiviert'
-            }
-        },
-        stats: {
-            title: 'Wusstest du schon?',
-            cigarettesPerYear: 'Zigaretten raucht ein durchschnittlicher Raucher pro Jahr',
-            costPerYear: 'gibt ein Raucher durchschnittlich pro Jahr aus',
-            lifeYearsLost: 'Lebensjahre verliert ein Raucher im Durchschnitt'
-        },
-        cta: {
-            title: 'Bereit für dein rauchfreies Leben?',
-            subtitle: 'Tausende haben es geschafft. Du kannst das auch.',
-            button: 'Kostenlos starten'
-        },
-        footer: {
-            privacy: 'Datenschutz',
-            imprint: 'Impressum',
-            sources: 'Quellen',
-            github: 'GitHub'
-        }
-    },
-
     // Notifications
     notifications: {
         enableNotifications: 'Benachrichtigungen aktivieren',
@@ -1833,54 +1550,19 @@ export default {
 
     // Mini Games
     miniGames: {
-        title: 'Ablenkungsspiele',
-        intro: 'Lenke dich für ein paar Minuten ab!',
         tap: {
             name: 'Punkte tippen',
             description: 'Tippe auf die Ziele!',
-            fullDesc: 'Tippe auf die Ziele so schnell wie möglich!',
-            hint: 'Tippe auf die Kreise!'
-        },
-        breathe: {
-            title: 'Atem-Trainer',
-            desc: 'Folge dem Rhythmus und atme tief durch.',
-            instruction: 'Atme ein...',
-            breaths: 'Atemzüge',
-            relaxed: 'Entspannt!',
-            feelBetter: 'Du hast 5 tiefe Atemzüge gemacht. Fühlst du dich besser?'
         },
         memory: {
             description: 'Finde die Paare!',
-            fullDesc: 'Finde die passenden Paare!',
-            moves: 'Züge',
-            found: 'Gefunden'
         },
-        labels: {
-            points: 'Punkte',
-            time: 'Zeit'
-        },
-        results: {
-            incredible: 'Unglaublich! Du bist ein Profi!',
-            veryGood: 'Sehr gut gemacht!',
-            goodWork: 'Gute Arbeit!',
-            keepPracticing: 'Weiter üben!',
-            perfect: 'Perfekt! Unglaubliches Gedächtnis!',
-            practiceMoreMemory: 'Übung macht den Meister!'
-        },
-        done: 'Geschafft!',
-        playAgain: 'Nochmal spielen',
-        otherGames: 'Andere Spiele'
     },
 
     // Weekly Summary
     weeklySummary: {
         title: 'Dein Wochenrückblick',
-        thisWeek: 'Diese Woche',
-        daysSmokeFree: 'Tage rauchfrei',
-        moneySaved: 'gespart',
-        cigarettesAvoided: 'Zigaretten vermieden',
         cravingsOvercome: 'Cravings überwunden',
-        keepGoing: 'Weiter so!',
         saved: 'gespart',
         avoided: 'Zigaretten vermieden',
         totalDays: 'Tage rauchfrei insgesamt',
@@ -1928,12 +1610,12 @@ export default {
     charts: {
         moneySaved: 'Geld gespart (€)',
         cigarettesNotSmoked: 'Zigaretten nicht geraucht',
-        euroAxis: 'Euro (€)',
-        cigarettesAxis: 'Zigaretten'
     },
 
     // Craving Stats
     cravingStats: {
+        totalOvercome: 'Gesamt überwunden',
+        maxPerDay: 'Maximum an einem Tag',
         trend: {
             decreasing: 'Trend: Abnehmend',
             increasing: 'Trend: Zunehmend',
@@ -1945,9 +1627,6 @@ export default {
         loadError: 'Statistiken konnten nicht geladen werden.',
         chartLabel: 'Überwundene Cravings'
     },
-
-    // Days of week (short)
-    weekdays: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
 
     // Months
     months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']

@@ -13,7 +13,6 @@ import { initializeDataExport } from './ui/data-export.js';
 import { initializeProgressGoals } from './ui/progress-goals.js';
 import { initializeStreak } from './ui/streak.js';
 import { initializeWeeklySummary } from './ui/weekly-summary.js';
-import { initializeMiniGames } from './ui/mini-games.js';
 import { initializeLotusPreview } from './ui/lotus.js';
 import { initializePerformanceMonitoring } from './utils/performance.js';
 import { initializeSmokingPhases, setSmokingPhaseData } from './ui/smoking-phases.js';
@@ -87,7 +86,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     await initializeProgressGoals();
     updateDashboard();
     if (!isPreparing(currentUser.quitDate)) initializeWeeklySummary();
-    initializeMiniGames();
     initializeLotusPreview();
     initializeSmokingPhases({ getUserData, updateUserData });
     initializePreparation({ updateUserData });
