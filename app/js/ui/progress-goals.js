@@ -6,6 +6,7 @@
 import { getCurrentUser, db, isDemoMode, blockDemoWrite, checkWriteLimit, incrementWriteCount } from '../firebase-auth.js';
 import { doc, getDoc, updateDoc } from '../firebase-init.js';
 import { t, isInitialized } from '../i18n/i18n.js';
+import { formatCurrency } from '../i18n/formatters.js';
 
 // Helper for translation with fallback
 function tr(key, fallback, params = {}) {
@@ -112,7 +113,7 @@ function updateGoalDisplays() {
     const cigarettesGoal = document.getElementById('cigarettesGoalText');
 
     if (daysGoal) daysGoal.textContent = tr('dashboard.progress.goalDays', 'Ziel: {count} Tage', { count: currentGoals.days });
-    if (moneyGoal) moneyGoal.textContent = tr('dashboard.progress.goalMoney', 'Ziel: {amount}€', { amount: currentGoals.money });
+    if (moneyGoal) moneyGoal.textContent = tr('dashboard.progress.goalMoney', 'Ziel: {amount}', { amount: formatCurrency(currentGoals.money, 0) });
     if (cigarettesGoal) cigarettesGoal.textContent = tr('dashboard.progress.goalCigarettes', 'Ziel: {count}', { count: currentGoals.cigarettes });
 }
 

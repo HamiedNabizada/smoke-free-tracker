@@ -13,6 +13,7 @@ import {
 } from '../firebase-auth.js';
 import { collection, query, where, getDocs } from '../firebase-init.js';
 import { t, isInitialized } from '../i18n/i18n.js';
+import { formatDecimal } from '../i18n/formatters.js';
 import { localDateKey } from '../utils/date.js';
 
 // Helper for translation with fallback
@@ -111,7 +112,7 @@ export async function updateCompactCravingStats() {
         // Calculate weekly average
         const weekTotal = last7Days.reduce((sum, day) => sum + day.count, 0);
         // Days without cravings have no entry but still count
-        const weekAvg = weekTotal > 0 ? (weekTotal / 7).toFixed(1) : 0;
+        const weekAvg = weekTotal > 0 ? formatDecimal(weekTotal / 7, 1) : 0;
 
         // Calculate monthly total
         const monthTotal = last30Days.reduce((sum, day) => sum + day.count, 0);
@@ -254,7 +255,7 @@ export async function updateCravingChart() {
 
         // Calculate and display summary
         const total = data.reduce((sum, val) => sum + val, 0);
-        const avg = (total / 30).toFixed(1);
+        const avg = formatDecimal(total / 30, 1);
         const max = Math.max(...data);
 
         const summaryContainer = document.getElementById('cravingSummary');

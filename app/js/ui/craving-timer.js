@@ -3,6 +3,7 @@ import { updateCompactCravingStats } from './craving-stats.js';
 import { recordCraving, getCravingCount, showToast } from '../firebase-auth.js';
 import { MINI_GAMES } from './mini-games.js';
 import { t, isInitialized } from '../i18n/i18n.js';
+import { formatCurrency } from '../i18n/formatters.js';
 
 // Helper for translation with fallback
 function tr(key, fallback, params = {}) {
@@ -1339,7 +1340,7 @@ async function showSuccessMessage() {
     const heldOnText = tr('cravingTimer.success.heldOn', 'Du hast <strong>{time}</strong> durchgehalten.', { time: timeHeldText });
     const notCountedText = tr('cravingTimer.success.notCounted', 'Nicht als Verlangen gezählt.');
     const totalSmokeFreeDaysText = tr('cravingTimer.success.totalDays', 'Gesamt rauchfrei: <strong>{days} Tage</strong>', { days: stats.days });
-    const savedText = tr('cravingTimer.success.saved', 'Gespart: <strong>{amount}€</strong>', { amount: stats.money.toFixed(2) });
+    const savedText = tr('cravingTimer.success.saved', 'Gespart: <strong>{amount}</strong>', { amount: formatCurrency(stats.money) });
 
     // Create success message with stats
     if (shouldCount) {

@@ -19,7 +19,8 @@ service cloud.firestore {
 
     function isValidQuitDate(quitDate) {
       return quitDate is string
-             && quitDate.size() > 0;
+             && quitDate.size() > 0
+             && quitDate.size() <= 40;
     }
 
     function isValidCigarettesPerDay(count) {
@@ -30,13 +31,42 @@ service cloud.firestore {
 
     function isValidPrice(price) {
       return price is number
-             && price >= 0;
+             && price >= 0
+             && price <= 100000;
     }
 
     function isValidCigarettesPerPack(count) {
       return count is int
              && count >= 1
              && count <= 100;
+    }
+
+    // Nur Felder, die die App kennt. Beim Ändern zählen nur die geänderten Felder,
+    // damit ältere Dokumente mit weiteren Feldern benutzbar bleiben.
+    function onlyKnownUserFields(keys) {
+      return keys.hasOnly([
+        'username', 'quit_date', 'cigarettes_per_day', 'price_per_pack', 'cigarettes_per_pack',
+        'created_at', 'smoking_phases', 'progress_goals', 'notifications_enabled',
+        'milestones_enabled', 'daily_motivation_enabled', 'last_daily_motivation'
+      ]);
+    }
+
+    function validOptionalUserFields(data) {
+      return (!('smoking_phases' in data) || (data.smoking_phases is list && data.smoking_phases.size() <= 200))
+             && (!('progress_goals' in data) || (data.progress_goals is map && data.progress_goals.size() <= 10))
+             && (!('notifications_enabled' in data) || data.notifications_enabled is bool)
+             && (!('milestones_enabled' in data) || data.milestones_enabled is bool)
+             && (!('daily_motivation_enabled' in data) || data.daily_motivation_enabled is bool)
+             && (!('last_daily_motivation' in data)
+                 || (data.last_daily_motivation is string && data.last_daily_motivation.size() <= 40));
+    }
+
+    function onlyKnownCravingFields(keys) {
+      return keys.hasOnly(['user_id', 'date', 'day_of_week', 'count', 'hours', 'timestamp']);
+    }
+
+    function validHours(data) {
+      return !('hours' in data) || (data.hours is map && data.hours.size() <= 24);
     }
 
     // Users Collection - nur eigene Daten
@@ -53,6 +83,8 @@ service cloud.firestore {
                          'price_per_pack',
                          'cigarettes_per_pack'
                        ])
+                    && onlyKnownUserFields(request.resource.data.keys())
+                    && validOptionalUserFields(request.resource.data)
                     && isValidUsername(request.resource.data.username)
                     && isValidQuitDate(request.resource.data.quit_date)
                     && isValidCigarettesPerDay(request.resource.data.cigarettes_per_day)
@@ -62,6 +94,8 @@ service cloud.firestore {
       // Update: Nur eigene Daten, created_at darf nicht geändert werden
       allow update: if isOwner(userId)
                     && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['created_at']))
+                    && onlyKnownUserFields(request.resource.data.diff(resource.data).affectedKeys())
+                    && validOptionalUserFields(request.resource.data)
                     && (!request.resource.data.keys().hasAny(['username'])
                         || isValidUsername(request.resource.data.username))
                     && (!request.resource.data.keys().hasAny(['quit_date'])
@@ -91,13 +125,18 @@ service cloud.firestore {
                     && request.resource.data.count is int
                     && request.resource.data.count > 0
                     && request.resource.data.count <= 1000
+                    && onlyKnownCravingFields(request.resource.data.keys())
+                    && validHours(request.resource.data)
                     && request.resource.data.date is string
+                    && eventId == request.auth.uid + '_' + request.resource.data.date
                     && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
 
       // Update: Nur eigene Events
       allow update: if isAuthenticated()
                     && resource.data.user_id == request.auth.uid
                     && request.resource.data.user_id == request.auth.uid
+                    && onlyKnownCravingFields(request.resource.data.diff(resource.data).affectedKeys())
+                    && validHours(request.resource.data)
                     && request.resource.data.count is int
                     && request.resource.data.count > 0
                     && request.resource.data.count <= 1000;

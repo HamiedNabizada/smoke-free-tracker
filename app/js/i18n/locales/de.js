@@ -249,7 +249,7 @@ export default {
             money: 'Geld',
             cigarettes: 'Zigaretten',
             goalDays: 'Ziel: {count} Tage',
-            goalMoney: 'Ziel: {amount}€',
+            goalMoney: 'Ziel: {amount}',
             goalCigarettes: 'Ziel: {count}',
             daysSmokeFree: 'Tage rauchfrei',
             moneySaved: 'Geld gespart',
@@ -862,7 +862,7 @@ export default {
             heldOn: 'Du hast <strong>{time}</strong> durchgehalten.',
             notCounted: 'Nicht als Verlangen gezählt.',
             totalDays: 'Gesamt rauchfrei: <strong>{days} Tage</strong>',
-            saved: 'Gespart: <strong>{amount}€</strong>'
+            saved: 'Gespart: <strong>{amount}</strong>'
         }
     },
 
@@ -1032,7 +1032,7 @@ export default {
     share: {
         title: '📤 Erfolge teilen',
         close: 'Schließen',
-        successText: '🎉 Ich bin seit {days} Tagen rauchfrei!\n\n💰 Gespart: {money}€\n🚭 Zigaretten vermieden: {cigarettes}\n❤️ Lebenszeit gewonnen: {hours} Stunden\n\n#rauchfrei #byebyesmoke',
+        successText: '🎉 Ich bin seit {days} Tagen rauchfrei!\n\n💰 Gespart: {money}\n🚭 Zigaretten vermieden: {cigarettes}\n❤️ Lebenszeit gewonnen: {hours} Stunden\n\n#rauchfrei #byebyesmoke',
         copiedToClipboard: '📋 Text wurde in die Zwischenablage kopiert!\n\nDu kannst ihn jetzt in WhatsApp, Facebook oder wo du möchtest einfügen.',
         modalTitle: 'Teile deinen Erfolg',
         creatingImage: 'Erstelle Bild...',
@@ -1542,48 +1542,48 @@ export default {
             description: 'Absolute Ikone!'
         },
         save_50: {
-            title: 'Erste 50€',
-            description: '50€ gespart'
+            title: 'Erste 50 €',
+            description: '50 € gespart'
         },
         save_100: {
             title: 'Hundert Euro',
-            description: '100€ gespart'
+            description: '100 € gespart'
         },
         save_250: {
             title: 'Vierteljahresgehalt',
-            description: '250€ gespart'
+            description: '250 € gespart'
         },
         save_500: {
             title: 'Sparer',
-            description: '500€ gespart'
+            description: '500 € gespart'
         },
         save_750: {
             title: 'Dreiviertel',
-            description: '750€ gespart'
+            description: '750 € gespart'
         },
         save_1000: {
             title: 'Geldmagnet',
-            description: '1000€ gespart'
+            description: '1.000 € gespart'
         },
         save_1500: {
             title: 'Sparschwein',
-            description: '1500€ gespart'
+            description: '1.500 € gespart'
         },
         save_2000: {
             title: 'Zweitausend',
-            description: '2000€ gespart'
+            description: '2.000 € gespart'
         },
         save_3000: {
             title: 'Vermögensaufbau',
-            description: '3000€ gespart'
+            description: '3.000 € gespart'
         },
         save_5000: {
             title: 'Fünftausend',
-            description: '5000€ gespart'
+            description: '5.000 € gespart'
         },
         save_10000: {
             title: 'Zehntausend',
-            description: '10000€ gespart!'
+            description: '10.000 € gespart!'
         },
         cigs_10: {
             title: 'Erste Zehn',

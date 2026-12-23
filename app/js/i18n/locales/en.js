@@ -248,7 +248,7 @@ export default {
             money: 'Money',
             cigarettes: 'Cigarettes',
             goalDays: 'Goal: {count} days',
-            goalMoney: 'Goal: {amount}€',
+            goalMoney: 'Goal: {amount}',
             goalCigarettes: 'Goal: {count}',
             daysSmokeFree: 'Days smoke-free',
             moneySaved: 'Money saved',
@@ -861,7 +861,7 @@ export default {
             heldOn: 'You held on for <strong>{time}</strong>.',
             notCounted: 'Not counted as craving.',
             totalDays: 'Total smoke-free: <strong>{days} days</strong>',
-            saved: 'Saved: <strong>{amount}€</strong>'
+            saved: 'Saved: <strong>{amount}</strong>'
         }
     },
 
@@ -1031,7 +1031,7 @@ export default {
     share: {
         title: '📤 Share Success',
         close: 'Close',
-        successText: '🎉 I have been smoke-free for {days} days!\n\n💰 Saved: {money}€\n🚭 Cigarettes avoided: {cigarettes}\n❤️ Life gained: {hours} hours\n\n#smokefree #byebyesmoke',
+        successText: '🎉 I have been smoke-free for {days} days!\n\n💰 Saved: {money}\n🚭 Cigarettes avoided: {cigarettes}\n❤️ Life gained: {hours} hours\n\n#smokefree #byebyesmoke',
         copiedToClipboard: '📋 Text copied to clipboard!\n\nYou can now paste it in WhatsApp, Facebook, or wherever you like.',
         modalTitle: 'Share your success',
         creatingImage: 'Creating image...',
@@ -1562,27 +1562,27 @@ export default {
         },
         save_1000: {
             title: 'Money Magnet',
-            description: '€1000 saved'
+            description: '€1,000 saved'
         },
         save_1500: {
             title: 'Piggy Bank',
-            description: '€1500 saved'
+            description: '€1,500 saved'
         },
         save_2000: {
             title: 'Two Thousand',
-            description: '€2000 saved'
+            description: '€2,000 saved'
         },
         save_3000: {
             title: 'Wealth Builder',
-            description: '€3000 saved'
+            description: '€3,000 saved'
         },
         save_5000: {
             title: 'Five Thousand',
-            description: '€5000 saved'
+            description: '€5,000 saved'
         },
         save_10000: {
             title: 'Ten Thousand',
-            description: '€10000 saved!'
+            description: '€10,000 saved!'
         },
         cigs_10: {
             title: 'First Ten',

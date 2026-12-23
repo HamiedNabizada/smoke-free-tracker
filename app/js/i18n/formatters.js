@@ -21,14 +21,21 @@ export function formatNumber(num, options = {}) {
 /**
  * Format currency (EUR)
  */
-export function formatCurrency(amount, currency = 'EUR') {
+export function formatCurrency(amount, decimals = 2) {
     const locale = getLocale();
     return new Intl.NumberFormat(locale, {
         style: 'currency',
-        currency: currency,
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
+        currency: 'EUR',
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
     }).format(amount);
+}
+
+/**
+ * Format a number with a fixed count of decimals
+ */
+export function formatDecimal(num, decimals = 0) {
+    return formatNumber(num, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 }
 
 /**

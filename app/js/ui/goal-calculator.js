@@ -1,6 +1,7 @@
 import { userData } from '../config.js';
 import { calculateStats } from '../utils/calculations.js';
 import { t, isInitialized, getLocale } from '../i18n/i18n.js';
+import { formatCurrency, formatDecimal } from '../i18n/formatters.js';
 
 // Helper for translation with fallback
 function tr(key, fallback, params = {}) {
@@ -152,7 +153,7 @@ function displayGoalResults(data) {
 
     // Update progress bar
     progressFill.style.width = `${data.progress}%`;
-    const achievedText = tr('statistics.goalCalculator.achieved', '{percent}% erreicht', { percent: data.progress.toFixed(1) });
+    const achievedText = tr('statistics.goalCalculator.achieved', '{percent}% erreicht', { percent: formatDecimal(data.progress, 1) });
     progressText.textContent = achievedText;
 
     // Format target date using locale
@@ -170,9 +171,6 @@ function displayGoalResults(data) {
     const savingsGoalLabel = tr('statistics.goalCalculator.savingsGoal', 'Dein Sparziel');
     const timeNeededLabel = tr('statistics.goalCalculator.timeNeeded', 'Benötigte Zeit');
 
-    // Number formatting based on locale
-    const numberLocale = locale === 'en' ? 'en-US' : 'de-DE';
-
     // Build stats grid
     let statsHTML = '';
 
@@ -186,17 +184,17 @@ function displayGoalResults(data) {
             </div>
             <div class="goal-stat-box">
                 <div class="goal-stat-icon">💰</div>
-                <div class="goal-stat-value">${data.money.toFixed(2)}€</div>
+                <div class="goal-stat-value">${formatCurrency(data.money)}</div>
                 <div class="goal-stat-label">${moneySavedLabel}</div>
             </div>
             <div class="goal-stat-box">
                 <div class="goal-stat-icon">🚬</div>
-                <div class="goal-stat-value">${data.cigarettes.toLocaleString(numberLocale)}</div>
+                <div class="goal-stat-value">${formatDecimal(data.cigarettes)}</div>
                 <div class="goal-stat-label">${cigarettesAvoidedLabel}</div>
             </div>
             <div class="goal-stat-box">
                 <div class="goal-stat-icon">⏳</div>
-                <div class="goal-stat-value">${data.lifeDays.toFixed(1)} ${daysLabel}</div>
+                <div class="goal-stat-value">${formatDecimal(data.lifeDays, 1)} ${daysLabel}</div>
                 <div class="goal-stat-label">${lifeGainedLabel}</div>
             </div>
         `;
@@ -204,7 +202,7 @@ function displayGoalResults(data) {
         statsHTML = `
             <div class="goal-stat-box">
                 <div class="goal-stat-icon">💰</div>
-                <div class="goal-stat-value">${data.targetMoney.toFixed(2)}€</div>
+                <div class="goal-stat-value">${formatCurrency(data.targetMoney)}</div>
                 <div class="goal-stat-label">${savingsGoalLabel}</div>
             </div>
             <div class="goal-stat-box">
@@ -215,12 +213,12 @@ function displayGoalResults(data) {
             </div>
             <div class="goal-stat-box">
                 <div class="goal-stat-icon">🚬</div>
-                <div class="goal-stat-value">${data.cigarettes.toLocaleString(numberLocale)}</div>
+                <div class="goal-stat-value">${formatDecimal(data.cigarettes)}</div>
                 <div class="goal-stat-label">${cigarettesAvoidedLabel}</div>
             </div>
             <div class="goal-stat-box">
                 <div class="goal-stat-icon">⏳</div>
-                <div class="goal-stat-value">${data.lifeDays.toFixed(1)} ${daysLabel}</div>
+                <div class="goal-stat-value">${formatDecimal(data.lifeDays, 1)} ${daysLabel}</div>
                 <div class="goal-stat-label">${lifeGainedLabel}</div>
             </div>
         `;

@@ -73,6 +73,7 @@ export function updateChart(stats) {
             ]
         },
         options: {
+            locale: getLocale(),
             responsive: true,
             maintainAspectRatio: true,
             interaction: {

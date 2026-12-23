@@ -10,7 +10,7 @@ import { updateProgressVisuals } from './progress-visuals.js';
 import { updateHappeningNow } from './happening-now.js';
 import { checkMilestoneNotifications } from './notifications.js';
 import { t } from '../i18n/i18n.js';
-import { formatNumber } from '../i18n/formatters.js';
+import { formatCurrency, formatDecimal } from '../i18n/formatters.js';
 import { updatePreparation } from './preparation.js';
 import { getMilestoneAccounts } from '../utils/smoking-phases.js';
 
@@ -46,15 +46,15 @@ export function updateDashboard() {
 
     document.getElementById('daysSmokeFree').textContent = timeDisplay;
     updateContinuousInfo(stats);
-    document.getElementById('moneySaved').textContent = stats.money.toFixed(2) + ' €';
-    document.getElementById('cigarettesNotSmoked').textContent = stats.cigarettes;
+    document.getElementById('moneySaved').textContent = formatCurrency(stats.money);
+    document.getElementById('cigarettesNotSmoked').textContent = formatDecimal(stats.cigarettes);
 
     // Update dynamic info texts with i18n
     const moneySavedInfo = document.getElementById('moneySavedInfo');
     if (moneySavedInfo) {
         moneySavedInfo.textContent = t('dashboard.stats.basedOn', {
             cigs: stats.cigarettesPerDay,
-            price: stats.pricePerCigarette.toFixed(2) + '€'
+            price: formatCurrency(stats.pricePerCigarette)
         });
     }
     const cigarettesInfo = document.getElementById('cigarettesNotSmokedInfo');
@@ -74,7 +74,7 @@ export function updateDashboard() {
     document.getElementById('lifeGained').textContent = lifeDisplay;
 
     // Update toxins avoided
-    document.getElementById('toxinsAvoided').textContent = stats.toxins.toFixed(1) + ' g';
+    document.getElementById('toxinsAvoided').textContent = formatDecimal(stats.toxins, 1) + ' g';
 
     // Erreichte Gesundheits-Meilensteine
     document.getElementById('milestonesReached').textContent = `${stats.milestonesReached}/${stats.milestonesTotal}`;
@@ -91,14 +91,14 @@ export function updateDashboard() {
     document.getElementById('timeSaved').textContent = timeSavedDisplay;
 
     // Update CO2 avoided
-    document.getElementById('co2Avoided').textContent = stats.co2Avoided.toFixed(2) + ' kg';
+    document.getElementById('co2Avoided').textContent = formatDecimal(stats.co2Avoided, 2) + ' kg';
 
     // Packungen nicht gekauft
-    document.getElementById('packsNotBought').textContent = Math.floor(stats.packs);
+    document.getElementById('packsNotBought').textContent = formatDecimal(Math.floor(stats.packs));
 
     // Update environmental stats
-    document.getElementById('waterSaved').textContent = Math.floor(stats.waterSaved).toLocaleString('de-DE');
-    document.getElementById('treesSaved').textContent = stats.treesSaved.toFixed(2);
+    document.getElementById('waterSaved').textContent = formatDecimal(Math.floor(stats.waterSaved));
+    document.getElementById('treesSaved').textContent = formatDecimal(stats.treesSaved, 2);
 
     // Update next milestone progress
     updateNextMilestoneProgress(stats);

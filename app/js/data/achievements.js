@@ -32,17 +32,17 @@ export const achievements = [
     { id: 'ten_years', icon: '👑', title: 'Zehn Jahre', description: 'Absolute Ikone!', days: 3650 },
 
     // Money-based Achievements
-    { id: 'save_50', icon: '🪙', title: 'Erste 50€', description: '50€ gespart', threshold: 50, type: 'money' },
-    { id: 'save_100', icon: '💵', title: 'Hundert Euro', description: '100€ gespart', threshold: 100, type: 'money' },
-    { id: 'save_250', icon: '💶', title: 'Vierteljahresgehalt', description: '250€ gespart', threshold: 250, type: 'money' },
-    { id: 'save_500', icon: '💰', title: 'Sparer', description: '500€ gespart', threshold: 500, type: 'money' },
-    { id: 'save_750', icon: '💸', title: 'Dreiviertel', description: '750€ gespart', threshold: 750, type: 'money' },
-    { id: 'save_1000', icon: '💎', title: 'Geldmagnet', description: '1000€ gespart', threshold: 1000, type: 'money' },
-    { id: 'save_1500', icon: '🏦', title: 'Sparschwein', description: '1500€ gespart', threshold: 1500, type: 'money' },
-    { id: 'save_2000', icon: '💳', title: 'Zweitausend', description: '2000€ gespart', threshold: 2000, type: 'money' },
-    { id: 'save_3000', icon: '💼', title: 'Vermögensaufbau', description: '3000€ gespart', threshold: 3000, type: 'money' },
-    { id: 'save_5000', icon: '🏆', title: 'Fünftausend', description: '5000€ gespart', threshold: 5000, type: 'money' },
-    { id: 'save_10000', icon: '👑', title: 'Zehntausend', description: '10000€ gespart!', threshold: 10000, type: 'money' },
+    { id: 'save_50', icon: '🪙', title: 'Erste 50 €', description: '50 € gespart', threshold: 50, type: 'money' },
+    { id: 'save_100', icon: '💵', title: 'Hundert Euro', description: '100 € gespart', threshold: 100, type: 'money' },
+    { id: 'save_250', icon: '💶', title: 'Vierteljahresgehalt', description: '250 € gespart', threshold: 250, type: 'money' },
+    { id: 'save_500', icon: '💰', title: 'Sparer', description: '500 € gespart', threshold: 500, type: 'money' },
+    { id: 'save_750', icon: '💸', title: 'Dreiviertel', description: '750 € gespart', threshold: 750, type: 'money' },
+    { id: 'save_1000', icon: '💎', title: 'Geldmagnet', description: '1.000 € gespart', threshold: 1000, type: 'money' },
+    { id: 'save_1500', icon: '🏦', title: 'Sparschwein', description: '1.500 € gespart', threshold: 1500, type: 'money' },
+    { id: 'save_2000', icon: '💳', title: 'Zweitausend', description: '2.000 € gespart', threshold: 2000, type: 'money' },
+    { id: 'save_3000', icon: '💼', title: 'Vermögensaufbau', description: '3.000 € gespart', threshold: 3000, type: 'money' },
+    { id: 'save_5000', icon: '🏆', title: 'Fünftausend', description: '5.000 € gespart', threshold: 5000, type: 'money' },
+    { id: 'save_10000', icon: '👑', title: 'Zehntausend', description: '10.000 € gespart!', threshold: 10000, type: 'money' },
 
     // Cigarettes-based Achievements
     { id: 'cigs_10', icon: '🚫', title: 'Erste Zehn', description: '10 nicht geraucht', threshold: 10, type: 'cigarettes' },

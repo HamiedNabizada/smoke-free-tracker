@@ -1,6 +1,7 @@
 import { userData } from '../config.js';
 import { generateLotusSVG, getStageProgressInfo, setCurrentScore } from './lotus.js';
 import { t, isInitialized, localizedPage } from '../i18n/i18n.js';
+import { formatCurrency, formatDecimal } from '../i18n/formatters.js';
 
 // Helper for translation with fallback
 function tr(key, fallback, params = {}) {
@@ -150,12 +151,12 @@ export function updateFutureProjection(stats) {
                 <div class="projection-stats">
                     <div class="projection-stat">
                         <span class="projection-icon">💰</span>
-                        <span class="projection-value">${futureMoney.toFixed(0)}€</span>
+                        <span class="projection-value">${formatCurrency(futureMoney, 0)}</span>
                         <span class="projection-label">${savedLabel}</span>
                     </div>
                     <div class="projection-stat">
                         <span class="projection-icon">🚬</span>
-                        <span class="projection-value">${futureCigarettes}</span>
+                        <span class="projection-value">${formatDecimal(futureCigarettes)}</span>
                         <span class="projection-label">${avoidedLabel}</span>
                     </div>
                     <div class="projection-stat">

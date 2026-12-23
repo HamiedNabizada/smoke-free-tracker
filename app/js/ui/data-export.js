@@ -6,6 +6,7 @@ import { calculateStats } from '../utils/calculations.js';
 import { getCurrentUser, db, getUserData, isDemoMode, getDemoCravingEvents } from '../firebase-auth.js';
 import { collection, query, where, getDocs } from '../firebase-init.js';
 import { t, isInitialized } from '../i18n/i18n.js';
+import { formatCurrency, formatDecimal } from '../i18n/formatters.js';
 import { localDateKey } from '../utils/date.js';
 
 // Helper for translation with fallback
@@ -174,10 +175,10 @@ async function getCravingEventsForExport() {
 async function shareSuccess() {
     const stats = calculateStats();
 
-    const shareText = tr('share.successText', '🎉 Ich bin seit {days} Tagen rauchfrei!\n\n💰 Gespart: {money}€\n🚭 Zigaretten vermieden: {cigarettes}\n❤️ Lebenszeit gewonnen: {hours} Stunden\n\n#rauchfrei #byebyesmoke', {
+    const shareText = tr('share.successText', '🎉 Ich bin seit {days} Tagen rauchfrei!\n\n💰 Gespart: {money}\n🚭 Zigaretten vermieden: {cigarettes}\n❤️ Lebenszeit gewonnen: {hours} Stunden\n\n#rauchfrei #byebyesmoke', {
         days: stats.days,
-        money: stats.money.toFixed(2),
-        cigarettes: stats.cigarettes,
+        money: formatCurrency(stats.money),
+        cigarettes: formatDecimal(stats.cigarettes),
         hours: stats.lifeGained.totalHours
     });
 
@@ -294,7 +295,7 @@ function generateBadge() {
 
     <!-- Money & Cigarettes -->
     <text x="200" y="270" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="white" text-anchor="middle">
-        ${stats.money.toFixed(0)}€
+        ${formatCurrency(stats.money, 0)}
     </text>
     <text x="200" y="295" font-family="Arial, sans-serif" font-size="16" fill="rgba(255,255,255,0.9)" text-anchor="middle">
         ${tr('badge.saved', 'gespart')}
@@ -386,7 +387,7 @@ export async function generateShareImage() {
 
     // Money saved
     ctx.font = 'bold 72px Arial, sans-serif';
-    ctx.fillText(`${stats.money.toFixed(0)}€`, 270, statsY);
+    ctx.fillText(`${formatCurrency(stats.money, 0)}`, 270, statsY);
     ctx.font = '28px Arial, sans-serif';
     ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
     ctx.fillText(tr('badge.saved', 'gespart'), 270, statsY + 40);
@@ -394,7 +395,7 @@ export async function generateShareImage() {
     // Cigarettes avoided
     ctx.fillStyle = 'white';
     ctx.font = 'bold 72px Arial, sans-serif';
-    ctx.fillText(stats.cigarettes.toString(), 810, statsY);
+    ctx.fillText(formatDecimal(stats.cigarettes), 810, statsY);
     ctx.font = '28px Arial, sans-serif';
     ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
     ctx.fillText(tr('badge.cigarettesAvoided', 'Zigaretten vermieden'), 810, statsY + 40);
@@ -555,8 +556,8 @@ async function exportPdf() {
     doc.setFontSize(18);
     doc.setTextColor(...darkColor);
     doc.setFont('helvetica', 'bold');
-    doc.text(`${stats.money.toFixed(0)}€`, 20 + colWidth/2, startY + 10, { align: 'center' });
-    doc.text(stats.cigarettes.toString(), 80 + colWidth/2, startY + 10, { align: 'center' });
+    doc.text(`${formatCurrency(stats.money, 0)}`, 20 + colWidth/2, startY + 10, { align: 'center' });
+    doc.text(formatDecimal(stats.cigarettes), 80 + colWidth/2, startY + 10, { align: 'center' });
     doc.text(`${stats.lifeGained.totalHours}h`, 140 + colWidth/2, startY + 10, { align: 'center' });
 
     // Row 2
@@ -573,7 +574,7 @@ async function exportPdf() {
     doc.setFont('helvetica', 'bold');
     doc.text(`${stats.milestonesReached}/${stats.milestonesTotal}`, 20 + colWidth/2, row2Y + 10, { align: 'center' });
     doc.text(`${stats.timeSaved.totalHours}h`, 80 + colWidth/2, row2Y + 10, { align: 'center' });
-    doc.text(`${stats.co2Avoided.toFixed(1)}kg`, 140 + colWidth/2, row2Y + 10, { align: 'center' });
+    doc.text(`${formatDecimal(stats.co2Avoided, 1)} kg`, 140 + colWidth/2, row2Y + 10, { align: 'center' });
 
     // Environment Section
     doc.setFontSize(14);
@@ -584,9 +585,9 @@ async function exportPdf() {
     doc.setFontSize(11);
     doc.setTextColor(...darkColor);
     doc.setFont('helvetica', 'normal');
-    doc.text(`${tr('pdf.waterSaved', 'Wasser gespart')}: ${stats.waterSaved.toLocaleString('de-DE')} ${tr('pdf.liters', 'Liter')}`, 25, 240);
-    doc.text(`${tr('pdf.treesSaved', 'Bäume gerettet')}: ${(stats.cigarettes / 300).toFixed(1)}`, 25, 248);
-    doc.text(`${tr('pdf.co2Avoided', 'CO2 vermieden')}: ${stats.co2Avoided.toFixed(2)} kg`, 25, 256);
+    doc.text(`${tr('pdf.waterSaved', 'Wasser gespart')}: ${formatDecimal(stats.waterSaved)} ${tr('pdf.liters', 'Liter')}`, 25, 240);
+    doc.text(`${tr('pdf.treesSaved', 'Bäume gerettet')}: ${formatDecimal(stats.treesSaved, 2)}`, 25, 248);
+    doc.text(`${tr('pdf.co2Avoided', 'CO2 vermieden')}: ${formatDecimal(stats.co2Avoided, 2)} kg`, 25, 256);
 
     // Footer
     doc.setFontSize(9);

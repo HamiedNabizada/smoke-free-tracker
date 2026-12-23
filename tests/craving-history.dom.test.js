@@ -39,6 +39,6 @@ describe('weekly craving average', () => {
         await updateCompactCravingStats();
 
         const numbers = [...document.querySelectorAll('.compact-stat-number')].map(el => el.textContent);
-        expect(numbers).toEqual(['7', '2.0', '64']);
+        expect(numbers).toEqual(['7', '2,0', '64']);
     });
 });

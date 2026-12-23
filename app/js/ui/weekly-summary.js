@@ -5,6 +5,7 @@
 
 import { calculateStats } from '../utils/calculations.js';
 import { t, isInitialized } from '../i18n/i18n.js';
+import { formatCurrency, formatDecimal } from '../i18n/formatters.js';
 
 // Helper for translation with fallback
 function tr(key, fallback, params = {}) {
@@ -72,7 +73,7 @@ export function calculateWeekStats(stats) {
 
     return {
         daysSmokeFree: Math.floor(totalDays),
-        weekMoney: (stats.money * share).toFixed(2),
+        weekMoney: stats.money * share,
         weekCigarettes: Math.round(stats.cigarettes * share)
     };
 }
@@ -109,12 +110,12 @@ function showWeeklySummary() {
             <div class="weekly-summary-content">
                 <div class="weekly-stat">
                     <span class="weekly-stat-icon">💰</span>
-                    <span class="weekly-stat-value">${weekMoney}€</span>
+                    <span class="weekly-stat-value">${formatCurrency(weekMoney)}</span>
                     <span class="weekly-stat-label">${savedText}</span>
                 </div>
                 <div class="weekly-stat">
                     <span class="weekly-stat-icon">🚭</span>
-                    <span class="weekly-stat-value">${weekCigarettes}</span>
+                    <span class="weekly-stat-value">${formatDecimal(weekCigarettes)}</span>
                     <span class="weekly-stat-label">${avoidedText}</span>
                 </div>
                 ${lastWeekCravings > 0 ? `

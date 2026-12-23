@@ -2,6 +2,7 @@
 
 import { getCurrentGoals } from './progress-goals.js';
 import { t } from '../i18n/i18n.js';
+import { formatCurrency } from '../i18n/formatters.js';
 
 // Arc length for half-circle gauge (π * radius = π * 80 ≈ 251.2)
 const ARC_LENGTH = 251.2;
@@ -52,7 +53,7 @@ function updateMoneyGauge(stats, goals) {
 
     const valueEl = document.getElementById('moneyGaugeValue');
     if (valueEl) {
-        valueEl.textContent = Math.floor(money) + '€';
+        valueEl.textContent = formatCurrency(Math.floor(money), 0);
     }
 
     const percentEl = document.getElementById('moneyGaugePercent');
