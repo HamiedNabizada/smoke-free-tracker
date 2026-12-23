@@ -10,8 +10,8 @@ function isAchievementUnlocked(achievement, stats) {
       return stats.cigarettes >= achievement.threshold;
     case 'lifeHours':
       return stats.lifeGained.totalHours >= achievement.threshold;
-    case 'lungHealth':
-      return stats.lungHealth >= achievement.threshold;
+    case 'healthMilestones':
+      return stats.milestonesReached >= achievement.threshold;
     case 'water':
       return stats.waterSaved >= achievement.threshold;
     case 'co2':
@@ -58,7 +58,7 @@ describe('Achievements Data Integrity', () => {
   });
 
   it('should have valid achievement types', () => {
-    const validTypes = ['money', 'cigarettes', 'lifeHours', 'lungHealth', 'water', 'co2', 'timeSaved', undefined];
+    const validTypes = ['money', 'cigarettes', 'lifeHours', 'healthMilestones', 'water', 'co2', 'timeSaved', undefined];
 
     achievements.forEach(achievement => {
       expect(validTypes).toContain(achievement.type);
@@ -96,7 +96,7 @@ describe('Achievement Unlock Logic', () => {
     money: 0,
     cigarettes: 0,
     lifeGained: { totalHours: 0 },
-    lungHealth: 0,
+    milestonesReached: 0,
     waterSaved: 0,
     co2Avoided: 0,
     timeSaved: { totalHours: 0 }
@@ -180,19 +180,19 @@ describe('Achievement Unlock Logic', () => {
     });
   });
 
-  describe('Lung health achievements', () => {
-    it('should unlock lung_25 at 25% lung health', () => {
-      const achievement = achievements.find(a => a.id === 'lung_25');
+  describe('Health milestone achievements', () => {
+    it('should unlock health_1 at 1 reached milestone', () => {
+      const achievement = achievements.find(a => a.id === 'health_1');
 
-      expect(isAchievementUnlocked(achievement, { ...baseStats, lungHealth: 24 })).toBe(false);
-      expect(isAchievementUnlocked(achievement, { ...baseStats, lungHealth: 25 })).toBe(true);
+      expect(isAchievementUnlocked(achievement, { ...baseStats, milestonesReached: 0 })).toBe(false);
+      expect(isAchievementUnlocked(achievement, { ...baseStats, milestonesReached: 1 })).toBe(true);
     });
 
-    it('should unlock lung_50 at 50% lung health', () => {
-      const achievement = achievements.find(a => a.id === 'lung_50');
+    it('should unlock health_8 at 8 reached milestones', () => {
+      const achievement = achievements.find(a => a.id === 'health_8');
 
-      expect(isAchievementUnlocked(achievement, { ...baseStats, lungHealth: 49 })).toBe(false);
-      expect(isAchievementUnlocked(achievement, { ...baseStats, lungHealth: 50 })).toBe(true);
+      expect(isAchievementUnlocked(achievement, { ...baseStats, milestonesReached: 7 })).toBe(false);
+      expect(isAchievementUnlocked(achievement, { ...baseStats, milestonesReached: 8 })).toBe(true);
     });
   });
 
@@ -230,7 +230,7 @@ describe('Achievement Count', () => {
     const moneyAchievements = achievements.filter(a => a.type === 'money');
     const cigAchievements = achievements.filter(a => a.type === 'cigarettes');
     const lifeAchievements = achievements.filter(a => a.type === 'lifeHours');
-    const lungAchievements = achievements.filter(a => a.type === 'lungHealth');
+    const healthAchievements = achievements.filter(a => a.type === 'healthMilestones');
     const waterAchievements = achievements.filter(a => a.type === 'water');
     const co2Achievements = achievements.filter(a => a.type === 'co2');
     const timeAchievements = achievements.filter(a => a.type === 'timeSaved');
@@ -239,7 +239,7 @@ describe('Achievement Count', () => {
     expect(moneyAchievements.length).toBeGreaterThanOrEqual(10);
     expect(cigAchievements.length).toBeGreaterThanOrEqual(8);
     expect(lifeAchievements.length).toBeGreaterThanOrEqual(5);
-    expect(lungAchievements.length).toBeGreaterThanOrEqual(5);
+    expect(healthAchievements.length).toBe(6);
     expect(waterAchievements.length).toBeGreaterThanOrEqual(4);
     expect(co2Achievements.length).toBeGreaterThanOrEqual(5);
     expect(timeAchievements.length).toBeGreaterThanOrEqual(5);

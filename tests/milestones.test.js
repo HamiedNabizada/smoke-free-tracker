@@ -1,112 +1,95 @@
 import { describe, it, expect } from 'vitest';
 import { healthMilestones } from '../app/js/data/milestones.js';
+import de from '../app/js/i18n/locales/de.js';
+import en from '../app/js/i18n/locales/en.js';
+
+const validAreas = ['heart', 'blood', 'lung', 'mind'];
 
 describe('Milestones Data Integrity', () => {
+  it('should have 18 milestones', () => {
+    expect(healthMilestones.length).toBe(18);
+  });
+
   it('should have all required fields for each milestone', () => {
     healthMilestones.forEach(milestone => {
-      expect(milestone.days).toBeDefined();
+      expect(typeof milestone.id).toBe('string');
+      expect(milestone.id.length).toBeGreaterThan(0);
       expect(milestone.days).toBeGreaterThan(0);
-      expect(milestone.icon).toBeDefined();
-      expect(milestone.title).toBeDefined();
-      expect(milestone.description).toBeDefined();
-      expect(milestone.detailedInfo).toBeDefined();
-      expect(milestone.detailedInfo.length).toBeGreaterThan(50);
+      expect(milestone.icon.length).toBeGreaterThanOrEqual(1);
+      expect(milestone.source.trim().length).toBeGreaterThan(0);
+      expect(milestone.title.trim().length).toBeGreaterThan(0);
+      expect(milestone.description.trim().length).toBeGreaterThan(0);
+      expect(milestone.detailedInfo.trim().length).toBeGreaterThan(0);
     });
   });
 
-  it('should have milestones sorted by days ascending', () => {
+  it('should have unique ids', () => {
+    const ids = healthMilestones.map(m => m.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('should have milestones sorted by days (ties allowed)', () => {
     for (let i = 1; i < healthMilestones.length; i++) {
-      expect(healthMilestones[i].days).toBeGreaterThan(healthMilestones[i-1].days);
+      expect(healthMilestones[i].days).toBeGreaterThanOrEqual(healthMilestones[i - 1].days);
     }
   });
 
-  it('should have unique titles', () => {
-    const titles = healthMilestones.map(m => m.title);
-    const uniqueTitles = new Set(titles);
-    expect(uniqueTitles.size).toBe(titles.length);
+  it('should start each span at or before the point it counts as reached', () => {
+    healthMilestones.forEach(milestone => {
+      expect(milestone.from).toBeGreaterThanOrEqual(0);
+      expect(milestone.from).toBeLessThanOrEqual(milestone.days);
+    });
   });
 
-  it('should have at least 20 milestones', () => {
-    expect(healthMilestones.length).toBeGreaterThanOrEqual(20);
-  });
-});
-
-describe('Milestone Time Ranges', () => {
-  it('should have a milestone within first hour', () => {
-    const firstHourMilestones = healthMilestones.filter(m => m.days <= 0.042);
-    expect(firstHourMilestones.length).toBeGreaterThanOrEqual(1);
+  it('should use only valid body areas', () => {
+    healthMilestones.forEach(milestone => {
+      expect(validAreas).toContain(milestone.area);
+    });
   });
 
-  it('should have a milestone at 24 hours', () => {
-    const dayOneMilestone = healthMilestones.find(m => m.days === 1);
-    expect(dayOneMilestone).toBeDefined();
-    expect(dayOneMilestone.title).toBe('24 Stunden');
-  });
-
-  it('should have a milestone at 1 week', () => {
-    const weekMilestone = healthMilestones.find(m => m.days === 7);
-    expect(weekMilestone).toBeDefined();
-    expect(weekMilestone.title).toBe('1 Woche');
-  });
-
-  it('should have a milestone at 1 month', () => {
-    const monthMilestone = healthMilestones.find(m => m.days === 30);
-    expect(monthMilestone).toBeDefined();
-    expect(monthMilestone.title).toBe('1 Monat');
-  });
-
-  it('should have a milestone at 1 year', () => {
-    const yearMilestone = healthMilestones.find(m => m.days === 365);
-    expect(yearMilestone).toBeDefined();
-    expect(yearMilestone.title).toBe('1 Jahr');
-  });
-
-  it('should have long-term milestones up to 20 years', () => {
-    const twentyYearMilestone = healthMilestones.find(m => m.days === 7300);
-    expect(twentyYearMilestone).toBeDefined();
-    expect(twentyYearMilestone.title).toBe('20 Jahre');
-  });
-});
-
-describe('Milestone Content Quality', () => {
   it('should have descriptions shorter than detailed info', () => {
     healthMilestones.forEach(milestone => {
       expect(milestone.description.length).toBeLessThan(milestone.detailedInfo.length);
     });
   });
+});
 
-  it('should have emoji icons', () => {
-    healthMilestones.forEach(milestone => {
-      // Check that icon contains at least one emoji character
-      expect(milestone.icon.length).toBeGreaterThanOrEqual(1);
-    });
+describe('Milestone Time Ranges', () => {
+  it('should have a milestone within the first day', () => {
+    expect(healthMilestones.some(m => m.days <= 1)).toBe(true);
   });
 
-  it('should have meaningful descriptions', () => {
-    healthMilestones.forEach(milestone => {
-      expect(milestone.description.length).toBeGreaterThan(20);
-    });
+  it('should have a milestone reached at 1 week', () => {
+    expect(healthMilestones.some(m => m.days === 7)).toBe(true);
   });
 
-  it('should have detailed info with health benefits', () => {
-    healthMilestones.forEach(milestone => {
-      // Detailed info should contain health-related words
-      const healthTerms = ['lunge', 'herz', 'blut', 'sauerstoff', 'kreislauf', 'nikotin',
-                          'gesundheit', 'risiko', 'regeneration', 'heilung', 'erhol',
-                          'verbessert', 'sinkt', 'steigt', 'normalisiert', 'körper',
-                          'atem', 'organ', 'zellen', 'nerven', 'haut', 'infekt',
-                          'flimmerhärchen', 'bronchien', 'raucher', 'leben'];
-      const detailedLower = milestone.detailedInfo.toLowerCase();
-      const containsHealthTerm = healthTerms.some(term => detailedLower.includes(term));
-      expect(containsHealthTerm).toBe(true);
+  it('should have a milestone reached at 1 year', () => {
+    expect(healthMilestones.some(m => m.days === 365)).toBe(true);
+  });
+
+  it('should have long-term milestones up to 20 years', () => {
+    expect(healthMilestones[healthMilestones.length - 1].days).toBe(7300);
+  });
+});
+
+describe('Milestone i18n', () => {
+  [['de', de], ['en', en]].forEach(([lang, locale]) => {
+    it(`should have title, description and detailedInfo for every milestone in ${lang}`, () => {
+      healthMilestones.forEach(milestone => {
+        const entry = locale.milestonesData[milestone.id];
+        expect(entry, `${lang}: ${milestone.id}`).toBeDefined();
+        expect(entry.title.trim().length).toBeGreaterThan(0);
+        expect(entry.description.trim().length).toBeGreaterThan(0);
+        expect(entry.detailedInfo.trim().length).toBeGreaterThan(0);
+      });
     });
   });
 });
 
 describe('Milestone Progress Calculation', () => {
-  // Helper to find current and next milestone
+  // Helper to find reached and next milestone
   function findMilestoneProgress(days) {
-    let achieved = [];
+    const achieved = [];
     let next = null;
 
     for (const milestone of healthMilestones) {
@@ -129,24 +112,18 @@ describe('Milestone Progress Calculation', () => {
 
   it('should find first milestone as next at start', () => {
     const { next } = findMilestoneProgress(0);
-    expect(next.title).toBe('20 Minuten');
+    expect(next.id).toBe(healthMilestones[0].id);
   });
 
   it('should find correct progress at 1 day', () => {
     const { achieved, next } = findMilestoneProgress(1);
-    expect(achieved.length).toBeGreaterThanOrEqual(5);
+    expect(achieved.length).toBeGreaterThanOrEqual(2);
     expect(next.days).toBeGreaterThan(1);
-  });
-
-  it('should find correct progress at 30 days', () => {
-    const { achieved, next } = findMilestoneProgress(30);
-    expect(achieved.length).toBeGreaterThanOrEqual(10);
-    expect(next.days).toBeGreaterThan(30);
   });
 
   it('should find correct progress at 365 days', () => {
     const { achieved, next } = findMilestoneProgress(365);
-    expect(achieved.length).toBeGreaterThanOrEqual(15);
+    expect(achieved.length).toBeGreaterThanOrEqual(10);
     expect(next.days).toBeGreaterThan(365);
   });
 
@@ -154,36 +131,5 @@ describe('Milestone Progress Calculation', () => {
     const { achieved, next } = findMilestoneProgress(7301);
     expect(achieved.length).toBe(healthMilestones.length);
     expect(next).toBeNull();
-  });
-});
-
-describe('Milestone Key Health Events', () => {
-  it('should mention heart attack risk reduction at 24 hours', () => {
-    const milestone = healthMilestones.find(m => m.days === 1);
-    expect(milestone.description.toLowerCase()).toContain('herzinfarkt');
-  });
-
-  it('should mention nicotine leaving body at 3 days', () => {
-    const milestone = healthMilestones.find(m => m.days === 3);
-    expect(milestone.description.toLowerCase()).toContain('nikotin');
-  });
-
-  it('should mention lung capacity at 1 month', () => {
-    const milestone = healthMilestones.find(m => m.days === 30);
-    expect(milestone.description.toLowerCase()).toContain('lungen');
-  });
-
-  it('should mention heart attack risk halved at 1 year', () => {
-    const milestone = healthMilestones.find(m => m.days === 365);
-    const descLower = milestone.description.toLowerCase();
-    expect(descLower).toContain('herzinfarkt');
-    expect(descLower).toContain('halb');
-  });
-
-  it('should mention lung cancer risk halved at 10 years', () => {
-    const milestone = healthMilestones.find(m => m.days === 3650);
-    const descLower = milestone.description.toLowerCase();
-    expect(descLower).toContain('lungenkrebs');
-    expect(descLower).toContain('halbiert');
   });
 });

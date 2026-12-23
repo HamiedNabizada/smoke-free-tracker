@@ -21,7 +21,7 @@ function getCravingTips() {
         { icon: '⏱️', text: tr('cravingTimer.tips.fewMinutes', 'Nur noch ein paar Minuten. Das Verlangen wird schwächer!') },
         { icon: '🌊', text: tr('cravingTimer.tips.wave', 'Lass das Verlangen wie eine Welle über dich hinwegziehen.') },
         { icon: '🎯', text: tr('cravingTimer.tips.goal', 'Denk an dein Ziel: Ein gesünderes, freies Leben!') },
-        { icon: '💧', text: tr('cravingTimer.tips.water', 'Trink ein großes Glas Wasser - das hilft sofort.') },
+        { icon: '💧', text: tr('cravingTimer.tips.water', 'Trink ein großes Glas Wasser.') },
         { icon: '🚶', text: tr('cravingTimer.tips.move', 'Bewege dich! Geh ein paar Schritte oder strecke dich.') },
         { icon: '🧘', text: tr('cravingTimer.tips.focus', 'Konzentriere dich auf deinen Atem. Ein... Aus... Ein... Aus...') },
         { icon: '💚', text: tr('cravingTimer.tips.healing', 'Dein Körper heilt sich gerade. Jede Sekunde zählt!') },
@@ -31,7 +31,7 @@ function getCravingTips() {
     ];
 }
 
-// Exercise prompts - evidence: 12 studies show up to 50 min reduced cravings after short exercise
+// Bewegung: kurze Aktivität senkt akutes Verlangen (Taylor et al. 2007, Addiction 102:534; Haasova et al. 2013)
 // Source: https://smokefree.gov/challenges-when-quitting/cravings-triggers/fight-cravings-exercise
 function getExercisePrompts() {
     return [
@@ -245,7 +245,7 @@ function initializeBreathingExercises() {
 }
 
 // Urge Surfing - Mindfulness technique by Dr. Alan Marlatt (University of Washington)
-// Evidence: 26% reduction in smoking in college students study
+// Urge Surfing nach Bowen & Marlatt 2009: weniger Zigaretten, Verlangen selbst nicht geringer
 // Source: https://pubmed.ncbi.nlm.nih.gov/20025372/
 function getUrgeSurfingPhases() {
     return [
@@ -417,8 +417,7 @@ function stopUrgeSurfing() {
     urgeSurfingPhaseIndex = 0;
 }
 
-// Progressive Muscle Relaxation (PMR) - Evidence-based relaxation technique
-// Evidence: RCT 2015 shows significantly lower cravings
+// Progressive Muskelentspannung - nur eine kleine Pilotstudie (Limsanon & Kalayasiri 2015, N=32)
 // Source: https://pubmed.ncbi.nlm.nih.gov/25645166/
 function getPMRPhases() {
     return [

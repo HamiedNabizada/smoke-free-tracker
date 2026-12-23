@@ -262,29 +262,33 @@ export async function checkMilestoneNotifications(currentMilestone) {
     if (isDemoMode()) return;
 
     try {
-        // Get last notified milestone
+        // Anzahl bereits gemeldeter Meilensteine (eigenes Feld, unabhängig von der alten Listenposition)
         const docRef = doc(db, 'users', user.uid);
         const docSnap = await getDoc(docRef);
-        const lastMilestone = docSnap.data()?.last_milestone_notification || -1;
+        const notifiedCount = docSnap.data()?.health_milestones_notified;
+        const reachedCount = currentMilestone ? currentMilestone.index + 1 : 0;
 
-        // Check if this is a new milestone
-        if (currentMilestone && currentMilestone.id > lastMilestone) {
-            // Send notification
+        // Erster Lauf nach der Umstellung: nur merken, keine Nachmeldung alter Meilensteine
+        if (notifiedCount === undefined || notifiedCount === null) {
+            await updateDoc(docRef, { health_milestones_notified: reachedCount });
+            return;
+        }
+
+        if (currentMilestone && reachedCount > notifiedCount) {
             const milestoneTitle = tr('notifications.milestoneReached', 'Meilenstein erreicht!');
+            const title = tr(`milestonesData.${currentMilestone.id}.title`, currentMilestone.title);
+            const description = tr(`milestonesData.${currentMilestone.id}.description`, currentMilestone.description);
             new Notification(`🎉 ${milestoneTitle}`, {
-                body: `${currentMilestone.title}\n${currentMilestone.description}`,
+                body: `${title}\n${description}`,
                 icon: './icon.png',
                 badge: './icon.png',
                 tag: `milestone-${currentMilestone.id}`,
                 requireInteraction: false
             });
 
-            // Update last notified milestone
-            await updateDoc(docRef, {
-                last_milestone_notification: currentMilestone.id
-            });
+            await updateDoc(docRef, { health_milestones_notified: reachedCount });
 
-            console.log('[Notifications] Milestone notification sent:', currentMilestone.title);
+            console.log('[Notifications] Milestone notification sent:', currentMilestone.id);
         }
     } catch (error) {
         console.error('[Notifications] Error checking milestone:', error);

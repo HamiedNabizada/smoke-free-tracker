@@ -1,5 +1,5 @@
 import { healthMilestones } from '../data/milestones.js';
-import { calculateTimeRemaining } from '../utils/calculations.js';
+import { formatTimeRemaining } from './happening-now.js';
 import { t, isInitialized } from '../i18n/i18n.js';
 
 // Get milestone text with i18n fallback
@@ -23,20 +23,22 @@ export function updateHealthMilestones(daysPassed) {
         div.className = 'milestone';
 
         const achieved = daysPassed >= milestone.days;
-        if (achieved) {
-            div.classList.add('achieved');
-        } else {
-            div.classList.add('locked');
-        }
+        const running = !achieved && daysPassed >= (milestone.from ?? milestone.days);
+        div.classList.add(achieved ? 'achieved' : running ? 'running' : 'locked');
 
-        const timeRemaining = !achieved ? calculateTimeRemaining(milestone.days - daysPassed) : '';
+        let statusText;
+        if (achieved) {
+            statusText = `✓ ${t('milestonesSection.reached')}`;
+        } else if (running) {
+            statusText = t('milestonesSection.running');
+        } else {
+            statusText = t('milestonesSection.timeRemaining', { time: formatTimeRemaining(milestone.days - daysPassed) });
+        }
 
         const title = getMilestoneText(milestone, 'title');
         const description = getMilestoneText(milestone, 'description');
         const detailedInfo = getMilestoneText(milestone, 'detailedInfo');
-        const achievedText = t('milestonesSection.reached') !== 'milestonesSection.reached'
-            ? t('milestonesSection.reached')
-            : 'Erreicht';
+        const sourceLabel = t('milestonesSection.source');
 
         div.innerHTML = `
             <div class="milestone-header">
@@ -45,11 +47,12 @@ export function updateHealthMilestones(daysPassed) {
                     <div class="milestone-title">${title}</div>
                     <div class="milestone-description">${description}</div>
                 </div>
-                ${!achieved ? `<div class="milestone-time">in ${timeRemaining}</div>` : `<div class="milestone-time">✓ ${achievedText}</div>`}
+                <div class="milestone-time">${statusText}</div>
                 <div class="milestone-expand-icon">ℹ️</div>
             </div>
             <div class="milestone-details">
                 <p>${detailedInfo}</p>
+                <p class="milestone-source"><a href="quellen.html">${sourceLabel}</a>: ${milestone.source}</p>
             </div>
         `;
 

@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import { healthMilestones } from '../app/js/data/milestones.js';
-import { quitStatistics } from '../app/js/data/motivations.js';
 
 // Find current milestone function from dashboard.js
 function findCurrentMilestone(daysPassed) {
@@ -34,16 +33,12 @@ function calculateMilestoneProgress(daysPassed, nextMilestone) {
     return (daysPassed / nextMilestone.days) * 100;
 }
 
-// Get comparison statistic
-function getComparisonStatistic(days) {
-    const checkpoints = [365, 180, 90, 30, 7, 3, 1];
-
-    for (const checkpoint of checkpoints) {
-        if (days >= checkpoint) {
-            return quitStatistics[checkpoint];
-        }
-    }
-    return null;
+// Comparison phase selection (mirrors updateComparisonStats in dashboard.js)
+function getComparisonPhase(days) {
+    if (days < 7) return 'week1';
+    if (days < 30) return 'month1';
+    if (days < 365) return 'year1';
+    return 'longTerm';
 }
 
 describe('Find Current Milestone', () => {
@@ -52,34 +47,26 @@ describe('Find Current Milestone', () => {
         expect(result).toBeNull();
     });
 
-    it('should find first milestone after 20 minutes', () => {
-        const result = findCurrentMilestone(0.014);
+    it('should find first milestone once its days are reached', () => {
+        const result = findCurrentMilestone(healthMilestones[0].days);
         expect(result).toBeDefined();
-        expect(result.title).toBe('20 Minuten');
+        expect(result.title).toBe(healthMilestones[0].title);
     });
 
-    it('should find 24 hour milestone after 1 day', () => {
-        const result = findCurrentMilestone(1);
-        expect(result).toBeDefined();
-        expect(result.title).toBe('24 Stunden');
+    it('should not find a milestone just before the first one is reached', () => {
+        expect(findCurrentMilestone(healthMilestones[0].days - 0.001)).toBeNull();
     });
 
-    it('should find 1 week milestone after 7 days', () => {
+    it('should find the 1 week milestone after 7 days', () => {
         const result = findCurrentMilestone(7);
         expect(result).toBeDefined();
-        expect(result.title).toBe('1 Woche');
+        expect(result.days).toBe(7);
     });
 
-    it('should find 1 month milestone after 30 days', () => {
-        const result = findCurrentMilestone(30);
-        expect(result).toBeDefined();
-        expect(result.title).toBe('1 Monat');
-    });
-
-    it('should find 1 year milestone after 365 days', () => {
+    it('should find the last milestone reached after 365 days', () => {
         const result = findCurrentMilestone(365);
         expect(result).toBeDefined();
-        expect(result.title).toBe('1 Jahr');
+        expect(result.days).toBe(365);
     });
 
     it('should include milestone ID', () => {
@@ -140,51 +127,25 @@ describe('Calculate Milestone Progress', () => {
     });
 });
 
-describe('Get Comparison Statistic', () => {
-    it('should return null for less than 1 day', () => {
-        const result = getComparisonStatistic(0.5);
-        expect(result).toBeNull();
+describe('Get Comparison Phase', () => {
+    it('should return week1 for less than 7 days', () => {
+        expect(getComparisonPhase(0)).toBe('week1');
+        expect(getComparisonPhase(6.9)).toBe('week1');
     });
 
-    it('should return day 1 statistic after 1 day', () => {
-        const result = getComparisonStatistic(1);
-        expect(result).toBeDefined();
-        expect(result.failRate).toBeDefined();
+    it('should return month1 from 7 to under 30 days', () => {
+        expect(getComparisonPhase(7)).toBe('month1');
+        expect(getComparisonPhase(29)).toBe('month1');
     });
 
-    it('should return day 3 statistic after 3 days', () => {
-        const result = getComparisonStatistic(3);
-        expect(result).toBe(quitStatistics[3]);
+    it('should return year1 from 30 to under 365 days', () => {
+        expect(getComparisonPhase(30)).toBe('year1');
+        expect(getComparisonPhase(364)).toBe('year1');
     });
 
-    it('should return week statistic after 7 days', () => {
-        const result = getComparisonStatistic(7);
-        expect(result).toBe(quitStatistics[7]);
-    });
-
-    it('should return month statistic after 30 days', () => {
-        const result = getComparisonStatistic(30);
-        expect(result).toBe(quitStatistics[30]);
-    });
-
-    it('should return 90 day statistic after 90 days', () => {
-        const result = getComparisonStatistic(90);
-        expect(result).toBe(quitStatistics[90]);
-    });
-
-    it('should return 180 day statistic after 6 months', () => {
-        const result = getComparisonStatistic(180);
-        expect(result).toBe(quitStatistics[180]);
-    });
-
-    it('should return year statistic after 365 days', () => {
-        const result = getComparisonStatistic(365);
-        expect(result).toBe(quitStatistics[365]);
-    });
-
-    it('should return year statistic for values over 365', () => {
-        const result = getComparisonStatistic(500);
-        expect(result).toBe(quitStatistics[365]);
+    it('should return longTerm from 365 days', () => {
+        expect(getComparisonPhase(365)).toBe('longTerm');
+        expect(getComparisonPhase(5000)).toBe('longTerm');
     });
 });
 
@@ -206,12 +167,13 @@ describe('Milestone Progression', () => {
     it('should progress through milestones in order', () => {
         let previousDays = -1;
 
-        for (let i = 0; i < 10; i++) {
+        for (let i = 0; i < healthMilestones.length; i++) {
             const testDays = healthMilestones[i].days;
             const current = findCurrentMilestone(testDays);
 
             expect(current).toBeDefined();
-            expect(current.days).toBeGreaterThan(previousDays);
+            // Ties (same days) are allowed, so only require non-decreasing
+            expect(current.days).toBeGreaterThanOrEqual(previousDays);
             previousDays = current.days;
         }
     });

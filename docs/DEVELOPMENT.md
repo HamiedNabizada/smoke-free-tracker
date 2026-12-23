@@ -128,15 +128,13 @@ Getestete Bereiche:
 
 ## Wichtige Berechnungen
 
-Alle Gesundheitsberechnungen in `app/js/utils/calculations.js` sind wissenschaftlich fundiert:
+Berechnungen in `app/js/utils/calculations.js`, Meilensteine in `app/js/data/milestones.js`:
 
-- **Gewonnene Lebenszeit:** 17 Min/Zigarette (Männer), 22 Min (Frauen)
-- **Kardiovaskuläre Erholung:** 0-15 Jahre Timeline
-- **Lungenfunktion:** 10 Jahre Erholungskurve
-- **Hautverbesserung:** Basierend auf Mailänder Studie
-- **Umwelt-Impact:** Wasser, CO2, Bäume
+- **Gewonnene Lebenszeit:** 20 Min/Zigarette (Jackson 2025, statistischer Mittelwert)
+- **Gesundheit:** Keine Prozentwerte. 18 belegte Meilensteine mit Zeitspanne (`from` bis `days`) und Quelle
+- **Umwelt-Impact:** Wasser, CO2 (Zafeiridou 2018), Bäume (WHO-Schätzung)
 
-Quellen sind in der Datei dokumentiert.
+Quellen stehen in `app/quellen.html`.
 
 ---
 

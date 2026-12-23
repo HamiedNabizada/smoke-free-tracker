@@ -32,8 +32,8 @@ export function updateAchievements(stats) {
             case 'lifeHours':
                 unlocked = stats.lifeGained.totalHours >= achievement.threshold;
                 break;
-            case 'lungHealth':
-                unlocked = stats.lungHealth >= achievement.threshold;
+            case 'healthMilestones':
+                unlocked = stats.milestonesReached >= achievement.threshold;
                 break;
             case 'water':
                 unlocked = stats.waterSaved >= achievement.threshold;

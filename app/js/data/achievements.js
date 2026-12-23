@@ -65,13 +65,13 @@ export const achievements = [
     { id: 'life_500h', icon: '💞', title: 'Fünfhundert Stunden', description: '500 Stunden Leben gewonnen', threshold: 500, type: 'lifeHours' },
     { id: 'life_1000h', icon: '💟', title: 'Tausend Stunden', description: '1000 Stunden Leben gewonnen', threshold: 1000, type: 'lifeHours' },
 
-    // Lung health Achievements
-    { id: 'lung_5', icon: '🫁', title: 'Erste Erholung', description: '5% Lungengesundheit', threshold: 5, type: 'lungHealth' },
-    { id: 'lung_10', icon: '🌬️', title: 'Atme auf', description: '10% Lungengesundheit', threshold: 10, type: 'lungHealth' },
-    { id: 'lung_25', icon: '🍃', title: 'Viertel Weg', description: '25% Lungengesundheit', threshold: 25, type: 'lungHealth' },
-    { id: 'lung_50', icon: '🌿', title: 'Halbzeit', description: '50% Lungengesundheit', threshold: 50, type: 'lungHealth' },
-    { id: 'lung_75', icon: '🌲', title: 'Fast da', description: '75% Lungengesundheit', threshold: 75, type: 'lungHealth' },
-    { id: 'lung_90', icon: '🏔️', title: 'Bergluft', description: '90% Lungengesundheit', threshold: 90, type: 'lungHealth' },
+    // Gesundheits-Meilensteine (Anzahl erreichter, belegter Veränderungen)
+    { id: 'health_1', icon: '🫁', title: 'Erste Veränderung', description: '1 Gesundheits-Meilenstein erreicht', threshold: 1, type: 'healthMilestones' },
+    { id: 'health_3', icon: '🌬️', title: 'Durchatmen', description: '3 Gesundheits-Meilensteine erreicht', threshold: 3, type: 'healthMilestones' },
+    { id: 'health_5', icon: '🍃', title: 'Spürbar', description: '5 Gesundheits-Meilensteine erreicht', threshold: 5, type: 'healthMilestones' },
+    { id: 'health_8', icon: '🌿', title: 'Auf gutem Weg', description: '8 Gesundheits-Meilensteine erreicht', threshold: 8, type: 'healthMilestones' },
+    { id: 'health_11', icon: '🌲', title: 'Langer Atem', description: '11 Gesundheits-Meilensteine erreicht', threshold: 11, type: 'healthMilestones' },
+    { id: 'health_14', icon: '🏔️', title: 'Bergluft', description: '14 Gesundheits-Meilensteine erreicht', threshold: 14, type: 'healthMilestones' },
 
     // Water saved Achievements (liters)
     { id: 'water_100', icon: '💧', title: 'Erste Tropfen', description: '100 Liter Wasser gespart', threshold: 100, type: 'water' },
