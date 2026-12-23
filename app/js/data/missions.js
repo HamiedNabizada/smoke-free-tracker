@@ -1,3 +1,5 @@
+import { localDateKey } from '../utils/date.js';
+
 /**
  * Daily Mini-Missions
  * Ordered by quit day progression - accompanies the quit journey logically
@@ -82,7 +84,7 @@ export function getTodaysMission(daysSinceQuit) {
  * Check if today's mission is completed
  */
 export function isMissionCompleted() {
-    const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+    const today = localDateKey();
     const completedDate = localStorage.getItem('missionCompletedDate');
     return completedDate === today;
 }
@@ -91,7 +93,7 @@ export function isMissionCompleted() {
  * Mark today's mission as completed
  */
 export function completeMission() {
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDateKey();
     localStorage.setItem('missionCompletedDate', today);
 
     // Track completion count

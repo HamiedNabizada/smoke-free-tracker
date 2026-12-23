@@ -6,6 +6,7 @@
 import { auth, db, isDemoMode, blockDemoWrite, checkWriteLimit, incrementWriteCount } from '../firebase-auth.js';
 import { doc, getDoc, updateDoc } from '../firebase-init.js';
 import { t, isInitialized } from '../i18n/i18n.js';
+import { localDateKey } from '../utils/date.js';
 
 // Helper for translation with fallback
 function tr(key, fallback, params = {}) {
@@ -335,7 +336,7 @@ async function checkTodaysMotivation() {
         const docSnap = await getDoc(docRef);
         const lastSent = docSnap.data()?.last_daily_motivation;
 
-        const today = new Date().toISOString().split('T')[0];
+        const today = localDateKey();
         const now = new Date();
 
         // If we haven't sent today and it's past 10 AM, send now
@@ -385,7 +386,7 @@ async function sendDailyMotivation() {
 
     // Update last sent date
     try {
-        const today = new Date().toISOString().split('T')[0];
+        const today = localDateKey();
         const docRef = doc(db, 'users', user.uid);
         await updateDoc(docRef, {
             last_daily_motivation: today

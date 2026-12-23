@@ -1,6 +1,7 @@
 // Firebase Authentication Helper Functions (Modular API)
 
 import { t, isInitialized } from './i18n/i18n.js';
+import { localDateKey, parseDateKey } from './utils/date.js';
 
 // Helper for translation with fallback
 function tr(key, fallback, params = {}) {
@@ -76,7 +77,7 @@ const WRITE_LIMITS = {
 };
 
 function getWriteCountKey(type) {
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDateKey();
     return `write_count_${type}_${today}`;
 }
 
@@ -277,7 +278,7 @@ function getDemoCravingEvents() {
   function getDateDaysAgo(days) {
     const date = new Date();
     date.setDate(date.getDate() - days);
-    return date.toISOString().split('T')[0];
+    return localDateKey(date);
   }
 
   return [
@@ -534,7 +535,7 @@ async function recordCraving() {
     }
 
     const now = new Date();
-    const today = now.toISOString().split('T')[0];
+    const today = localDateKey(now);
     const currentHour = now.getHours();
     const dayOfWeek = now.getDay(); // 0 = Sunday, 6 = Saturday
     const docRef = doc(db, 'craving_events', `${user.uid}_${today}`);
@@ -591,10 +592,10 @@ async function getCravingCount() {
   try {
     const user = auth.currentUser;
     if (!user) {
-      return { count: 0, date: new Date().toISOString().split('T')[0] };
+      return { count: 0, date: localDateKey() };
     }
 
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDateKey();
 
     // Return demo data in demo mode
     if (isDemoMode()) {
@@ -629,7 +630,7 @@ async function getCravingCount() {
     return result;
   } catch (error) {
     console.error('Get craving count error:', error);
-    return { count: 0, date: new Date().toISOString().split('T')[0] };
+    return { count: 0, date: localDateKey() };
   }
 }
 
@@ -670,7 +671,7 @@ async function getCravingHeatmapData() {
     // Get last 30 days of craving events
     const thirtyDaysAgo = new Date();
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-    const startDate = thirtyDaysAgo.toISOString().split('T')[0];
+    const startDate = localDateKey(thirtyDaysAgo);
 
     const cravingsQuery = query(
       collection(db, 'craving_events'),
@@ -685,7 +686,7 @@ async function getCravingHeatmapData() {
 
     snapshot.docs.forEach(docSnap => {
       const data = docSnap.data();
-      const dayOfWeek = data.day_of_week !== undefined ? data.day_of_week : new Date(data.date).getDay();
+      const dayOfWeek = data.day_of_week !== undefined ? data.day_of_week : parseDateKey(data.date).getDay();
       const hours = data.hours || {};
 
       Object.keys(hours).forEach(hour => {
