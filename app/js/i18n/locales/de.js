@@ -407,6 +407,7 @@ export default {
             willGain: '{time} Lebenszeit gewonnen haben',
             alerts: {
                 invalidDays: 'Bitte gib eine gültige Anzahl an Tagen ein!',
+                noPrice: 'Trage in den Einstellungen einen Packungspreis über 0 ein, um ein Geldziel zu berechnen.',
                 invalidMoney: 'Bitte gib einen gültigen Geldbetrag ein!'
             },
             achieved: '{percent}% erreicht',

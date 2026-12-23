@@ -109,6 +109,11 @@ function calculateGoal() {
             return;
         }
 
+        if (!(pricePerCigarette > 0)) {
+            alert(tr('statistics.goalCalculator.alerts.noPrice', 'Trage in den Einstellungen einen Packungspreis über 0 ein, um ein Geldziel zu berechnen.'));
+            return;
+        }
+
         // Calculate how many days needed for X money
         const cigarettesNeeded = targetMoney / pricePerCigarette;
         const daysNeeded = cigarettesNeeded / userData.cigarettesPerDay;

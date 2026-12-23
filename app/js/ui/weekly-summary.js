@@ -57,16 +57,27 @@ function getMonday(date) {
 }
 
 /**
+ * Share of the totals that falls into the last 7 days (safe for day 0)
+ */
+export function calculateWeekStats(stats) {
+    const totalDays = Math.max(0, stats.totalDays);
+    const share = totalDays > 0 ? Math.min(7, totalDays) / totalDays : 0;
+
+    return {
+        daysSmokeFree: Math.floor(totalDays),
+        weekMoney: (stats.money * share).toFixed(2),
+        weekCigarettes: Math.round(stats.cigarettes * share)
+    };
+}
+
+/**
  * Show the weekly summary modal
  */
 function showWeeklySummary() {
     const stats = calculateStats();
 
     // Calculate last week's stats (approximation based on current progress)
-    const daysSmokeFree = stats.totalDays;
-    const weekDays = Math.min(7, daysSmokeFree);
-    const weekMoney = (stats.money / daysSmokeFree * weekDays).toFixed(2);
-    const weekCigarettes = Math.round(stats.cigarettes / daysSmokeFree * weekDays);
+    const { daysSmokeFree, weekMoney, weekCigarettes } = calculateWeekStats(stats);
 
     // Get craving count from last week (from localStorage if available)
     const lastWeekCravings = getLastWeekCravings();

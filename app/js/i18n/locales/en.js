@@ -406,6 +406,7 @@ export default {
             willGain: 'have gained {time} of life',
             alerts: {
                 invalidDays: 'Please enter a valid number of days!',
+                noPrice: 'Enter a pack price above 0 in the settings to calculate a money goal.',
                 invalidMoney: 'Please enter a valid amount!'
             },
             achieved: '{percent}% achieved',
