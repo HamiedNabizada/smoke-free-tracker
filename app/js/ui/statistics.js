@@ -1,6 +1,6 @@
 import { userData } from '../config.js';
 import { generateLotusSVG, getStageProgressInfo, setCurrentScore } from './lotus.js';
-import { t, isInitialized } from '../i18n/i18n.js';
+import { t, isInitialized, localizedPage } from '../i18n/i18n.js';
 
 // Helper for translation with fallback
 function tr(key, fallback, params = {}) {
@@ -63,7 +63,7 @@ export function updateHealthScore(stats) {
         detailsContainer.innerHTML = `
             <div class="health-score-explanation">${explanation}</div>
             <div class="health-score-source">
-                <a href="quellen.html">${viewSources}</a>
+                <a href="${localizedPage('quellen.html')}">${viewSources}</a>
             </div>
         `;
     }

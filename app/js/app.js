@@ -15,7 +15,6 @@ import { initializeStreak } from './ui/streak.js';
 import { initializeWeeklySummary } from './ui/weekly-summary.js';
 import { initializeMiniGames } from './ui/mini-games.js';
 import { initializeLotusPreview } from './ui/lotus.js';
-import { initializeOfflineQueue } from './utils/offline-queue.js';
 import { initializePerformanceMonitoring } from './utils/performance.js';
 import { initializeSmokingPhases, setSmokingPhaseData } from './ui/smoking-phases.js';
 import { validateQuitDate } from './utils/smoking-phases.js';
@@ -23,6 +22,7 @@ import { initializePreparation } from './ui/preparation.js';
 import { isPreparing } from './utils/preparation.js';
 import { setUserData, userData as currentUser } from './config.js';
 import { initializeChangePassword } from './ui/change-password.js';
+import { initializeAccountEmail } from './ui/account-email.js';
 import { checkAuth, getUserData, updateUserData, logoutUser, isDemoMode, deleteAccount } from './firebase-auth.js';
 
 // Register Service Worker for PWA functionality
@@ -91,7 +91,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     initializeLotusPreview();
     initializeSmokingPhases({ getUserData, updateUserData });
     initializePreparation({ updateUserData });
-    initializeOfflineQueue();
     initializePerformanceMonitoring();
 
     // Make updateDashboard globally accessible for goal edits
@@ -105,6 +104,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initializeLogoutButton();
 
     initializeChangePassword();
+    initializeAccountEmail();
 
     // Add settings button handler
     const settingsBtn = document.getElementById('settingsBtn');

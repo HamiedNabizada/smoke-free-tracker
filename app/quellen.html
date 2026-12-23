@@ -146,7 +146,8 @@
 </head>
 <body>
     <div class="container">
-        <a href="#" id="backLink" class="back-link">← Zurück</a>
+        <a href="index.html" id="backLink" class="back-link">← Zurück</a>
+        <a href="en/sources.html" class="back-link" style="float: right;" lang="en">English version</a>
 
         <h1>Quellen</h1>
 
@@ -680,19 +681,6 @@
         </p>
     </div>
 
-    <script>
-        // Smart back navigation
-        const backLink = document.getElementById('backLink');
-        const referrer = document.referrer;
-
-        if (referrer && referrer.includes(window.location.hostname)) {
-            backLink.addEventListener('click', (e) => {
-                e.preventDefault();
-                window.history.back();
-            });
-        } else {
-            backLink.href = '../index.html';
-        }
-    </script>
+    <script src="js/back-link.js" defer></script>
 </body>
 </html>

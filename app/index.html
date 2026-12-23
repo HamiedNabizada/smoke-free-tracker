@@ -892,6 +892,23 @@
                     </form>
                     <p class="change-password-message" id="changePasswordMessage" role="status"></p>
                 </details>
+                <details class="change-password">
+                    <summary data-i18n="settings.accountEmail.title">E-Mail-Adresse hinterlegen</summary>
+                    <p class="settings-description" id="accountEmailStatus"></p>
+                    <p class="settings-description" data-i18n="settings.accountEmail.description">Freiwillig: Damit kannst du dein Passwort zurücksetzen, wenn du es vergisst. Nach der Bestätigung meldest du dich mit dieser Adresse an, nicht mehr mit deinem Benutzernamen.</p>
+                    <form id="changeEmailForm" novalidate>
+                        <div class="form-group">
+                            <label for="newEmail" data-i18n="settings.accountEmail.address">E-Mail-Adresse</label>
+                            <input type="email" id="newEmail" autocomplete="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="emailPassword" data-i18n="settings.password.current">Aktuelles Passwort</label>
+                            <input type="password" id="emailPassword" autocomplete="current-password" required>
+                        </div>
+                        <button type="submit" class="save-settings-btn" data-i18n="settings.accountEmail.save">Bestätigungslink senden</button>
+                    </form>
+                    <p class="change-password-message" id="changeEmailMessage" role="status"></p>
+                </details>
             </div>
 
             <div class="settings-section">

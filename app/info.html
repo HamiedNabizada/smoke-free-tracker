@@ -72,7 +72,8 @@
 </head>
 <body>
     <div class="container">
-        <a href="#" id="backLink" class="back-link">← Zurück</a>
+        <a href="index.html" id="backLink" class="back-link">← Zurück</a>
+        <a href="en/info.html" class="back-link" style="float: right;" lang="en">English version</a>
 
         <h1>👋 Über ByeByeSmoke</h1>
 
@@ -119,7 +120,7 @@
             </div>
             <div class="feature-item">
                 <strong>🔐 Datenschutz</strong><br>
-                Deine Daten sind sicher verschlüsselt - nur du hast Zugriff.
+                Verschlüsselt übertragen und gespeichert. Andere Nutzer können deine Daten nicht sehen.
             </div>
             <div class="feature-item">
                 <strong>📱 Überall verfügbar</strong><br>
@@ -142,7 +143,7 @@
             <h3>⚠️ Wichtiger Hinweis - Kein medizinisches Gerät</h3>
             <p><strong>ByeByeSmoke ist KEIN medizinisches Gerät und kein Ersatz für professionelle medizinische Beratung, Diagnose oder Behandlung.</strong></p>
             <p>Diese App dient ausschließlich zu Informations- und Motivationszwecken. Die Gesundheits-Meilensteine fassen Studien und Angaben von Gesundheitsbehörden zusammen (siehe <a href="quellen.html">Quellen</a>). Die Zeitspannen sind Durchschnittswerte und können individuell stark abweichen.</p>
-            <p>Bei gesundheitlichen Problemen oder Fragen zur Rauchentwöhnung konsultieren Sie bitte einen Arzt oder qualifizierte Fachkräfte. Für professionelle Unterstützung gibt es:</p>
+            <p>Bei gesundheitlichen Problemen oder Fragen zur Rauchentwöhnung wende dich bitte an eine Arztpraxis oder andere Fachkräfte. Für professionelle Unterstützung gibt es:</p>
             <ul>
                 <li>📞 <strong>BIÖG Rauchfrei-Telefon:</strong> 0800 8 31 31 31 (kostenlos, Mo–Do 10–22 Uhr, Fr–So 10–18 Uhr)</li>
                 <li>🌐 <strong>rauchfrei-info.de:</strong> Ausstiegsprogramm des Bundesinstituts für Öffentliche Gesundheit (BIÖG, ehemals BZgA)</li>
@@ -154,7 +155,7 @@
         <h2>Technologie & Datenschutz</h2>
         <p>ByeByeSmoke nutzt moderne Web-Technologien:</p>
         <ul>
-            <li><strong>Firebase:</strong> Sichere Cloud-Speicherung (Google Cloud Platform, EU-Server)</li>
+            <li><strong>Firebase:</strong> Dein Fortschritt liegt auf Google-Servern in der EU, die Anmeldung läuft über Google-Server in den USA</li>
             <li><strong>Verschlüsselung:</strong> Alle Daten werden verschlüsselt übertragen und gespeichert</li>
             <li><strong>DSGVO-konform:</strong> Volle Kontrolle über deine Daten, jederzeit löschbar</li>
             <li><strong>Offline-Funktionalität:</strong> App funktioniert auch ohne Internet</li>
@@ -177,22 +178,6 @@
         </p>
     </div>
 
-    <script>
-        // Smart back navigation
-        const backLink = document.getElementById('backLink');
-        const referrer = document.referrer;
-
-        // Check if referrer is from same domain
-        if (referrer && referrer.includes(window.location.hostname)) {
-            // Go back to previous page
-            backLink.addEventListener('click', (e) => {
-                e.preventDefault();
-                window.history.back();
-            });
-        } else {
-            // No referrer or external - go to landing page
-            backLink.href = '../index.html';
-        }
-    </script>
+    <script src="js/back-link.js" defer></script>
 </body>
 </html>

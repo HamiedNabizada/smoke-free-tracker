@@ -163,7 +163,7 @@ export default {
     // Network status
     network: {
         noConnection: 'No internet connection',
-        offlineWarning: 'Offline - Changes will not be saved',
+        offlineWarning: 'Offline - your entries will be sent once you are back online',
         backOnline: 'Back online',
         connectionProblem: 'Connection problem'
     },
@@ -172,6 +172,7 @@ export default {
     login: {
         title: 'Log in',
         username: 'Username',
+        usernameOrEmail: 'Username or email address',
         password: 'Password',
         noAccount: 'No account yet?',
         registerLink: 'Sign up now',
@@ -182,12 +183,22 @@ export default {
         tooManyFailed: 'Too many failed attempts. Please wait {time}.',
         attemptsRemaining: '{count} attempts remaining',
         tryDemo: 'Try it first',
+        reset: {
+            title: 'Forgot your password?',
+            description: 'This only works if you added and confirmed an email address in the settings. You will then get a link to set a new password.',
+            send: 'Send link',
+            sent: 'If an account belongs to this address, the link is on its way. Check your spam folder too.',
+            invalid: 'Please enter a valid email address.',
+            tooManyRequests: 'Too many attempts. Please wait a few minutes.',
+            offline: 'No internet connection.',
+            failed: 'The link could not be sent. Please try again later.'
+        }
     },
 
     // Register
     register: {
         title: 'Sign up',
-        usernameHint: '3-50 characters, no email needed',
+        usernameHint: '3-50 characters. You do not need an email address, but you can add one later in the settings.',
         passwordHint: 'At least 6 characters',
         quitDate: 'Quit date and time',
         quitDateHint: 'Still planning? Pick a day in the future.',
@@ -903,6 +914,21 @@ export default {
             offline: 'No internet connection.',
             failed: 'The password could not be changed. Please try again later.'
         },
+        accountEmail: {
+            title: 'Add an email address',
+            description: 'Optional: it lets you reset your password if you forget it. Once confirmed, you log in with this address instead of your username.',
+            none: 'No address is stored at the moment.',
+            current: 'Stored: {email}',
+            address: 'Email address',
+            save: 'Send confirmation link',
+            sent: 'We have sent you a link. The new address only applies once you open it. After that, log in again with the address. Check your spam folder too.',
+            invalid: 'Please enter a valid email address.',
+            inUse: 'This address cannot be used.',
+            wrongPassword: 'The current password is wrong.',
+            tooManyRequests: 'Too many attempts. Please wait a few minutes.',
+            offline: 'No internet connection.',
+            failed: 'The link could not be sent. Please try again later.'
+        },
         // Data section (HTML data-i18n keys)
         data: {
             title: '📊 Edit my data',
@@ -1276,7 +1302,8 @@ export default {
         usernameTaken: 'Username already taken',
         passwordWeak: 'Password too weak (at least 6 characters)',
         loginFailed: 'Login failed',
-        invalidCredentials: 'Invalid username or password',
+        invalidCredentials: 'Username, email address or password is wrong.',
+        useEmailHint: 'If you added an email address, log in with it.',
         invalidUsername: 'Invalid username',
         logoutFailed: 'Logout failed',
         userDataNotFound: 'User data not found',

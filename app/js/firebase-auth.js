@@ -1,6 +1,6 @@
 // Firebase Authentication Helper Functions (Modular API)
 
-import { t, isInitialized } from './i18n/i18n.js';
+import { t, isInitialized, getLocale } from './i18n/i18n.js';
 import { localDateKey, parseDateKey } from './utils/date.js';
 
 // Helper for translation with fallback
@@ -23,6 +23,8 @@ import {
   EmailAuthProvider,
   reauthenticateWithCredential,
   updatePassword,
+  verifyBeforeUpdateEmail,
+  sendPasswordResetEmail,
   doc,
   getDoc,
   setDoc,
@@ -221,7 +223,7 @@ function updateOnlineStatus() {
                 font-size: 13px;
                 z-index: 10001;
             `;
-            offlineIndicator.textContent = tr('network.offlineWarning', 'Offline - Änderungen werden nicht gespeichert');
+            offlineIndicator.textContent = tr('network.offlineWarning', 'Offline - Eingaben werden übertragen, sobald du wieder verbunden bist');
             document.body.prepend(offlineIndicator);
         }
     } else {
@@ -338,6 +340,13 @@ function getDemoCravingEvents() {
 // Auth functions
 // ============================================
 
+// Firebase needs an email per account. Without a real one it is built from the username.
+const PLACEHOLDER_DOMAIN = '@byebyesmoke.app';
+
+function toLoginEmail(usernameOrEmail) {
+  return usernameOrEmail.includes('@') ? usernameOrEmail : usernameOrEmail + PLACEHOLDER_DOMAIN;
+}
+
 // Check if user is authenticated
 async function checkAuth() {
   if (isDemoMode()) return DEMO_USER;
@@ -375,7 +384,7 @@ async function registerUser(username, password, userData) {
 
   try {
     // Create user with email-like username (Firebase requires email format)
-    const email = `${username}@byebyesmoke.app`;
+    const email = toLoginEmail(username);
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
     const user = userCredential.user;
     endDemo();
@@ -413,7 +422,7 @@ async function registerUser(username, password, userData) {
 // Login user
 async function loginUser(username, password) {
   try {
-    const email = `${username}@byebyesmoke.app`;
+    const email = toLoginEmail(username);
     const userCredential = await signInWithEmailAndPassword(auth, email, password);
     endDemo();
     return { success: true, user: userCredential.user };
@@ -422,7 +431,10 @@ async function loginUser(username, password) {
     let message = tr('auth.loginFailed', 'Login fehlgeschlagen');
 
     if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
-      message = tr('auth.invalidCredentials', 'Ungültiger Benutzername oder Passwort');
+      message = tr('auth.invalidCredentials', 'Benutzername, E-Mail-Adresse oder Passwort ist falsch.');
+      if (!username.includes('@')) {
+        message += ' ' + tr('auth.useEmailHint', 'Falls du eine E-Mail-Adresse hinterlegt hast, melde dich mit ihr an.');
+      }
     } else if (error.code === 'auth/invalid-email') {
       message = tr('auth.invalidUsername', 'Ungültiger Benutzername');
     }
@@ -510,7 +522,14 @@ async function updateUserData(updates, options = {}) {
       return { success: false };
     }
 
-    await updateDoc(doc(db, 'users', user.uid), updates);
+    // Offline, Firestore keeps the change and sends it later, but the promise only
+    // resolves then. Waiting for it would freeze the form.
+    const write = updateDoc(doc(db, 'users', user.uid), updates);
+    if (navigator.onLine) {
+      await write;
+    } else {
+      write.catch((error) => console.error('Offline update rejected:', error));
+    }
 
     // Track write
     if (countsTowardLimit) incrementWriteCount('settings');
@@ -607,6 +626,62 @@ async function changePassword(currentPassword, newPassword) {
       'auth/wrong-password': 'wrongPassword',
       'auth/invalid-credential': 'wrongPassword',
       'auth/weak-password': 'tooShort',
+      'auth/too-many-requests': 'tooManyRequests',
+      'auth/network-request-failed': 'offline'
+    };
+    return { success: false, error: errors[error.code] || 'failed' };
+  }
+}
+
+// The confirmed email address of the account, or null if there is none
+function getAccountEmail() {
+  const email = getCurrentUser()?.email;
+  return email && !email.endsWith(PLACEHOLDER_DOMAIN) ? email : null;
+}
+
+// Send a confirmation link to a new email address. The address (and with it the
+// login name) only changes once the link is opened.
+// Returns { success, error } with error = key below settings.accountEmail
+async function requestEmailChange(password, email) {
+  if (blockDemoWrite(tr('settings.accountEmail.title', 'E-Mail-Adresse hinterlegen'))) {
+    return { success: false };
+  }
+
+  const user = getCurrentUser();
+  if (!user) return { success: false, error: 'failed' };
+
+  try {
+    await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password));
+    auth.languageCode = getLocale();
+    await verifyBeforeUpdateEmail(user, email);
+    return { success: true };
+  } catch (error) {
+    console.error('Change email error:', error);
+    const errors = {
+      'auth/wrong-password': 'wrongPassword',
+      'auth/invalid-credential': 'wrongPassword',
+      'auth/invalid-email': 'invalid',
+      'auth/invalid-new-email': 'invalid',
+      'auth/email-already-in-use': 'inUse',
+      'auth/too-many-requests': 'tooManyRequests',
+      'auth/network-request-failed': 'offline'
+    };
+    return { success: false, error: errors[error.code] || 'failed' };
+  }
+}
+
+// Send a password reset link. Does not reveal whether the address belongs to an account.
+// Returns { success, error } with error = key below login.reset
+async function requestPasswordReset(email) {
+  try {
+    auth.languageCode = getLocale();
+    await sendPasswordResetEmail(auth, email);
+    return { success: true };
+  } catch (error) {
+    if (error.code === 'auth/user-not-found') return { success: true };
+    console.error('Password reset error:', error);
+    const errors = {
+      'auth/invalid-email': 'invalid',
       'auth/too-many-requests': 'tooManyRequests',
       'auth/network-request-failed': 'offline'
     };
@@ -911,6 +986,9 @@ export {
   getUserData,
   updateUserData,
   changePassword,
+  requestEmailChange,
+  requestPasswordReset,
+  getAccountEmail,
   deleteAccount,
   recordCraving,
   getCravingCount,

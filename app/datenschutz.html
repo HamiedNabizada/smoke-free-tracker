@@ -53,7 +53,8 @@
 </head>
 <body>
     <div class="container">
-        <a href="#" id="backLink" class="back-link">← Zurück</a>
+        <a href="index.html" id="backLink" class="back-link">← Zurück</a>
+        <a href="en/privacy.html" class="back-link" style="float: right;" lang="en">English version</a>
 
         <h1>Datenschutzerklärung</h1>
 
@@ -70,7 +71,8 @@
         <p>Bei der Nutzung von ByeByeSmoke werden folgende personenbezogene Daten verarbeitet:</p>
         <ul>
             <li><strong>Benutzername:</strong> Zur Identifikation deines Accounts</li>
-            <li><strong>Passwort:</strong> Verschlüsselt gespeichert zur Authentifizierung</li>
+            <li><strong>E-Mail-Adresse (freiwillig):</strong> Nur wenn du sie in den Einstellungen hinterlegst. Sie dient zur Anmeldung und zum Zurücksetzen deines Passworts. Du bekommst keine Werbung und keinen Newsletter.</li>
+            <li><strong>Passwort:</strong> Zur Anmeldung, gespeichert nur als Hash-Wert</li>
             <li><strong>Rauchstopp-Datum:</strong> Zur Berechnung deiner Statistiken</li>
             <li><strong>Rauchgewohnheiten:</strong> Zigaretten pro Tag, Preis pro Packung, Anzahl Zigaretten pro Packung</li>
             <li><strong>Überwundene Verlangen:</strong> Datum und Anzahl der überwundenen Rauch-Verlangen (optional, nur wenn du die Craving-Timer-Funktion nutzt)</li>
@@ -84,19 +86,20 @@
             <li>deine individuellen Fortschritte und Statistiken zu berechnen und anzuzeigen</li>
             <li>deine Erfolge und Meilensteine zu dokumentieren</li>
             <li>deine überwundenen Verlangen zu tracken und als Motivation anzuzeigen</li>
-            <li>Die Funktionalität der App bereitzustellen</li>
+            <li>die Funktionalität der App bereitzustellen</li>
         </ul>
 
         <h2>4. Rechtsgrundlage</h2>
-        <p>Die Verarbeitung erfolgt auf Grundlage deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du bei der Registrierung erteilst.</p>
+        <p>Die Verarbeitung erfolgt auf Grundlage deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du bei der Registrierung erteilst. Angaben zu deinem Rauchverhalten können Gesundheitsdaten sein. Dafür gilt deine ausdrückliche Einwilligung nach Art. 9 Abs. 2 lit. a DSGVO.</p>
 
         <h2>5. Speicherort und Sicherheit</h2>
         <p>Deine Daten werden sicher in der Google Firebase Cloud (Google Cloud Platform) gespeichert:</p>
         <ul>
-            <li>Server-Standort: Europa (europe-west)</li>
+            <li>Fortschritt und Einstellungen (Cloud Firestore): Server-Standort Europa (europe-west)</li>
+            <li>Anmeldedaten (Firebase Authentication): Benutzername, Passwort-Hash, IP-Adresse und, falls hinterlegt, deine E-Mail-Adresse. Diesen Dienst betreibt Google ausschließlich in Rechenzentren in den USA (<a href="https://firebase.google.com/support/privacy" rel="noopener" target="_blank">Angaben von Google</a>). Google ist nach dem EU-US-Datenschutzrahmen (Data Privacy Framework) zertifiziert und verwendet Standardvertragsklauseln.</li>
             <li>Verschlüsselte Übertragung (HTTPS/TLS)</li>
             <li>Verschlüsselte Speicherung</li>
-            <li>Zugriffsbeschränkung: Nur du hast Zugriff auf deine eigenen Daten</li>
+            <li>Zugriffsbeschränkung: Andere Nutzer können deine Daten nicht sehen. Als Betreiber kann ich technisch auf die Datenbank zugreifen, dein Passwort sehe ich nicht.</li>
         </ul>
 
         <h2>6. Weitergabe an Dritte</h2>
@@ -105,6 +108,7 @@
 
         <h2>7. Speicherdauer</h2>
         <p>Deine Daten werden gespeichert, solange du deinen Account nutzt. Du kannst deinen Account und damit alle deine Daten jederzeit in den Einstellungen löschen.</p>
+        <p>Eine hinterlegte E-Mail-Adresse kannst du in den Einstellungen durch eine andere ersetzen. Mit deinem Account wird sie gelöscht. Willst du nur die Adresse entfernen lassen, schreib mir.</p>
 
         <h2>8. Deine Rechte</h2>
         <p>Du hast folgende Rechte bezüglich deiner personenbezogenen Daten:</p>
@@ -113,6 +117,8 @@
             <li><strong>Berichtigungsrecht</strong> (Art. 16 DSGVO): Du kannst falsche Daten korrigieren</li>
             <li><strong>Löschungsrecht</strong> (Art. 17 DSGVO): Du kannst deine Daten jederzeit über die Einstellungen löschen</li>
             <li><strong>Widerrufsrecht</strong>: Du kannst deine Einwilligung jederzeit widerrufen</li>
+            <li><strong>Einschränkung und Widerspruch</strong> (Art. 18 und 21 DSGVO): Du kannst die Verarbeitung einschränken lassen oder ihr widersprechen</li>
+            <li><strong>Beschwerderecht</strong> (Art. 77 DSGVO): Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Hamburgischen Beauftragten für Datenschutz und Informationsfreiheit</li>
             <li><strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO): Du kannst deine Daten in einem strukturierten Format erhalten</li>
         </ul>
 
@@ -130,37 +136,21 @@
         <ul>
             <li><strong>Technisch notwendige Cookies:</strong> Für die Authentifizierung (Session-Management)</li>
             <li><strong>Lokaler Speicher:</strong> Für Offline-Funktionalität und bessere Performance</li>
-            <li><strong>Kein Tracking:</strong> Wir verwenden keine Tracking-Tools, Analytics oder Werbe-Cookies</li>
+            <li><strong>Kein Tracking:</strong> Ich verwende keine Tracking-Tools, Analytics oder Werbe-Cookies</li>
         </ul>
 
         <h2>11. Änderungen dieser Datenschutzerklärung</h2>
-        <p>Wir behalten uns vor, diese Datenschutzerklärung anzupassen, um sie an geänderte Rechtslagen oder Änderungen der App anzupassen. Die jeweils aktuelle Version findest du stets unter diesem Link.</p>
+        <p>Ich behalte mir vor, diese Datenschutzerklärung anzupassen, um sie an geänderte Rechtslagen oder Änderungen der App anzupassen. Die jeweils aktuelle Version findest du stets unter diesem Link.</p>
 
         <h2>12. Kontakt</h2>
         <p>Bei Fragen zum Datenschutz oder zur Ausübung deiner Rechte kontaktiere mich bitte:</p>
         <p>E-Mail: H.Nabizada1 (at) gmail.com</p>
 
         <div class="last-updated">
-            <p>Stand: 20. Dezember 2025</p>
+            <p>Stand: 23. Dezember 2026</p>
         </div>
     </div>
 
-    <script>
-        // Smart back navigation
-        const backLink = document.getElementById('backLink');
-        const referrer = document.referrer;
-
-        // Check if referrer is from same domain
-        if (referrer && referrer.includes(window.location.hostname)) {
-            // Go back to previous page
-            backLink.addEventListener('click', (e) => {
-                e.preventDefault();
-                window.history.back();
-            });
-        } else {
-            // No referrer or external - go to landing page
-            backLink.href = '../index.html';
-        }
-    </script>
+    <script src="js/back-link.js" defer></script>
 </body>
 </html>

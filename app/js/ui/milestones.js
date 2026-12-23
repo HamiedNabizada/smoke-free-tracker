@@ -1,6 +1,6 @@
 import { healthMilestones } from '../data/milestones.js';
 import { formatTimeRemaining } from './happening-now.js';
-import { t, isInitialized } from '../i18n/i18n.js';
+import { t, isInitialized, localizedPage } from '../i18n/i18n.js';
 import { getMilestoneAccounts, getMilestoneState } from '../utils/smoking-phases.js';
 
 // Get milestone text with i18n fallback
@@ -67,7 +67,7 @@ export function updateHealthMilestones(stats) {
             </div>
             <div class="milestone-details">
                 <p>${detailedInfo}</p>
-                <p class="milestone-source"><a href="quellen.html">${sourceLabel}</a>: ${milestone.source}</p>
+                <p class="milestone-source"><a href="${localizedPage('quellen.html')}">${sourceLabel}</a>: ${milestone.source}</p>
             </div>
         `;
 

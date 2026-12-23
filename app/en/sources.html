@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sources - ByeByeSmoke</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #667eea;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+        h2:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+        h3 {
+            color: #4a5568;
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .intro-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .source-category {
+            background: #f9fafb;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #e5e7eb;
+        }
+        .source-category h3 {
+            margin-top: 0;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .source-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+        .source-item .authors {
+            font-weight: 600;
+            color: #333;
+        }
+        .source-item .year {
+            color: #667eea;
+            font-weight: 600;
+        }
+        .source-item .title {
+            font-style: italic;
+            color: #4a5568;
+        }
+        .source-item .journal {
+            color: #718096;
+        }
+        .source-item a {
+            color: #667eea;
+            word-break: break-all;
+        }
+        .key-finding {
+            background: #e6fffa;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #38b2ac;
+            font-size: 0.95em;
+        }
+        .key-finding strong {
+            color: #234e52;
+        }
+        .timeline-list {
+            list-style: none;
+            padding: 0;
+        }
+        .timeline-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #e5e7eb;
+            display: flex;
+            gap: 15px;
+        }
+        .timeline-list li:last-child {
+            border-bottom: none;
+        }
+        .timeline-time {
+            font-weight: 600;
+            color: #667eea;
+            min-width: 100px;
+        }
+        .methodology-box {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            .timeline-list li {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" id="backLink" class="back-link">← Back</a>
+        <p><a href="../quellen.html" lang="de">Deutsche Version</a></p>
+
+        <h1>Sources</h1>
+
+        <div class="intro-box">
+            <p><strong>What ByeByeSmoke shows and what it does not.</strong> The app shows changes after quitting that are documented in studies or by health authorities, with typical time ranges. It deliberately shows no percentages such as “lungs 60% recovered”: there is no way to measure that. How fast your body recovers depends on how long and how much you smoked, on your age and on existing illnesses.</p>
+            <p>The app does not replace medical advice. Free help with quitting is available from the <strong>BIÖG Rauchfrei-Telefon (German quitline): 0800 8 31 31 31</strong> (German-language service, Mon–Thu 10:00–22:00, Fri–Sun 10:00–18:00) and <a href="https://www.rauchfrei-info.de" target="_blank" rel="noopener">rauchfrei-info.de</a>.</p>
+        </div>
+
+        <h2>Health milestones</h2>
+
+        <div class="source-category">
+            <h3>⏱️ The first hours to weeks</h3>
+
+            <div class="key-finding">
+                <strong>Note:</strong> For the first minutes, the widely used WHO timeline relies on a single study that only measured the acute effect of one cigarette. That is why we give time ranges instead of fixed points in time.
+            </div>
+
+            <ul class="timeline-list">
+                <li><span class="timeline-time">20–30 min</span> The acute effect of your last cigarette on pulse and blood pressure wears off</li>
+                <li><span class="timeline-time">8–24 hrs</span> Carbon monoxide in the blood at non-smoker level (half-life while awake approx. 4–5 hours)</li>
+                <li><span class="timeline-time">1–3 days</span> Nicotine gone from the blood (without nicotine replacement)</li>
+                <li><span class="timeline-time">1 week</span> Withdrawal at its strongest, usually easier afterwards</li>
+                <li><span class="timeline-time">2–4 weeks</span> Withdrawal symptoms usually fade</li>
+                <li><span class="timeline-time">approx. 2 weeks</span> Blood platelets clump less</li>
+                <li><span class="timeline-time">2 wks–2 mos</span> Sense of taste gradually recovers (small study, 24 people)</li>
+                <li><span class="timeline-time">2–12 weeks</span> Circulation and lung function improve (WHO)</li>
+                <li><span class="timeline-time">approx. 6 weeks</span> Anxiety and stress on average lower than if you keep smoking</li>
+                <li><span class="timeline-time">6–12 weeks</span> Nicotine receptors in the brain at non-smoker level (small study)</li>
+            </ul>
+
+            <div class="source-item">
+                <p class="authors">World Health Organization (WHO)</p>
+                <p><span class="title">"Tobacco: Health benefits of smoking cessation"</span></p>
+                <p><a href="https://www.who.int/news-room/questions-and-answers/item/tobacco-health-benefits-of-smoking-cessation" target="_blank" rel="noopener">https://www.who.int/news-room/questions-and-answers/item/tobacco-health-benefits-of-smoking-cessation</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Mahmud A, Feely J</p>
+                <p><span class="year">2003</span> - <span class="title">"Effect of smoking on arterial stiffness and pulse pressure amplification"</span></p>
+                <p class="journal">Hypertension 41:183-187</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/12511550/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/12511550/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Croxford J et al.</p>
+                <p><span class="year">2021</span> - <span class="title">"Carbon monoxide in exhaled breath: half-life and clearance"</span></p>
+                <p class="journal">Int J Environ Res Public Health</p>
+                <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8617968/" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC8617968/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Benowitz NL, Hukkanen J, Jacob P</p>
+                <p><span class="year">2009</span> - <span class="title">"Nicotine chemistry, metabolism, kinetics and biomarkers"</span></p>
+                <p class="journal">Handb Exp Pharmacol 192:29-60</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/19184645/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/19184645/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Hughes JR</p>
+                <p><span class="year">2007</span> - <span class="title">"Effects of abstinence from tobacco: valid symptoms and time course"</span></p>
+                <p class="journal">Nicotine Tob Res 9:315-327</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/17365764/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/17365764/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Morita K et al.</p>
+                <p><span class="year">2005</span> - <span class="title">"Smoking cessation normalizes platelet aggregation and oxidative stress within 2 weeks"</span></p>
+                <p class="journal">J Am Coll Cardiol 45:589-594</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/15708708/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/15708708/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Chéruel F et al.</p>
+                <p><span class="year">2017</span> - <span class="title">"Effect of smoking cessation on gustatory sensitivity"</span></p>
+                <p class="journal">Tob Induc Dis 15:15</p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Cosgrove KP et al.</p>
+                <p><span class="year">2009</span> - <span class="title">"β2-Nicotinic acetylcholine receptor availability during acute and prolonged abstinence from tobacco smoking"</span></p>
+                <p class="journal">Arch Gen Psychiatry 66:666-676</p>
+                <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2796827/" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC2796827/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Taylor GMJ et al.</p>
+                <p><span class="year">2021</span> - <span class="title">"Smoking cessation for improving mental health"</span></p>
+                <p class="journal">Cochrane Database Syst Rev, CD013522</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/33687070/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/33687070/</a></p>
+            </div>
+        </div>
+        <div class="source-category">
+            <h3>🫁 Lungs and blood vessels in the first year</h3>
+
+            <div class="key-finding">
+                <strong>Finding:</strong> Lung function rises by about 2% in the first year and after that declines only half as fast as if you keep smoking. Damage already done does not reverse. For the skin and the cilia we found no reliable time figures, so we show none.
+            </div>
+
+            <ul class="timeline-list">
+                <li><span class="timeline-time">1–9 months</span> Coughing and shortness of breath decrease (WHO, Lung Health Study)</li>
+                <li><span class="timeline-time">1 year</span> Lung function slightly better, further decline only half as fast</li>
+                <li><span class="timeline-time">1 year</span> The inner lining of the blood vessels works measurably better</li>
+            </ul>
+
+            <div class="source-item">
+                <p class="authors">Scanlon PD et al. (Lung Health Study)</p>
+                <p><span class="year">2000</span> - <span class="title">"Smoking cessation and lung function in mild-to-moderate chronic obstructive pulmonary disease"</span></p>
+                <p class="journal">Am J Respir Crit Care Med 161:381-390</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/10673175/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/10673175/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Johnson HM et al.</p>
+                <p><span class="year">2010</span> - <span class="title">"Effects of smoking and smoking cessation on endothelial function: 1-year outcomes from a randomized clinical trial"</span></p>
+                <p class="journal">J Am Coll Cardiol 55:1988-1995</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/20236788/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/20236788/</a></p>
+            </div>
+        </div>
+
+        <h2>Long-term risk and life expectancy</h2>
+
+        <div class="source-category">
+            <h3>❤️ Heart, stroke, lung cancer</h3>
+
+            <div class="key-finding">
+                <strong>Important:</strong> “Halved” usually refers to the comparison with people who keep smoking, not with people who never smoked. After heavy smoking, the risk of lung cancer in particular stays raised permanently.
+            </div>
+
+            <ul class="timeline-list">
+                <li><span class="timeline-time">1–2 years</span> Heart attack risk falls markedly (CDC/Surgeon General; WHO: risk of coronary heart disease about halved after 1 year)</li>
+                <li><span class="timeline-time">3–6 years</span> Added risk of coronary heart disease halved</li>
+                <li><span class="timeline-time">5–15 years</span> Stroke risk approaches that of non-smokers</li>
+                <li><span class="timeline-time">10 years</span> Lung cancer risk about half as high as if you keep smoking; still clearly raised compared with people who never smoked</li>
+                <li><span class="timeline-time">10–15 years</span> Cardiovascular risk approaches that of non-smokers, after heavy smoking sometimes only after 25 years</li>
+                <li><span class="timeline-time">20 years</span> About one fifth of the added lung cancer risk still remains</li>
+                <li><span class="timeline-time">Cutting down</span> Just 1 cigarette a day carries about 40–50% of the added coronary heart disease risk of 20 a day</li>
+            </ul>
+
+            <div class="source-item">
+                <p class="authors">US Department of Health and Human Services</p>
+                <p><span class="year">2020</span> - <span class="title">"Smoking Cessation: A Report of the Surgeon General"</span></p>
+                <p><a href="https://www.hhs.gov/surgeongeneral/reports-and-publications/tobacco/2020-cessation-sgr-factsheet-key-findings/index.html" target="_blank" rel="noopener">https://www.hhs.gov/surgeongeneral/reports-and-publications/tobacco/2020-cessation-sgr-factsheet-key-findings/index.html</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Centers for Disease Control and Prevention (CDC)</p>
+                <p><span class="title">"Benefits of Quitting"</span></p>
+                <p><a href="https://www.cdc.gov/tobacco/about/benefits-of-quitting.html" target="_blank" rel="noopener">https://www.cdc.gov/tobacco/about/benefits-of-quitting.html</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Duncan MS et al.</p>
+                <p><span class="year">2019</span> - <span class="title">"Association of Smoking Cessation With Subsequent Risk of Cardiovascular Disease"</span></p>
+                <p class="journal">JAMA 322:642-650</p>
+                <p><a href="https://doi.org/10.1001/jama.2019.10298" target="_blank" rel="noopener">https://doi.org/10.1001/jama.2019.10298</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Cho ER et al.</p>
+                <p><span class="year">2024</span> - <span class="title">"Smoking Cessation and Cardiovascular Disease Risk by Cumulative Smoking (Korea, 5.4 million people)"</span></p>
+                <p class="journal">JAMA Netw Open</p>
+                <p><a href="https://doi.org/10.1001/jamanetworkopen.2024.42639" target="_blank" rel="noopener">https://doi.org/10.1001/jamanetworkopen.2024.42639</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Wolf PA et al.</p>
+                <p><span class="year">1988</span> - <span class="title">"Cigarette smoking as a risk factor for stroke: the Framingham Study"</span></p>
+                <p class="journal">JAMA 259:1025-1029</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/3339799/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/3339799/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Reitsma M et al.</p>
+                <p><span class="year">2020</span> - <span class="title">"Quantifying the Lung Cancer Risk Reduction after Smoking Cessation"</span></p>
+                <p class="journal">Ann Am Thorac Soc 17:1159-1168</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/32603182/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/32603182/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Tindle HA et al.</p>
+                <p><span class="year">2018</span> - <span class="title">"Lifetime Smoking History and Risk of Lung Cancer: Results From the Framingham Heart Study"</span></p>
+                <p class="journal">J Natl Cancer Inst 110:1201-1207</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/29788259/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/29788259/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Hackshaw A et al.</p>
+                <p><span class="year">2018</span> - <span class="title">"Low cigarette consumption and risk of coronary heart disease and stroke"</span></p>
+                <p class="journal">BMJ 360:j5855</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/29367388/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/29367388/</a></p>
+            </div>
+        </div>
+        <div class="source-category">
+            <h3>⏳ Life expectancy</h3>
+
+            <div class="key-finding">
+                <strong>Finding:</strong> People who smoke lose at least 10 years of life on average. Those who quit at around age 30, 40, 50 or 60 gain back roughly 10, 9, 6 or 3 years. Quitting is worth it at any age.
+            </div>
+
+            <div class="source-item">
+                <p class="authors">Jha P et al.</p>
+                <p><span class="year">2013</span> - <span class="title">"21st-Century Hazards of Smoking and Benefits of Cessation in the United States"</span></p>
+                <p class="journal">N Engl J Med 368:341-350</p>
+                <p><a href="https://doi.org/10.1056/NEJMsa1211128" target="_blank" rel="noopener">https://doi.org/10.1056/NEJMsa1211128</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Doll R et al.</p>
+                <p><span class="year">2004</span> - <span class="title">"Mortality in relation to smoking: 50 years' observations on male British doctors"</span></p>
+                <p class="journal">BMJ 328:1519</p>
+                <p><a href="https://doi.org/10.1136/bmj.38142.554479.AE" target="_blank" rel="noopener">https://doi.org/10.1136/bmj.38142.554479.AE</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Pirie K et al.</p>
+                <p><span class="year">2013</span> - <span class="title">"The 21st century hazards of smoking and benefits of stopping: a prospective study of one million women in the UK"</span></p>
+                <p class="journal">Lancet 381:133-141</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/23107252/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/23107252/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Cho ER, Jha P et al.</p>
+                <p><span class="year">2024</span> - <span class="title">"Smoking Cessation and Short- and Longer-Term Mortality"</span></p>
+                <p class="journal">NEJM Evidence</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/38329816/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/38329816/</a></p>
+            </div>
+        </div>
+        <div class="source-category">
+            <h3>🕐 Lifetime per cigarette</h3>
+
+            <div class="key-finding">
+                <strong>Finding:</strong> Statistically, each cigarette costs about 20 minutes of life (men 17, women 22). This is an average across many people, not a statement about any single person.
+            </div>
+
+            <div class="source-item">
+                <p class="authors">Jackson SE, Jarvis MJ, West R</p>
+                <p><span class="year">2025</span> - <span class="title">"The price of a cigarette: 20 minutes of life?"</span></p>
+                <p class="journal">Addiction 120(5):810-812</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/39734064/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/39734064/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Shaw M, Mitchell R, Dorling D</p>
+                <p><span class="year">2000</span> - <span class="title">"Time for a smoke? One cigarette reduces your life by 11 minutes"</span></p>
+                <p class="journal">BMJ 320:53 (older estimate)</p>
+                <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1117323/" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC1117323/</a></p>
+            </div>
+        </div>
+
+        <h2 id="vorbereitung">Preparing to quit</h2>
+
+        <div class="source-category">
+            <h3>🗓️ What improves your chances of success</h3>
+
+            <ul class="timeline-list">
+                <li><span class="timeline-time">Nicotine replacement</span> Increases the rate of successful quitting by 50 to 60%. This is a relative increase, not percentage points. A patch plus a fast-acting product works better than one product alone (relative risk 1.27).</li>
+                <li><span class="timeline-time">Phone</span> People who contact a quitline and get several calls succeed more often than with written information or just one short conversation (relative risk 1.38, moderate certainty).</li>
+                <li><span class="timeline-time">No evidence</span> “Get rid of your supplies” and “Plan for difficult moments” are common practical tips. We give no effect size for them.</li>
+            </ul>
+
+            <div class="source-item">
+                <p class="authors">Hartmann-Boyce J et al.</p>
+                <p><span class="year">2018</span> - <span class="title">"Nicotine replacement therapy versus control for smoking cessation"</span></p>
+                <p class="journal">Cochrane Database Syst Rev 5:CD000146</p>
+                <p><a href="https://doi.org/10.1002/14651858.CD000146.pub5" target="_blank" rel="noopener">https://doi.org/10.1002/14651858.CD000146.pub5</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Theodoulou A et al.</p>
+                <p><span class="year">2023</span> - <span class="title">"Different doses, durations and modes of delivery of nicotine replacement therapy for smoking cessation"</span></p>
+                <p class="journal">Cochrane Database Syst Rev 6:CD013308</p>
+                <p><a href="https://doi.org/10.1002/14651858.CD013308.pub2" target="_blank" rel="noopener">https://doi.org/10.1002/14651858.CD013308.pub2</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Matkin W, Ordóñez-Mena JM, Hartmann-Boyce J</p>
+                <p><span class="year">2019</span> - <span class="title">"Telephone counselling for smoking cessation"</span></p>
+                <p class="journal">Cochrane Database Syst Rev 5:CD002850</p>
+                <p><a href="https://doi.org/10.1002/14651858.CD002850.pub4" target="_blank" rel="noopener">https://doi.org/10.1002/14651858.CD002850.pub4</a></p>
+            </div>
+        </div>
+
+        <h2>Relapses</h2>
+
+        <div class="source-category">
+            <h3>🔁 What research knows about relapses</h3>
+
+            <div class="key-finding">
+                <strong>Finding:</strong> Most relapses happen in the first week. Without help, only 3–5% stay smoke-free for six to twelve months. With support (counseling, nicotine replacement, medication) the chances rise clearly. A relapse is no reason to give up: most people need several attempts.
+            </div>
+
+            <div class="source-item">
+                <p class="authors">Hughes JR, Keely J, Naud S</p>
+                <p><span class="year">2004</span> - <span class="title">"Shape of the relapse curve and long-term abstinence among untreated smokers"</span></p>
+                <p class="journal">Addiction 99:29-38</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/14678060/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/14678060/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">García-Rodríguez O et al.</p>
+                <p><span class="year">2013</span> - <span class="title">"Probability and predictors of relapse to smoking: results of the National Epidemiologic Survey on Alcohol and Related Conditions"</span></p>
+                <p class="journal">Drug Alcohol Depend 132:479-485</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/23570817/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/23570817/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Hughes JR</p>
+                <p><span class="year">2007</span> - <span class="title">"Effects of abstinence from tobacco: valid symptoms and time course"</span></p>
+                <p class="journal">Nicotine Tob Res 9:315-327</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/17365764/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/17365764/</a></p>
+            </div>
+        </div>
+
+        <h2 id="raucherphasen">Smoking phases</h2>
+
+        <div class="source-category">
+            <h3>🔁 How the app accounts for smoking phases</h3>
+
+            <div class="key-finding">
+                <strong>To be honest:</strong> How much recovery a smoking phase costs has not been measured. Studies mostly record relapses only as a change between “smoke-free” and “smoking” at examinations years apart. We found no model or guideline for how to account for it. The rule below is therefore an <strong>approximation without direct evidence</strong>. Only the direction is documented: a relapse costs something, but not everything.
+            </div>
+
+            <ul class="timeline-list">
+                <li><span class="timeline-time">Totals</span> Money, cigarettes, lifetime and environment add up all your smoke-free periods. Smoking phases are not counted. “In a row” is the time since the end of the last smoking phase.</li>
+                <li><span class="timeline-time">Account</span> Each milestone has an account that goes up to its duration. Smoke-free days pay in, days in a smoking phase take away again, day for day. A milestone is reached when its account is full.</li>
+                <li><span class="timeline-time">Back to zero</span> The short milestones of up to one week, as well as withdrawal, mood and nicotine receptors, start again from zero after every smoking phase. Carbon monoxide and nicotine are back in your blood as soon as you smoke again, and withdrawal also starts over. How fast the receptors multiply again in humans has not been measured.</li>
+                <li><span class="timeline-time">Long term</span> For the risk milestones (heart, stroke, cancer), day for day is an assumption. Counted per day it is rather strict, over months rather lenient.</li>
+                <li><span class="timeline-time">Achievements</span> Health achievements you have earned stay unlocked. The milestone list, the body figure and the lotus show the current state.</li>
+            </ul>
+
+            <div class="source-item">
+                <p class="authors">Murray RP et al.</p>
+                <p><span class="year">1998</span> - <span class="title">Lung Health Study, 5,887 people over 5 years</span></p>
+                <p class="journal">J Clin Epidemiol. Decline in lung function per year: continuously smoke-free −0.33, quit intermittently −0.58, kept smoking −1.18 (FEV1 % predicted)</p>
+                <p><a href="https://doi.org/10.1016/s0895-4356(98)00120-6" target="_blank" rel="noopener">https://doi.org/10.1016/s0895-4356(98)00120-6</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Anthonisen NR et al.</p>
+                <p><span class="year">2002</span> - <span class="title">"Smoking and lung function of Lung Health Study participants after 11 years"</span></p>
+                <p class="journal">Am J Respir Crit Care Med</p>
+                <p><a href="https://doi.org/10.1164/rccm.2112096" target="_blank" rel="noopener">https://doi.org/10.1164/rccm.2112096</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Jeong SM et al.</p>
+                <p><span class="year">2021</span> - <span class="title">Cohort from Korea, 897,975 people</span></p>
+                <p class="journal">Eur Heart J. After taking up smoking again, higher risk of heart attack and stroke than in those who stayed smoke-free</p>
+                <p><a href="https://doi.org/10.1093/eurheartj/ehab578" target="_blank" rel="noopener">https://doi.org/10.1093/eurheartj/ehab578</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Yoo JE et al.</p>
+                <p><span class="year">2022</span> - <span class="title">Cohort from Korea, 893,582 people</span></p>
+                <p class="journal">Cancer. After taking up smoking again, higher lung cancer risk than in those who stayed smoke-free</p>
+                <p><a href="https://doi.org/10.1002/cncr.34172" target="_blank" rel="noopener">https://doi.org/10.1002/cncr.34172</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Hackshaw A et al.</p>
+                <p><span class="year">2018</span> - <span class="title">"Low cigarette consumption and risk of coronary heart disease and stroke"</span></p>
+                <p class="journal">BMJ. Even a few cigarettes a day carry a large part of the heart risk</p>
+                <p><a href="https://doi.org/10.1136/bmj.j5855" target="_blank" rel="noopener">https://doi.org/10.1136/bmj.j5855</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Duncan MS et al.</p>
+                <p><span class="year">2019</span> - <span class="title">"Association of Smoking Cessation With Subsequent Risk of Cardiovascular Disease"</span></p>
+                <p class="journal">JAMA 322:642-650</p>
+                <p><a href="https://doi.org/10.1001/jama.2019.10298" target="_blank" rel="noopener">https://doi.org/10.1001/jama.2019.10298</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Cosgrove KP et al.</p>
+                <p><span class="year">2009</span> - <span class="title">"β2-Nicotinic acetylcholine receptor availability during acute and prolonged abstinence from tobacco smoking"</span></p>
+                <p class="journal">Arch Gen Psychiatry 66:666-676</p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Hughes JR et al.; West R et al.</p>
+                <p><span class="year">2003; 2005</span> - <span class="title">"Measures of abstinence in clinical trials"; "Outcome criteria in smoking cessation trials: proposal for a common standard" (Russell Standard)</span></p>
+                <p class="journal">Nicotine Tob Res 5:13-25; Addiction 100:299-303. They distinguish single cigarettes (“slips”) from a relapse. A smoking phase in the app is a relapse, meaning smoking regularly again.</p>
+            </div>
+        </div>
+
+        <h2>Exercises against cravings</h2>
+
+        <div class="source-category">
+            <h3>🧘 How well the exercises are supported</h3>
+
+            <div class="key-finding">
+                <strong>To be honest:</strong> The best evidence against acute cravings is for short bouts of exercise. For the breathing exercises, urge surfing and muscle relaxation there are only a few small studies, and for box breathing and 4-7-8 breathing none at all on smoking cravings. They can still help you get through the time. Fast-acting nicotine replacement (spray, gum, lozenge) has the strongest effect, ideally after advice from a pharmacist.
+            </div>
+
+            <ul class="timeline-list">
+                <li><span class="timeline-time">Exercise</span> 5–15 min reduce cravings, for up to 30 or 50 min depending on the review (many lab studies)</li>
+                <li><span class="timeline-time">Nicotine spray</span> For half of the users, cravings were cut in half within 3.4 min, with lozenges within 9 to 10 min (1 study, 200 people, run by the manufacturer)</li>
+                <li><span class="timeline-time">Breathing</span> 10 min of yogic breathing reduced cravings for a short time (1 study, 96 people)</li>
+                <li><span class="timeline-time">Urge Surfing</span> Fewer cigarettes, but cravings themselves not lower (1 study, 123 people)</li>
+                <li><span class="timeline-time">Muscle relaxation</span> One pilot study with 32 people</li>
+            </ul>
+
+            <div class="source-item">
+                <p class="authors">Taylor AH, Ussher MH, Faulkner G</p>
+                <p><span class="year">2007</span> - <span class="title">"The acute effects of exercise on cigarette cravings, withdrawal symptoms, affect and smoking behaviour: a systematic review"</span></p>
+                <p class="journal">Addiction 102:534-543</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/17286639/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/17286639/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Haasova M et al.</p>
+                <p><span class="year">2013</span> - <span class="title">"The acute effects of physical activity on cigarette cravings: systematic review and meta-analysis with individual participant data"</span></p>
+                <p class="journal">Addiction 108:26-37</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/22861822/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/22861822/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Singh B et al.</p>
+                <p><span class="year">2026</span> - <span class="title">"Exercise-based interventions for smoking cessation: A systematic review and meta-analysis"</span></p>
+                <p class="journal">J Sport Health Sci 15:101138 (59 studies)</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/41956204/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/41956204/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Hansson A et al.</p>
+                <p><span class="year">2012</span> - <span class="title">"Effects of nicotine mouth spray on urges to smoke, a randomised clinical trial"</span></p>
+                <p class="journal">BMJ Open 2:e001618</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/23015605/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/23015605/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Shahab L, Sarkar BK, West R</p>
+                <p><span class="year">2013</span> - <span class="title">"The acute effects of yogic breathing exercises on craving and withdrawal symptoms in abstaining smokers"</span></p>
+                <p class="journal">Psychopharmacology 225:875-882</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/22993051/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/22993051/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Bowen S, Marlatt A</p>
+                <p><span class="year">2009</span> - <span class="title">"Surfing the urge: brief mindfulness-based intervention for college student smokers"</span></p>
+                <p class="journal">Psychol Addict Behav 23:666-671</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/20025372/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/20025372/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Limsanon T, Kalayasiri R</p>
+                <p><span class="year">2015</span> - <span class="title">"Preliminary effects of progressive muscle relaxation on cigarette craving and withdrawal symptoms"</span></p>
+                <p class="journal">Behav Ther 46:166-176</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/25645166/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/25645166/</a></p>
+            </div>
+        </div>
+
+        <h2>Facts and figures</h2>
+
+        <div class="source-category">
+            <h3>📊 Germany and worldwide</h3>
+
+            <div class="source-item">
+                <p class="authors">Deutsches Krebsforschungszentrum (DKFZ)</p>
+                <p><span class="year">2025</span> - <span class="title">"Tabakatlas Deutschland 2025"</span></p>
+                <p class="journal">131,000 deaths (2023), 88,000 cancer cases per year, 86–87% of lung cancer cases</p>
+                <p><a href="https://www.dkfz.de/fileadmin/user_upload/Aktuelles/Download/Tabakatlas-Deutschland-2025.pdf" target="_blank" rel="noopener">https://www.dkfz.de/fileadmin/user_upload/Aktuelles/Download/Tabakatlas-Deutschland-2025.pdf</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">World Health Organization (WHO)</p>
+                <p><span class="year">2026</span> - <span class="title">"Tobacco – Fact sheet"</span></p>
+                <p class="journal">More than 7 million deaths per year, including over 1.6 million from secondhand smoke</p>
+                <p><a href="https://www.who.int/news-room/fact-sheets/detail/tobacco" target="_blank" rel="noopener">https://www.who.int/news-room/fact-sheets/detail/tobacco</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Centers for Disease Control and Prevention (CDC)</p>
+                <p><span class="title">"Lung Cancer Risk Factors"</span></p>
+                <p class="journal">Lung cancer risk 15 to 30 times higher</p>
+                <p><a href="https://www.cdc.gov/lung-cancer/risk-factors/index.html" target="_blank" rel="noopener">https://www.cdc.gov/lung-cancer/risk-factors/index.html</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Centers for Disease Control and Prevention (CDC)</p>
+                <p><span class="title">"Cigarettes and Cardiovascular Disease"</span></p>
+                <p class="journal">Heart attack and stroke risk 2 to 4 times higher</p>
+                <p><a href="https://www.cdc.gov/tobacco/about/cigarettes-and-cardiovascular-disease.html" target="_blank" rel="noopener">https://www.cdc.gov/tobacco/about/cigarettes-and-cardiovascular-disease.html</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Bundesministerium der Finanzen</p>
+                <p><span class="title">"FAQ zur Änderung des Tabaksteuergesetzes"</span></p>
+                <p class="journal">Average price of a pack of 20 in 2026: €8.05</p>
+                <p><a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/aenderung-des-tabaksteuergesetzes.html" target="_blank" rel="noopener">https://www.bundesfinanzministerium.de/Content/DE/FAQ/aenderung-des-tabaksteuergesetzes.html</a></p>
+            </div>
+        </div>
+        <div class="source-category">
+            <h3>🌱 Environment</h3>
+
+            <div class="key-finding">
+                <strong>Note:</strong> The environmental values are averages across the entire supply chain. “Trees saved” is a calculated figure based on a WHO estimate.
+            </div>
+
+            <div class="source-item">
+                <p class="authors">Zafeiridou M, Hopkinson NS, Voulvoulis N</p>
+                <p><span class="year">2018</span> - <span class="title">"Cigarette Smoking: An Assessment of Tobacco's Global Environmental Footprint Across Its Entire Supply Chain"</span></p>
+                <p class="journal">Environ Sci Technol 52:8087-8094 (3.7 L of water and 14 g CO₂ per cigarette)</p>
+                <p><a href="https://doi.org/10.1021/acs.est.8b01533" target="_blank" rel="noopener">https://doi.org/10.1021/acs.est.8b01533</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">World Health Organization (WHO)</p>
+                <p><span class="year">2022</span> - <span class="title">"Q&A: World No Tobacco Day 2022 – Tobacco: Poisoning our planet"</span></p>
+                <p class="journal">1 tree per about 300 cigarettes</p>
+                <p><a href="https://www.who.int/news-room/questions-and-answers/item/q-a-world-no-tobacco-day-2022" target="_blank" rel="noopener">https://www.who.int/news-room/questions-and-answers/item/q-a-world-no-tobacco-day-2022</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Europäisches Parlament und Rat</p>
+                <p><span class="year">2014</span> - <span class="title">"Directive 2014/40/EU (Tobacco Products), Art. 3"</span></p>
+                <p class="journal">Maximum levels per cigarette: 10 mg tar, 1 mg nicotine. Measured by machine, not the amount actually inhaled.</p>
+                <p><a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32014L0040" target="_blank" rel="noopener">https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32014L0040</a></p>
+            </div>
+        </div>
+
+        <h2>Lotus and motivation</h2>
+
+        <div class="source-category">
+            <h3>🪷 Playful elements</h3>
+
+            <div class="key-finding">
+                <strong>To be honest:</strong> The lotus grows with the milestones you reach. It is a motivational aid, not a medical measurement. Whether such elements help with quitting is an open question: a meta-analysis found signs of a benefit from playful elements, a Cochrane review found no clear effect for quit-smoking apps overall.
+            </div>
+
+            <div class="source-item">
+                <p class="authors">Imran Ho et al.</p>
+                <p><span class="year">2025</span> - <span class="title">"Gamification in smoking cessation interventions: systematic review and meta-analysis"</span></p>
+                <p class="journal">Tob Induc Dis</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/40575736/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/40575736/</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Whittaker R et al.</p>
+                <p><span class="year">2019</span> - <span class="title">"Mobile phone text messaging and app-based interventions for smoking cessation"</span></p>
+                <p class="journal">Cochrane Database Syst Rev, CD006611.pub5</p>
+                <p><a href="https://doi.org/10.1002/14651858.CD006611.pub5" target="_blank" rel="noopener">https://doi.org/10.1002/14651858.CD006611.pub5</a></p>
+            </div>
+            <div class="source-item">
+                <p class="authors">Jackson SE et al.</p>
+                <p><span class="year">2024</span> - <span class="title">"Randomised trial of the Smoke Free app"</span></p>
+                <p class="journal">J Med Internet Res</p>
+                <p><a href="https://pubmed.ncbi.nlm.nih.gov/39546331/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/39546331/</a></p>
+            </div>
+        </div>
+
+        <div class="methodology-box">
+            <h3>⚙️ How the app calculates</h3>
+            <ul>
+                <li><strong>Milestones:</strong> A milestone counts as reached when its typical time range has passed. Within the range it is shown as “in progress”.</li>
+                <li><strong>Money, cigarettes, packs:</strong> Based on what you entered for cigarettes per day, pack price and pack size.</li>
+                <li><strong>Lifetime:</strong> 20 minutes per cigarette not smoked (statistical average).</li>
+                <li><strong>Time saved:</strong> An estimated 5 minutes per cigarette.</li>
+                <li><strong>Tar and nicotine:</strong> Calculated from the EU maximum levels, so an upper limit.</li>
+                <li><strong>Smoking phases:</strong> Not counted in the totals. For the milestones an account rule applies, which is an approximation without direct evidence (see <a href="#raucherphasen">Smoking phases</a>).</li>
+            </ul>
+            <p><strong>Note:</strong> This app is not a medical device. For individual health questions, please see a doctor.</p>
+        </div>
+
+        <h2>More links</h2>
+        <ul>
+            <li><a href="info.html">About ByeByeSmoke</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="../impressum.html">Legal notice (German)</a></li>
+            <li><a href="https://github.com/HamiedNabizada/smoke-free-tracker" target="_blank">GitHub Repository</a></li>
+        </ul>
+
+        <p style="margin-top: 40px; text-align: center; color: #666;">
+            <strong>Last updated: December 2026</strong>
+        </p>
+    </div>
+
+    <script src="../js/back-link.js" defer></script>
+</body>
+</html>

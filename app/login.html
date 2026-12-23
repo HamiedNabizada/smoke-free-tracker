@@ -80,6 +80,30 @@
             margin-bottom: 20px;
             display: none;
         }
+        .reset-password {
+            margin-top: 20px;
+            text-align: center;
+            color: #555;
+            line-height: 1.5;
+        }
+        .reset-password summary {
+            cursor: pointer;
+            color: #5568d3;
+            font-weight: 600;
+        }
+        .reset-password p {
+            margin: 12px 0;
+            font-size: 0.9rem;
+        }
+        .reset-password form {
+            text-align: left;
+        }
+        .reset-password .reset-message {
+            color: #047857;
+        }
+        .reset-password .reset-message.error {
+            color: #c33;
+        }
         .auth-link {
             text-align: center;
             margin-top: 20px;
@@ -113,7 +137,7 @@
 <body>
     <div class="auth-container">
         <div style="text-align: center; margin-bottom: 20px;">
-            <img src="logo_small.png" alt="ByeByeSmoke Logo" style="max-width: 300px; height: auto;">
+            <img src="logo_small.png" alt="ByeByeSmoke Logo" style="width: 300px; max-width: 100%; height: auto;">
         </div>
         <h2 style="text-align: center; color: #333; margin-bottom: 30px;" data-i18n="login.title">Anmelden</h2>
 
@@ -121,17 +145,30 @@
 
         <form id="loginForm">
             <div class="form-group">
-                <label for="username" data-i18n="login.username">Benutzername</label>
-                <input type="text" id="username" name="username" required autofocus>
+                <label for="username" data-i18n="login.usernameOrEmail">Benutzername oder E-Mail-Adresse</label>
+                <input type="text" id="username" name="username" autocomplete="username" autocapitalize="none" required autofocus>
             </div>
 
             <div class="form-group">
                 <label for="password" data-i18n="login.password">Passwort</label>
-                <input type="password" id="password" name="password" required>
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
             </div>
 
             <button type="submit" class="btn-primary" id="loginBtn" data-i18n="login.button">Anmelden</button>
         </form>
+
+        <details class="reset-password">
+            <summary data-i18n="login.reset.title">Passwort vergessen?</summary>
+            <p data-i18n="login.reset.description">Das klappt nur, wenn du in den Einstellungen eine E-Mail-Adresse hinterlegt und bestätigt hast. Dann bekommst du einen Link für ein neues Passwort.</p>
+            <form id="resetForm" novalidate>
+                <div class="form-group">
+                    <label for="resetEmail" data-i18n="settings.accountEmail.address">E-Mail-Adresse</label>
+                    <input type="email" id="resetEmail" autocomplete="email" required>
+                </div>
+                <button type="submit" class="btn-primary" data-i18n="login.reset.send">Link senden</button>
+            </form>
+            <p class="reset-message" id="resetMessage" role="status"></p>
+        </details>
 
         <div class="demo-divider" data-i18n="login.or">oder</div>
 
@@ -145,9 +182,9 @@
         </div>
 
         <div class="auth-footer-links">
-            <a href="info.html">Über ByeByeSmoke</a> •
-            <a href="datenschutz.html">Datenschutz</a> •
-            <a href="impressum.html">Impressum</a>
+            <a href="info.html" data-i18n="footer.about">Über ByeByeSmoke</a> •
+            <a href="datenschutz.html" data-i18n="footer.privacy">Datenschutz</a> •
+            <a href="impressum.html" data-i18n="footer.imprint">Impressum</a>
         </div>
     </div>
 

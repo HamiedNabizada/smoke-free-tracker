@@ -149,6 +149,23 @@ export function t(key, params = {}) {
     return value;
 }
 
+// Static pages that have an English version
+const ENGLISH_PAGES = {
+    'info.html': 'en/info.html',
+    'quellen.html': 'en/sources.html',
+    'datenschutz.html': 'en/privacy.html'
+};
+
+/**
+ * Link to a static page in the current language
+ * @param {string} href - German page, optionally with #anchor
+ */
+export function localizedPage(href) {
+    const [page, anchor] = href.split('#');
+    const target = currentLocale === 'en' && ENGLISH_PAGES[page] || page;
+    return anchor ? `${target}#${anchor}` : target;
+}
+
 /**
  * Translate all elements with data-i18n attributes
  */
@@ -196,6 +213,13 @@ export function translatePage() {
         if (translated !== key) {
             el.setAttribute('title', translated);
         }
+    });
+
+    // Links to static pages
+    document.querySelectorAll('a[href]').forEach(el => {
+        const href = el.getAttribute('href');
+        const target = localizedPage(href);
+        if (target !== href) el.setAttribute('href', target);
     });
 }
 

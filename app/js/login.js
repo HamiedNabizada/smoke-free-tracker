@@ -3,7 +3,7 @@
  */
 
 import { checkRateLimit, recordFailedAttempt, recordSuccessfulAttempt, formatRemainingTime } from './utils/rate-limiter.js';
-import { loginUser, startDemo } from './firebase-auth.js';
+import { loginUser, requestPasswordReset, startDemo } from './firebase-auth.js';
 import { t, isInitialized, initializeI18n } from './i18n/i18n.js';
 
 initializeI18n();
@@ -61,6 +61,27 @@ form.addEventListener('submit', async (e) => {
         loginBtn.disabled = false;
         loginBtn.textContent = tr('login.button', 'Anmelden');
     }
+});
+
+const resetForm = document.getElementById('resetForm');
+const resetMessage = document.getElementById('resetMessage');
+
+resetForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = document.getElementById('resetEmail');
+    const button = resetForm.querySelector('button');
+    const show = (key, isError) => {
+        resetMessage.textContent = t(`login.reset.${key}`);
+        resetMessage.classList.toggle('error', isError);
+    };
+
+    input.value = input.value.trim();
+    if (!input.value || !input.checkValidity()) return show('invalid', true);
+
+    button.disabled = true;
+    const result = await requestPasswordReset(input.value);
+    button.disabled = false;
+    show(result.success ? 'sent' : result.error, !result.success);
 });
 
 // Demo läuft ohne Konto, nur mit Beispieldaten

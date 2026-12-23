@@ -164,7 +164,7 @@ export default {
     // Network status
     network: {
         noConnection: 'Keine Internetverbindung',
-        offlineWarning: 'Offline - Änderungen werden nicht gespeichert',
+        offlineWarning: 'Offline - Eingaben werden übertragen, sobald du wieder verbunden bist',
         backOnline: 'Wieder online',
         connectionProblem: 'Verbindungsproblem'
     },
@@ -173,6 +173,7 @@ export default {
     login: {
         title: 'Anmelden',
         username: 'Benutzername',
+        usernameOrEmail: 'Benutzername oder E-Mail-Adresse',
         password: 'Passwort',
         noAccount: 'Noch kein Account?',
         registerLink: 'Jetzt registrieren',
@@ -183,12 +184,22 @@ export default {
         tooManyFailed: 'Zu viele fehlgeschlagene Versuche. Bitte warte {time}.',
         attemptsRemaining: '{count} Versuche übrig',
         tryDemo: 'Erst mal ausprobieren',
+        reset: {
+            title: 'Passwort vergessen?',
+            description: 'Das klappt nur, wenn du in den Einstellungen eine E-Mail-Adresse hinterlegt und bestätigt hast. Dann bekommst du einen Link für ein neues Passwort.',
+            send: 'Link senden',
+            sent: 'Wenn zu dieser Adresse ein Konto gehört, ist der Link unterwegs. Schau auch im Spam-Ordner nach.',
+            invalid: 'Bitte gib eine gültige E-Mail-Adresse ein.',
+            tooManyRequests: 'Zu viele Versuche. Bitte warte ein paar Minuten.',
+            offline: 'Keine Internetverbindung.',
+            failed: 'Der Link konnte nicht gesendet werden. Bitte versuche es später noch einmal.'
+        }
     },
 
     // Register
     register: {
         title: 'Registrierung',
-        usernameHint: '3-50 Zeichen, keine E-Mail erforderlich',
+        usernameHint: '3-50 Zeichen. Eine E-Mail-Adresse brauchst du nicht, kannst sie aber später in den Einstellungen hinterlegen.',
         passwordHint: 'Mindestens 6 Zeichen',
         quitDate: 'Rauchstopp-Datum und Uhrzeit',
         quitDateHint: 'Du planst erst? Dann wähle einen Tag in der Zukunft.',
@@ -904,6 +915,21 @@ export default {
             offline: 'Keine Internetverbindung.',
             failed: 'Das Passwort konnte nicht geändert werden. Bitte versuche es später noch einmal.'
         },
+        accountEmail: {
+            title: 'E-Mail-Adresse hinterlegen',
+            description: 'Freiwillig: Damit kannst du dein Passwort zurücksetzen, wenn du es vergisst. Nach der Bestätigung meldest du dich mit dieser Adresse an, nicht mehr mit deinem Benutzernamen.',
+            none: 'Im Moment ist keine Adresse hinterlegt.',
+            current: 'Hinterlegt: {email}',
+            address: 'E-Mail-Adresse',
+            save: 'Bestätigungslink senden',
+            sent: 'Wir haben dir einen Link geschickt. Erst wenn du ihn öffnest, gilt die neue Adresse. Danach meldest du dich mit ihr neu an. Schau auch im Spam-Ordner nach.',
+            invalid: 'Bitte gib eine gültige E-Mail-Adresse ein.',
+            inUse: 'Diese Adresse kann nicht verwendet werden.',
+            wrongPassword: 'Das aktuelle Passwort ist falsch.',
+            tooManyRequests: 'Zu viele Versuche. Bitte warte ein paar Minuten.',
+            offline: 'Keine Internetverbindung.',
+            failed: 'Der Link konnte nicht gesendet werden. Bitte versuche es später noch einmal.'
+        },
         // Data section (HTML data-i18n keys)
         data: {
             title: '📊 Meine Daten bearbeiten',
@@ -1277,7 +1303,8 @@ export default {
         usernameTaken: 'Benutzername bereits vergeben',
         passwordWeak: 'Passwort zu schwach (mindestens 6 Zeichen)',
         loginFailed: 'Login fehlgeschlagen',
-        invalidCredentials: 'Ungültiger Benutzername oder Passwort',
+        invalidCredentials: 'Benutzername, E-Mail-Adresse oder Passwort ist falsch.',
+        useEmailHint: 'Falls du eine E-Mail-Adresse hinterlegt hast, melde dich mit ihr an.',
         invalidUsername: 'Ungültiger Benutzername',
         logoutFailed: 'Logout fehlgeschlagen',
         userDataNotFound: 'Benutzerdaten nicht gefunden',

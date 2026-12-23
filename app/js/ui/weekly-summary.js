@@ -21,9 +21,16 @@ const STORAGE_KEY = 'weekly_summary_last_shown';
  * Initialize weekly summary check
  */
 export function initializeWeeklySummary() {
-    if (shouldShowSummary()) {
+    if (hasFullWeek(calculateStats()) && shouldShowSummary()) {
         showWeeklySummary();
     }
+}
+
+/**
+ * Without seven smoke-free days in a row there is no week to look back on
+ */
+export function hasFullWeek(stats) {
+    return stats.continuousDays >= 7;
 }
 
 /**

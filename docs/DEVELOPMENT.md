@@ -66,7 +66,6 @@ Alle JavaScript-Dateien nutzen `import`/`export`. Die App funktioniert nur über
 │   │   ├── utils/
 │   │   │   ├── calculations.js      # Stats & Gesundheitsberechnungen
 │   │   │   ├── rate-limiter.js      # Login Rate Limiting
-│   │   │   ├── offline-queue.js     # Offline Sync Queue
 │   │   │   └── performance.js       # Core Web Vitals
 │   │   └── ui/                       # UI Module (21 Dateien)
 │   │       ├── dashboard.js
