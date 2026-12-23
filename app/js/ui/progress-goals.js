@@ -70,18 +70,19 @@ async function loadGoals() {
 /**
  * Save goals to Firestore (with rate limiting)
  */
+// Gibt true zurück, wenn gespeichert wurde
 async function saveGoals() {
     const user = auth.currentUser;
-    if (!user) return;
+    if (!user) return false;
 
     // Block write in demo mode
     if (blockDemoWrite(tr('progressGoals.saveGoals', 'Ziele speichern'))) {
-        return;
+        return false;
     }
 
     // Check write limit
     if (!checkWriteLimit('goals')) {
-        return;
+        return false;
     }
 
     try {
@@ -94,8 +95,11 @@ async function saveGoals() {
         incrementWriteCount('goals');
 
         console.log('[ProgressGoals] Goals saved:', currentGoals);
+        return true;
     } catch (error) {
         console.error('[ProgressGoals] Error saving goals:', error);
+        alert(tr('settings.saveError', 'Fehler beim Speichern der Daten: {message}', { message: error.message }));
+        return false;
     }
 }
 
@@ -198,9 +202,13 @@ function editGoal(goalType, title, unit) {
             return;
         }
 
-        // Update goal
+        // Update goal (bei Fehlschlag alten Wert behalten, Dialog bleibt offen)
+        const previousValue = currentGoals[goalType];
         currentGoals[goalType] = newValue;
-        await saveGoals();
+        if (!(await saveGoals())) {
+            currentGoals[goalType] = previousValue;
+            return;
+        }
         updateGoalDisplays();
 
         // Trigger dashboard update to refresh visualizations

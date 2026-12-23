@@ -68,6 +68,13 @@
         <main id="dashboard" class="dashboard" aria-live="polite">
             <!-- Tab Panel: Übersicht -->
             <div class="tab-panel active" data-panel="overview" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+                <!-- Offene Raucherphase -->
+                <div class="card smoking-phase-card phase-hidden" id="smokingPhaseCard">
+                    <p class="smoking-phase-card-text" id="smokingPhaseText"></p>
+                    <p class="smoking-phase-card-progress" id="smokingPhaseProgress"></p>
+                    <button type="button" class="smoking-phase-end-btn" id="endSmokingPhaseBtn" data-i18n="smokingPhases.card.end">Ich bin wieder rauchfrei</button>
+                </div>
+
                 <!-- Daily Motivation -->
                 <div class="card motivation-card">
                     <div class="motivation-icon">💪</div>
@@ -93,7 +100,7 @@
 
                 <!-- Health Avatar -->
                 <div class="card health-avatar-card">
-                    <h2 data-i18n="dashboard.healthAvatar.title">🫁 Was sich in deinem Körper tut</h2>
+                    <h2 id="healthAvatarTitle" data-i18n="dashboard.healthAvatar.title">🫁 Was sich in deinem Körper tut</h2>
                     <p class="health-avatar-subtitle" data-i18n="dashboard.healthAvatar.subtitle">Welche belegten Veränderungen schon eingetreten sind</p>
 
                     <div class="health-avatar-container">
@@ -270,7 +277,8 @@
                     <div class="stat-icon">📅</div>
                     <div class="stat-value" id="daysSmokeFree">0</div>
                     <div class="stat-label" data-i18n="dashboard.stats.daysSmokeFree">Zeit rauchfrei</div>
-                    <div class="stat-info" data-i18n="dashboard.stats.daysSmokeFreeInfo">Seit deinem Rauchstopp</div>
+                    <div class="stat-info" id="daysSmokeFreeInfo" data-i18n="dashboard.stats.daysSmokeFreeInfo">Seit deinem Rauchstopp</div>
+                    <div class="stat-info stat-continuous phase-hidden" id="daysContinuous"></div>
                 </div>
                 <div class="stat-card success">
                     <div class="stat-icon">💰</div>
@@ -874,6 +882,33 @@
 
                     <button type="submit" class="save-settings-btn" data-i18n="settings.data.save">Speichern</button>
                 </form>
+            </div>
+
+            <div class="settings-section smoking-phases-section">
+                <h3 data-i18n="smokingPhases.settings.title">Raucherphasen</h3>
+                <p class="settings-description" data-i18n="smokingPhases.settings.description">Hast du zwischendurch wieder geraucht? Trag die Zeit hier ein, dein bisheriger Fortschritt bleibt erhalten.</p>
+                <ul class="smoking-phases-list" id="smokingPhasesList"></ul>
+                <button type="button" class="smoking-phase-add-btn" id="addSmokingPhaseBtn" data-i18n="smokingPhases.settings.add">+ Phase nachtragen</button>
+                <form class="smoking-phase-form phase-hidden" id="smokingPhaseForm" novalidate>
+                    <div class="form-group">
+                        <label for="smokingPhaseStart" data-i18n="smokingPhases.settings.from">Von</label>
+                        <input type="datetime-local" id="smokingPhaseStart" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="smokingPhaseEnd" data-i18n="smokingPhases.settings.to">Bis</label>
+                        <input type="datetime-local" id="smokingPhaseEnd">
+                    </div>
+                    <label class="smoking-phase-open-option">
+                        <input type="checkbox" id="smokingPhaseOpen">
+                        <span data-i18n="smokingPhases.settings.stillSmoking">Ich rauche noch</span>
+                    </label>
+                    <p class="smoking-phase-error phase-hidden" id="smokingPhaseError" role="alert"></p>
+                    <div class="smoking-phase-form-actions">
+                        <button type="button" class="smoking-phase-cancel-btn" id="cancelSmokingPhaseBtn" data-i18n="smokingPhases.settings.cancel">Abbrechen</button>
+                        <button type="submit" class="save-settings-btn" data-i18n="smokingPhases.settings.save">Phase speichern</button>
+                    </div>
+                </form>
+                <p class="smoking-phases-note"><a href="quellen.html#raucherphasen" data-i18n="smokingPhases.settings.howCalculated">Wie Raucherphasen gerechnet werden</a></p>
             </div>
 
             <div class="settings-section">

@@ -33,7 +33,8 @@ export function updateAchievements(stats) {
                 unlocked = stats.lifeGained.totalHours >= achievement.threshold;
                 break;
             case 'healthMilestones':
-                unlocked = stats.milestonesReached >= achievement.threshold;
+                // Bestwert: einmal erreichte Erfolge verschwinden nach einer Raucherphase nicht
+                unlocked = (stats.milestonesReachedBest ?? stats.milestonesReached) >= achievement.threshold;
                 break;
             case 'water':
                 unlocked = stats.waterSaved >= achievement.threshold;

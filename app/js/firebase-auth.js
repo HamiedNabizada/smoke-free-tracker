@@ -425,7 +425,9 @@ async function getUserData(forceRefresh = false) {
 }
 
 // Update user data in Firestore (with rate limiting)
-async function updateUserData(updates) {
+// options.countsTowardLimit = false: z. B. Beenden einer offenen Raucherphase, darf am Tageslimit nicht scheitern
+async function updateUserData(updates, options = {}) {
+  const countsTowardLimit = options.countsTowardLimit !== false;
   try {
     const user = auth.currentUser;
     if (!user) {
@@ -438,14 +440,14 @@ async function updateUserData(updates) {
     }
 
     // Check write limit
-    if (!checkWriteLimit('settings')) {
+    if (countsTowardLimit && !checkWriteLimit('settings')) {
       return { success: false };
     }
 
     await updateDoc(doc(db, 'users', user.uid), updates);
 
     // Track write
-    incrementWriteCount('settings');
+    if (countsTowardLimit) incrementWriteCount('settings');
 
     // Invalidate cache after update
     invalidateCache('user_data_' + user.uid);

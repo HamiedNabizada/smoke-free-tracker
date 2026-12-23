@@ -1,6 +1,7 @@
 // What's Happening NOW - Shows current regeneration phase
 import { healthMilestones } from '../data/milestones.js';
 import { t, isInitialized } from '../i18n/i18n.js';
+import { getMilestoneAccounts } from '../utils/smoking-phases.js';
 
 // Get milestone text with i18n fallback
 function getMilestoneText(milestone, field) {
@@ -17,12 +18,19 @@ export function updateHappeningNow(stats) {
     const container = document.getElementById('happeningNowContent');
     if (!container) return;
 
-    const totalDays = stats.totalDays;
+    // Während einer offenen Raucherphase ausgeblendet (Konten sinken, keine Vorausschau)
+    const { accounts, openPhase } = getMilestoneAccounts(stats);
+    const card = container.closest('.card');
+    if (card) card.classList.toggle('phase-hidden', Boolean(openPhase));
+    if (openPhase) return;
+
+    // Konto je Meilenstein (ohne Raucherphasen = min(m.days, totalDays))
+    const acc = m => accounts[m.id];
 
     // Läuft gerade: Zeitspanne hat begonnen, ist aber noch nicht vorbei
-    const running = healthMilestones.find(m => totalDays >= (m.from ?? m.days) && totalDays < m.days);
-    const reached = healthMilestones.filter(m => totalDays >= m.days);
-    const next = healthMilestones.find(m => totalDays < m.days) || null;
+    const running = healthMilestones.find(m => acc(m) >= (m.from ?? m.days) && acc(m) < m.days);
+    const reached = healthMilestones.filter(m => acc(m) >= m.days);
+    const next = healthMilestones.find(m => acc(m) < m.days) || null;
 
     const current = running || reached[reached.length - 1] || healthMilestones[0];
     const isRunning = Boolean(running);
@@ -38,16 +46,16 @@ export function updateHappeningNow(stats) {
 
     if (isRunning) {
         const start = current.from ?? 0;
-        const progress = ((totalDays - start) / (current.days - start)) * 100;
+        const progress = ((acc(current) - start) / (current.days - start)) * 100;
         bar.style.width = Math.max(0, Math.min(progress, 100)) + '%';
-        nextEl.textContent = t('happeningNow.typicallyDone', { time: formatTimeRemaining(current.days - totalDays) });
+        nextEl.textContent = t('happeningNow.typicallyDone', { time: formatTimeRemaining(current.days - acc(current)) });
     } else if (next) {
         const start = current === next ? 0 : current.days;
-        const progress = ((totalDays - start) / (next.days - start)) * 100;
+        const progress = ((acc(next) - start) / (next.days - start)) * 100;
         bar.style.width = Math.max(0, Math.min(progress, 100)) + '%';
         nextEl.textContent = t('happeningNow.nextPhase', {
             title: getMilestoneText(next, 'title'),
-            time: formatTimeRemaining(next.days - totalDays)
+            time: formatTimeRemaining(next.days - acc(next))
         });
     } else {
         bar.style.width = '100%';

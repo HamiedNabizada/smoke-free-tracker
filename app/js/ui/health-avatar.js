@@ -1,6 +1,7 @@
 import { t } from '../i18n/i18n.js';
 
 import { healthMilestones } from '../data/milestones.js';
+import { getMilestoneAccounts, accountsForDays } from '../utils/smoking-phases.js';
 
 // Organ-Bereich im Avatar -> Meilenstein-Bereich in data/milestones.js
 const AREAS = {
@@ -22,24 +23,34 @@ function milestoneText(milestone, field) {
 /**
  * Zählt je Körperbereich, wie viele belegte Veränderungen schon eingetreten sind.
  * Keine Prozentwerte: Für "x % erholt" gibt es keine Messgröße.
+ * @param {number|Object<string, number>} accounts Meilenstein-Konten (id -> Tage) oder rauchfreie Tage ohne Phasen
  */
-export function getAreaStatus(days, area) {
+export function getAreaStatus(accounts, area) {
+    const acc = typeof accounts === 'number' ? accountsForDays(accounts).accounts : accounts;
     const items = healthMilestones.filter(m => m.area === area);
-    const reachedItems = items.filter(m => days >= m.days);
+    const reachedItems = items.filter(m => acc[m.id] >= m.days);
     return {
         reached: reachedItems.length,
         total: items.length,
         latest: reachedItems.length > 0 ? reachedItems[reachedItems.length - 1] : null,
-        next: items.find(m => days < m.days) || null
+        next: items.find(m => acc[m.id] < m.days) || null
     };
 }
 
 export function updateHealthAvatar(stats) {
     if (!stats || stats.totalDays === undefined) return;
 
+    const { accounts, openPhase } = getMilestoneAccounts(stats);
+
+    // Während einer offenen Raucherphase neutrale Überschrift
+    const titleEl = document.getElementById('healthAvatarTitle');
+    if (titleEl && openPhase) {
+        titleEl.textContent = t('dashboard.healthAvatar.titleDuringPhase');
+    }
+
     const ratios = {};
     for (const [organ, area] of Object.entries(AREAS)) {
-        const status = getAreaStatus(stats.totalDays, area);
+        const status = getAreaStatus(accounts, area);
         currentAreaStatus[organ] = status;
         ratios[organ] = status.total > 0 ? status.reached / status.total : 0;
 

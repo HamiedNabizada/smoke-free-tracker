@@ -11,12 +11,16 @@ import { updateHappeningNow } from './happening-now.js';
 import { checkMilestoneNotifications } from './notifications.js';
 import { t } from '../i18n/i18n.js';
 import { formatNumber } from '../i18n/formatters.js';
+import { getMilestoneAccounts } from '../utils/smoking-phases.js';
 
 export function updateDashboard() {
     const stats = calculateStats();
 
     // Update daily motivation
     document.getElementById('dailyMotivation').textContent = getDailyMotivation();
+
+    // Hinweis-Karte während einer offenen Raucherphase
+    updateSmokingPhaseCard(stats);
 
     // Update health avatar
     updateHealthAvatar(stats);
@@ -37,6 +41,7 @@ export function updateDashboard() {
     }
 
     document.getElementById('daysSmokeFree').textContent = timeDisplay;
+    updateContinuousInfo(stats);
     document.getElementById('moneySaved').textContent = stats.money.toFixed(2) + ' €';
     document.getElementById('cigarettesNotSmoked').textContent = stats.cigarettes;
 
@@ -101,10 +106,10 @@ export function updateDashboard() {
     updateComparisonStats(stats);
 
     // Update health milestones
-    updateHealthMilestones(stats.totalDays);
+    updateHealthMilestones(stats);
 
     // Check for milestone notifications
-    const currentMilestone = findCurrentMilestone(stats.totalDays);
+    const currentMilestone = findCurrentMilestone(getMilestoneAccounts(stats).accounts);
     if (currentMilestone) {
         checkMilestoneNotifications(currentMilestone);
     }
@@ -128,14 +133,60 @@ export function updateDashboard() {
     }
 }
 
+function formatDayCount(count) {
+    return count === 1 ? `1 ${t('time.day')}` : t('time.days', { count });
+}
+
+// Hinweis-Karte oben in der Übersicht, solange eine Raucherphase offen ist
+export function updateSmokingPhaseCard(stats) {
+    const card = document.getElementById('smokingPhaseCard');
+    if (!card) return;
+
+    const phase = stats.openSmokingPhase;
+    card.classList.toggle('phase-hidden', !phase);
+    if (!phase) return;
+
+    const smokingDays = Math.floor(phase.days);
+    let sinceText;
+    if (smokingDays < 1) sinceText = t('smokingPhases.card.sinceToday');
+    else if (smokingDays === 1) sinceText = t('smokingPhases.card.sinceOneDay');
+    else sinceText = t('smokingPhases.card.sinceDays', { count: smokingDays });
+
+    document.getElementById('smokingPhaseText').textContent = sinceText;
+    document.getElementById('smokingPhaseProgress').textContent =
+        t('smokingPhases.card.progressKept', { time: formatDayCount(Math.max(0, Math.floor(stats.totalDays))) });
+}
+
+// "am Stück" nur, wenn es Raucherphasen gibt (und keine gerade offen ist)
+function updateContinuousInfo(stats) {
+    const el = document.getElementById('daysContinuous');
+    const info = document.getElementById('daysSmokeFreeInfo');
+    const show = Boolean(stats.hasSmokingPhases) && !stats.openSmokingPhase;
+    if (el) {
+        el.classList.toggle('phase-hidden', !show);
+        if (show) {
+            el.textContent = t('smokingPhases.continuous', { time: formatDayCount(Math.floor(stats.continuousDays)) });
+        }
+    }
+    if (info && stats.hasSmokingPhases) {
+        info.textContent = t('smokingPhases.netInfo');
+    }
+}
+
 export function updateNextMilestoneProgress(stats) {
     const container = document.getElementById('nextMilestoneProgress');
     if (!container) return;
 
-    // Find next unachieved milestone
+    // Während einer offenen Raucherphase ausgeblendet
+    const { accounts, openPhase } = getMilestoneAccounts(stats);
+    const card = container.closest('.card');
+    if (card) card.classList.toggle('phase-hidden', Boolean(openPhase));
+    if (openPhase) return;
+
+    // Erster Meilenstein, dessen Konto noch nicht voll ist
     let nextMilestone = null;
     for (const milestone of healthMilestones) {
-        if (stats.totalDays < milestone.days) {
+        if (accounts[milestone.id] < milestone.days) {
             nextMilestone = milestone;
             break;
         }
@@ -156,8 +207,9 @@ export function updateNextMilestoneProgress(stats) {
     }
 
     // Calculate progress to next milestone
-    const progress = (stats.totalDays / nextMilestone.days) * 100;
-    const daysRemaining = nextMilestone.days - stats.totalDays;
+    const account = accounts[nextMilestone.id];
+    const progress = (account / nextMilestone.days) * 100;
+    const daysRemaining = nextMilestone.days - account;
 
     let timeRemaining;
     if (daysRemaining < 1) {
@@ -165,16 +217,16 @@ export function updateNextMilestoneProgress(stats) {
         timeRemaining = t('time.hoursShort', { count: hoursRemaining });
     } else if (daysRemaining < 7) {
         const days = Math.ceil(daysRemaining);
-        timeRemaining = days === 1 ? t('time.day') : t('time.days', { count: days });
+        timeRemaining = days === 1 ? `1 ${t('time.day')}` : t('time.days', { count: days });
     } else if (daysRemaining < 30) {
         const weeks = Math.ceil(daysRemaining / 7);
-        timeRemaining = weeks === 1 ? t('time.week') : t('time.weeks', { count: weeks });
+        timeRemaining = weeks === 1 ? `1 ${t('time.week')}` : t('time.weeks', { count: weeks });
     } else if (daysRemaining < 365) {
         const months = Math.ceil(daysRemaining / 30);
-        timeRemaining = months === 1 ? t('time.month') : t('time.months', { count: months });
+        timeRemaining = months === 1 ? `1 ${t('time.month')}` : t('time.months', { count: months });
     } else {
         const years = Math.floor(daysRemaining / 365);
-        timeRemaining = years === 1 ? t('time.year') : t('time.years', { count: years });
+        timeRemaining = years === 1 ? `1 ${t('time.year')}` : t('time.years', { count: years });
     }
 
     // Get milestone text from translations (using ID)
@@ -201,15 +253,22 @@ export function updateNextMilestoneProgress(stats) {
     `;
 }
 
-// Rückfall-Wissen passend zur Phase (Hughes 2004, Hughes 2007, García-Rodríguez 2013)
+// Rückfall-Wissen passend zur Phase (Hughes 2004, Hughes 2007, García-Rodríguez 2013).
+// Das Rückfallrisiko hängt an der aktuellen Abstinenzdauer: Tage am Stück.
 export function updateComparisonStats(stats) {
     const container = document.getElementById('comparisonStats');
     if (!container) return;
 
+    const card = container.closest('.card');
+    if (card) card.classList.toggle('phase-hidden', Boolean(stats.openSmokingPhase));
+    if (stats.openSmokingPhase) return;
+
+    const days = stats.continuousDays !== undefined ? Math.floor(stats.continuousDays) : stats.days;
+
     let phase;
-    if (stats.days < 7) phase = 'week1';
-    else if (stats.days < 30) phase = 'month1';
-    else if (stats.days < 365) phase = 'year1';
+    if (days < 7) phase = 'week1';
+    else if (days < 30) phase = 'month1';
+    else if (days < 365) phase = 'year1';
     else phase = 'longTerm';
 
     container.innerHTML = `
@@ -221,12 +280,12 @@ export function updateComparisonStats(stats) {
 }
 
 /**
- * Find the most recent achieved milestone
+ * Letzter erreichter Meilenstein am Anfang der Liste (Konto voll)
  */
-function findCurrentMilestone(daysPassed) {
+function findCurrentMilestone(accounts) {
     let currentMilestone = null;
     for (let i = 0; i < healthMilestones.length; i++) {
-        if (daysPassed >= healthMilestones[i].days) {
+        if (accounts[healthMilestones[i].id] >= healthMilestones[i].days) {
             currentMilestone = {
                 ...healthMilestones[i],
                 index: i

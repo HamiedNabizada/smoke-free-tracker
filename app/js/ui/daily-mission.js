@@ -6,6 +6,7 @@
 import { getTodaysMission, isMissionCompleted, completeMission, getMissionsCompletedTotal } from '../data/missions.js';
 import { t, isInitialized } from '../i18n/i18n.js';
 import { userData } from '../config.js';
+import { computeTimeline } from '../utils/smoking-phases.js';
 
 // Helper for translation with fallback
 function tr(key, fallback, params = {}) {
@@ -17,15 +18,13 @@ function tr(key, fallback, params = {}) {
 }
 
 /**
- * Calculate days since quit date
+ * Missionstag = Tage am Stück (seit Ende der letzten Raucherphase, während einer offenen Phase 0)
  */
 function getDaysSinceQuit() {
     if (!userData || !userData.quitDate) return 0;
 
-    const quitDate = new Date(userData.quitDate);
-    const now = new Date();
-    const diffMs = now - quitDate;
-    return diffMs / (1000 * 60 * 60 * 24);
+    const { continuousMs } = computeTimeline(userData.quitDate, userData.smokingPhases, new Date(), []);
+    return continuousMs / (1000 * 60 * 60 * 24);
 }
 
 /**

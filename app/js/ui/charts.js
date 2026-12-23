@@ -1,5 +1,6 @@
 import { userData, chart, setChart } from '../config.js';
 import { t, isInitialized, getLocale } from '../i18n/i18n.js';
+import { netSmokeFreeMsAt } from '../utils/smoking-phases.js';
 
 // Helper for translation with fallback
 function tr(key, fallback, params = {}) {
@@ -20,8 +21,9 @@ export function updateChart(stats) {
     const moneyData = [];
     const cigaretteData = [];
 
-    const daysToShow = Math.min(stats.days + 1, 30);
     const quitDate = new Date(userData.quitDate);
+    const calendarDays = Math.floor((Date.now() - quitDate) / (1000 * 60 * 60 * 24));
+    const daysToShow = Math.min(calendarDays + 1, 30);
 
     for (let i = daysToShow - 1; i >= 0; i--) {
         const date = new Date();
@@ -29,7 +31,8 @@ export function updateChart(stats) {
 
         if (date < quitDate) continue;
 
-        const daysDiff = Math.floor((date - quitDate) / (1000 * 60 * 60 * 24));
+        // Netto-Tage: Raucherphasen zählen nicht mit (Linie bleibt flach)
+        const daysDiff = Math.floor(netSmokeFreeMsAt(userData.quitDate, userData.smokingPhases, date.getTime()) / (1000 * 60 * 60 * 24));
         const cigarettes = daysDiff * userData.cigarettesPerDay;
         const pricePerCigarette = userData.pricePerPack / userData.cigarettesPerPack;
         const money = cigarettes * pricePerCigarette;
