@@ -87,12 +87,6 @@
     margin-bottom: 1.5rem;
 }
 
-#cravingChart {
-    height: 300px;
-    min-height: 300px;
-    margin-bottom: 1.5rem;
-}
-
 .craving-summary {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

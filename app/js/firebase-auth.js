@@ -909,16 +909,6 @@ async function getCravingHeatmapData() {
         heatmap[dayOfWeek][hourNum] += hours[hour];
         totalCravings += hours[hour];
       });
-
-      // For old data without hours, distribute the count across typical waking hours
-      if (!data.hours && data.count) {
-        const typicalHours = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
-        const countPerHour = Math.ceil(data.count / typicalHours.length);
-        typicalHours.forEach(h => {
-          heatmap[dayOfWeek][h] += countPerHour;
-        });
-        totalCravings += data.count;
-      }
     });
 
     const result = { heatmap, totalCravings };
@@ -947,25 +937,16 @@ function createEmptyHeatmap() {
 function generateDemoHeatmapData() {
   const heatmap = createEmptyHeatmap();
   let totalCravings = 0;
+  const typicalHours = [8, 13, 18, 20, 12, 21, 10]; // morning, after meals, evening
 
-  // Simulate realistic craving patterns:
-  // - More cravings in the morning (after waking), after meals, and evening
-  // - Fewer on weekends
-  const patterns = {
-    weekday: { 7: 2, 8: 3, 9: 2, 12: 3, 13: 2, 17: 2, 18: 3, 19: 2, 20: 2, 21: 1 },
-    weekend: { 9: 1, 10: 2, 12: 2, 14: 1, 18: 2, 20: 2, 21: 1 }
-  };
-
-  for (let day = 0; day < 7; day++) {
-    const isWeekend = day === 0 || day === 6;
-    const pattern = isWeekend ? patterns.weekend : patterns.weekday;
-
-    Object.keys(pattern).forEach(hour => {
-      const count = pattern[hour];
-      heatmap[day][parseInt(hour)] = count;
-      totalCravings += count;
-    });
-  }
+  // Same events as in the charts, so that the totals match
+  getDemoCravingEvents().forEach(({ date, count }) => {
+    const day = parseDateKey(date).getDay();
+    for (let i = 0; i < count; i++) {
+      heatmap[day][typicalHours[i % typicalHours.length]]++;
+    }
+    totalCravings += count;
+  });
 
   return { heatmap, totalCravings };
 }

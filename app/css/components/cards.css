@@ -202,6 +202,31 @@
 }
 
 /* Craving Tips */
+/* Good to know (help tab) */
+.good-to-know-card details {
+    border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.good-to-know-card summary {
+    padding: 14px 0;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.good-to-know-card details p {
+    margin: 0 0 16px;
+    line-height: 1.6;
+}
+
+.good-to-know-sources {
+    margin-top: 16px;
+    font-size: 0.9rem;
+}
+
+.good-to-know-sources a {
+    color: #4c51bf;
+}
+
 .craving-tips-card {
     background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
 }
@@ -260,7 +285,7 @@
 }
 
 /* Chart - fixed height to prevent CLS */
-#progressChart {
+.chart-box {
+    position: relative;
     height: 300px;
-    min-height: 300px;
 }

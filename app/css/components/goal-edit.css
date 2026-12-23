@@ -76,7 +76,7 @@
     color: #e2e8f0;
 }
 
-.goal-input-group {
+.goal-edit-form .goal-input-group {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -87,16 +87,16 @@
     transition: border-color 0.3s;
 }
 
-.dark-mode .goal-input-group {
+.dark-mode .goal-edit-form .goal-input-group {
     background: rgba(255, 255, 255, 0.05);
     border-color: rgba(255, 255, 255, 0.2);
 }
 
-.goal-input-group:focus-within {
+.goal-edit-form .goal-input-group:focus-within {
     border-color: #667eea;
 }
 
-.goal-input-group input {
+.goal-edit-form .goal-input-group input {
     flex: 1;
     border: none;
     background: transparent;
@@ -107,7 +107,7 @@
     outline: none;
 }
 
-.dark-mode .goal-input-group input {
+.dark-mode .goal-edit-form .goal-input-group input {
     color: white;
 }
 
@@ -222,7 +222,7 @@
         margin-bottom: 20px;
     }
 
-    .goal-input-group input {
+    .goal-edit-form .goal-input-group input {
         font-size: 1.1rem;
     }
 

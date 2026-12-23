@@ -88,10 +88,14 @@
         font-size: 0.85rem;
     }
 
+    /* Own line below the text, otherwise long times squeeze the description */
     .milestone-time {
+        order: 1;
+        flex-basis: 100%;
         font-size: 0.8rem;
         margin-left: 0;
-        margin-top: 5px;
+        margin-top: 8px;
+        padding-left: 0;
     }
 
     .milestone-expand-icon {
@@ -155,8 +159,8 @@
         font-size: 0.7rem;
     }
 
-    #progressChart {
-        max-height: 250px;
+    .chart-box {
+        height: 240px;
     }
 
     .timeline-icon {

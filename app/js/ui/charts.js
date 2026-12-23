@@ -1,5 +1,6 @@
 import { userData, chart, setChart } from '../config.js';
 import { t, isInitialized, getLocale } from '../i18n/i18n.js';
+import { formatCurrency, formatDecimal } from '../i18n/formatters.js';
 import { netSmokeFreeMsAt } from '../utils/smoking-phases.js';
 
 // Helper for translation with fallback
@@ -9,6 +10,22 @@ function tr(key, fallback, params = {}) {
         if (translated !== key) return translated;
     }
     return fallback.replace(/\{(\w+)\}/g, (match, p) => params[p] !== undefined ? params[p] : match);
+}
+
+// Text and grid colors for the current theme, redraws charts that already exist
+export function applyChartColors() {
+    if (typeof Chart === 'undefined') return;
+    const dark = document.body.classList.contains('dark-mode');
+    Chart.defaults.color = dark ? '#cbd5e0' : '#555';
+    Chart.defaults.borderColor = dark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.08)';
+    Object.values(Chart.instances).forEach((instance) => {
+        // Chart.js copies the axis colors when a chart is created
+        Object.values(instance.config.options.scales).forEach((scale) => {
+            scale.ticks.color = Chart.defaults.color;
+            scale.grid.color = Chart.defaults.borderColor;
+        });
+        instance.update('none');
+    });
 }
 
 export function updateChart(stats) {
@@ -39,7 +56,7 @@ export function updateChart(stats) {
 
         const locale = isInitialized() ? getLocale() : 'de';
         labels.push(date.toLocaleDateString(locale === 'en' ? 'en-US' : 'de-DE', { day: '2-digit', month: '2-digit' }));
-        moneyData.push(money.toFixed(2));
+        moneyData.push(money);
         cigaretteData.push(Math.floor(cigarettes));
     }
 
@@ -47,6 +64,12 @@ export function updateChart(stats) {
         chart.destroy();
     }
 
+    const small = window.innerWidth < 768;
+    const fontSize = small ? 11 : 12;
+
+    // One line only: cigarettes grow in step with the money, a second line would
+    // lie exactly on top of it. The tooltip shows both.
+    applyChartColors();
     const newChart = new Chart(ctx, {
         type: 'line',
         data: {
@@ -56,100 +79,44 @@ export function updateChart(stats) {
                     label: tr('charts.moneySaved', 'Geld gespart (€)'),
                     data: moneyData,
                     borderColor: '#11998e',
-                    backgroundColor: 'rgba(17, 153, 142, 0.1)',
-                    tension: 0.4,
-                    fill: true,
-                    yAxisID: 'y'
-                },
-                {
-                    label: tr('charts.cigarettesNotSmoked', 'Zigaretten nicht geraucht'),
-                    data: cigaretteData,
-                    borderColor: '#667eea',
-                    backgroundColor: 'rgba(102, 126, 234, 0.1)',
-                    tension: 0.4,
-                    fill: true,
-                    yAxisID: 'y1'
+                    backgroundColor: 'rgba(17, 153, 142, 0.15)',
+                    pointRadius: 0,
+                    pointHoverRadius: 5,
+                    fill: true
                 }
             ]
         },
         options: {
             locale: getLocale(),
             responsive: true,
-            maintainAspectRatio: true,
+            maintainAspectRatio: false,
             interaction: {
                 mode: 'index',
-                intersect: false,
+                intersect: false
             },
             plugins: {
-                legend: {
-                    display: true,
-                    position: window.innerWidth < 768 ? 'bottom' : 'top',
-                    labels: {
-                        boxWidth: window.innerWidth < 768 ? 12 : 40,
-                        padding: window.innerWidth < 768 ? 10 : 15,
-                        font: {
-                            size: window.innerWidth < 768 ? 11 : 12
-                        }
-                    }
-                },
+                legend: { display: false },
                 tooltip: {
-                    enabled: true,
-                    mode: 'index',
-                    intersect: false,
-                    padding: window.innerWidth < 768 ? 8 : 12,
-                    titleFont: {
-                        size: window.innerWidth < 768 ? 12 : 14
-                    },
-                    bodyFont: {
-                        size: window.innerWidth < 768 ? 11 : 13
+                    displayColors: false,
+                    callbacks: {
+                        label: (item) => [
+                            `${tr('charts.moneySaved', 'Geld gespart (€)')}: ${formatCurrency(item.parsed.y)}`,
+                            `${tr('charts.cigarettesNotSmoked', 'Zigaretten nicht geraucht')}: ${formatDecimal(cigaretteData[item.dataIndex])}`
+                        ]
                     }
                 }
             },
             scales: {
                 x: {
-                    ticks: {
-                        font: {
-                            size: window.innerWidth < 768 ? 10 : 12
-                        },
-                        maxRotation: window.innerWidth < 768 ? 45 : 0,
-                        minRotation: window.innerWidth < 768 ? 45 : 0
-                    }
+                    grid: { display: false },
+                    ticks: { font: { size: fontSize }, maxRotation: 0, autoSkipPadding: 16 }
                 },
                 y: {
-                    type: 'linear',
-                    display: true,
-                    position: 'left',
-                    title: {
-                        display: window.innerWidth > 480,
-                        text: tr('charts.euroAxis', 'Euro (€)'),
-                        font: {
-                            size: window.innerWidth < 768 ? 11 : 12
-                        }
-                    },
+                    beginAtZero: true,
                     ticks: {
-                        font: {
-                            size: window.innerWidth < 768 ? 10 : 12
-                        }
-                    }
-                },
-                y1: {
-                    type: 'linear',
-                    display: true,
-                    position: 'right',
-                    title: {
-                        display: window.innerWidth > 480,
-                        text: tr('charts.cigarettesAxis', 'Zigaretten'),
-                        font: {
-                            size: window.innerWidth < 768 ? 11 : 12
-                        }
-                    },
-                    ticks: {
-                        font: {
-                            size: window.innerWidth < 768 ? 10 : 12
-                        }
-                    },
-                    grid: {
-                        drawOnChartArea: false,
+                        font: { size: fontSize },
+                        maxTicksLimit: 6,
+                        callback: (value) => formatCurrency(value, Number.isInteger(value) ? 0 : 2)
                     }
                 }
             }

@@ -1,4 +1,6 @@
 // Dark Mode functionality
+import { applyChartColors } from './charts.js';
+
 export function initializeDarkMode() {
     const darkModeToggle = document.getElementById('darkModeToggle');
     const savedMode = localStorage.getItem('darkMode');
@@ -13,5 +15,6 @@ export function initializeDarkMode() {
         const isDarkMode = document.body.classList.contains('dark-mode');
         darkModeToggle.textContent = isDarkMode ? '☀️' : '🌙';
         localStorage.setItem('darkMode', isDarkMode ? 'enabled' : 'disabled');
+        applyChartColors();
     });
 }

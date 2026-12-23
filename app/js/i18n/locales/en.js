@@ -309,7 +309,7 @@ export default {
             },
             year1: {
                 title: 'You have come a long way',
-                text: 'Without help, only about 3 to 5% stay smoke-free for six to twelve months (Hughes et al. 2004). Cravings can still come after months. Every craving you ride out lowers your risk of relapse.'
+                text: 'Without help, only about 3 to 5% stay smoke-free for six to twelve months (Hughes et al. 2004). Cravings can still come after months. That is normal, and it passes.'
             },
             longTerm: {
                 title: 'More than a year smoke-free',
@@ -524,6 +524,10 @@ export default {
             title: 'Get counselling',
             text: 'Several counselling calls improve your chances. The German quitline is free of charge:'
         },
+        medication: {
+            title: 'Ask about your medication',
+            text: 'Some medicines become stronger after quitting, for example clozapine and theophylline. If you take anything regularly, talk to your doctor beforehand.'
+        },
         home: {
             title: 'Clear your supplies',
             text: 'The evening before, throw out cigarettes, lighters and ashtrays.'
@@ -582,6 +586,30 @@ export default {
                 title: 'Healthy snack',
                 text: 'Fruit, vegetables or gum distract the mouth.'
             }
+        },
+        goodToKnow: {
+            title: 'Good to know',
+            weight: {
+                title: 'Will I gain weight?',
+                text: 'On average people weigh 4 to 5 kg more after a year, most of it gained in the first three months. It varies a lot though: about one in six loses weight (Aubin 2012). Gaining a lot of weight raises the risk of diabetes for a while. Quitting is still worth it: even people who gained weight died less often from cardiovascular disease than people who kept smoking (Hu 2018).'
+            },
+            caffeine: {
+                title: 'Coffee now hits harder',
+                text: 'Without cigarettes your body breaks down caffeine more slowly. In one study caffeine levels three weeks after quitting were twice as high as before (Swanson 1997). If you feel restless or sleep badly, try less coffee, cola and energy drinks.'
+            },
+            medication: {
+                title: 'Do you take medication?',
+                text: 'Some medicines also become stronger after quitting, for example clozapine and theophylline (Faber 2004). Tell your doctor that you are quitting or have quit. Do not change the dose yourself.'
+            },
+            lapse: {
+                title: 'Smoked one after all?',
+                text: 'Stop again right away, one cigarette is not a relapse yet. If you use nicotine patches, there are good reasons to keep wearing them: in one study more people became smoke-free again after a lapse with them than with placebo patches (Ferguson 2012).'
+            },
+            rx: {
+                title: 'Help on prescription',
+                text: 'If you are severely dependent on tobacco, statutory health insurance in Germany can pay for medicines that help you quit, for example nicotine replacement. The condition is that you take part in a recognized cessation program. Ask your doctor (G-BA 2025).'
+            },
+            sources: 'Sources for these answers'
         },
         shockingFacts: {
             title: '⚠️ Why you quit',
@@ -1549,7 +1577,7 @@ export default {
             description: '€100 saved'
         },
         save_250: {
-            title: 'Quarter Grand',
+            title: 'Small cushion',
             description: '€250 saved'
         },
         save_500: {
@@ -1597,7 +1625,7 @@ export default {
             description: '100 not smoked'
         },
         cigs_250: {
-            title: 'Quarter Pack',
+            title: 'Two hundred fifty',
             description: '250 not smoked'
         },
         cigs_500: {

@@ -12,13 +12,22 @@ body.dark-mode .card h2 {
     color: #e2e8f0;
 }
 
+body.dark-mode .good-to-know-card {
+    color: #e2e8f0;
+}
+
+body.dark-mode .good-to-know-sources a,
+body.dark-mode .health-score-source a {
+    color: #a3b4ff;
+}
+
 body.dark-mode .milestone {
     background: #374151;
     color: #e2e8f0;
 }
 
 body.dark-mode .milestone.achieved {
-    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    background: linear-gradient(135deg, #0f766e 0%, #047857 100%);
     color: white;
 }
 
@@ -32,9 +41,14 @@ body.dark-mode .milestone.achieved .milestone-details p {
     border-left-color: rgba(255, 255, 255, 0.6);
 }
 
-body.dark-mode .achievement {
+body.dark-mode .achievement:not(.unlocked) {
     background: #374151;
     color: #e2e8f0;
+}
+
+body.dark-mode .milestone.locked,
+body.dark-mode .achievement.locked {
+    color: #b6bfcb;
 }
 
 body.dark-mode .progress-label {

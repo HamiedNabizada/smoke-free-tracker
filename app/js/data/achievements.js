@@ -34,7 +34,7 @@ export const achievements = [
     // Money-based Achievements
     { id: 'save_50', icon: '🪙', title: 'Erste 50 €', description: '50 € gespart', threshold: 50, type: 'money' },
     { id: 'save_100', icon: '💵', title: 'Hundert Euro', description: '100 € gespart', threshold: 100, type: 'money' },
-    { id: 'save_250', icon: '💶', title: 'Vierteljahresgehalt', description: '250 € gespart', threshold: 250, type: 'money' },
+    { id: 'save_250', icon: '💶', title: 'Kleines Polster', description: '250 € gespart', threshold: 250, type: 'money' },
     { id: 'save_500', icon: '💰', title: 'Sparer', description: '500 € gespart', threshold: 500, type: 'money' },
     { id: 'save_750', icon: '💸', title: 'Dreiviertel', description: '750 € gespart', threshold: 750, type: 'money' },
     { id: 'save_1000', icon: '💎', title: 'Geldmagnet', description: '1.000 € gespart', threshold: 1000, type: 'money' },
@@ -48,7 +48,7 @@ export const achievements = [
     { id: 'cigs_10', icon: '🚫', title: 'Erste Zehn', description: '10 nicht geraucht', threshold: 10, type: 'cigarettes' },
     { id: 'cigs_50', icon: '⛔', title: 'Fünfzig weg', description: '50 nicht geraucht', threshold: 50, type: 'cigarettes' },
     { id: 'cigs_100', icon: '🚭', title: 'Zähler', description: '100 nicht geraucht', threshold: 100, type: 'cigarettes' },
-    { id: 'cigs_250', icon: '🎯', title: 'Viertelpack', description: '250 nicht geraucht', threshold: 250, type: 'cigarettes' },
+    { id: 'cigs_250', icon: '🎯', title: 'Zweihundertfünfzig', description: '250 nicht geraucht', threshold: 250, type: 'cigarettes' },
     { id: 'cigs_500', icon: '🔕', title: 'Fünfhundert', description: '500 nicht geraucht', threshold: 500, type: 'cigarettes' },
     { id: 'cigs_1000', icon: '🎖️', title: 'Meister', description: '1000 nicht geraucht', threshold: 1000, type: 'cigarettes' },
     { id: 'cigs_2000', icon: '🏅', title: 'Zweitausend', description: '2000 nicht geraucht', threshold: 2000, type: 'cigarettes' },

@@ -29,11 +29,15 @@
 }
 
 .milestone.achieved {
-    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    background: linear-gradient(135deg, #0f766e 0%, #047857 100%);
     color: white;
 }
 
 .milestone.locked {
+    color: #5b6470;
+}
+
+.milestone.locked .milestone-icon {
     opacity: 0.5;
 }
 
@@ -73,7 +77,7 @@
 
 .milestone-description {
     font-size: 0.9rem;
-    opacity: 0.8;
+    opacity: 0.95;
 }
 
 .milestone-time {

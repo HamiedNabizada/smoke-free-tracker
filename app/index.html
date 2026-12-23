@@ -76,6 +76,7 @@
                     <ul class="preparation-tips">
                         <li><strong data-i18n="preparation.nrt.title">Nikotinersatz besorgen</strong><span data-i18n="preparation.nrt.text">Pflaster, Kaugummi oder Spray erhöhen die Erfolgsrate um 50 bis 60 %. Pflaster plus ein schnelles Mittel wirkt besser als eines allein. Lass dich in der Apotheke oder Arztpraxis beraten.</span></li>
                         <li><strong data-i18n="preparation.phone.title">Beratung holen</strong><span data-i18n="preparation.phone.text">Mehrere Beratungsgespräche am Telefon verbessern die Aussichten. Das Rauchfrei-Telefon ist kostenlos:</span> <a href="tel:08008313131">0800 8 31 31 31</a></li>
+                        <li><strong data-i18n="preparation.medication.title">Medikamente ansprechen</strong><span data-i18n="preparation.medication.text">Manche Medikamente wirken nach dem Rauchstopp stärker, zum Beispiel Clozapin und Theophyllin. Nimmst du regelmäßig etwas ein, sprich vorher mit deiner Arztpraxis.</span></li>
                         <li><strong data-i18n="preparation.home.title">Vorräte weg</strong><span data-i18n="preparation.home.text">Entsorge am Abend vorher Zigaretten, Feuerzeuge und Aschenbecher.</span></li>
                         <li><strong data-i18n="preparation.plan.title">Schwierige Momente planen</strong><span data-i18n="preparation.plan.text">Überlege dir, was du nach dem Essen, beim Kaffee oder bei Stress statt einer Zigarette machst. Die Übungen im Hilfe-Tab kannst du jetzt schon ausprobieren.</span></li>
                     </ul>
@@ -483,14 +484,14 @@
                 <!-- Progress Chart -->
                 <div class="card">
                     <h2 data-i18n="statistics.progressChart.title">Fortschritt</h2>
-                    <canvas id="progressChart"></canvas>
+                    <div class="chart-box"><canvas id="progressChart"></canvas></div>
                 </div>
 
                 <!-- Craving Chart -->
                 <div class="card craving-chart-card">
                     <h2 data-i18n="statistics.cravingChart.title">📊 Deine überwundenen Verlangen</h2>
                     <p class="chart-subtitle" data-i18n="statistics.cravingChart.subtitle">Verlauf der letzten 30 Tage</p>
-                    <canvas id="cravingChart"></canvas>
+                    <div class="chart-box" style="margin-bottom: 1.5rem;"><canvas id="cravingChart"></canvas></div>
                     <div id="cravingSummary" class="craving-summary"></div>
                 </div>
 
@@ -584,6 +585,32 @@
                         </div>
                     </div>
                 </div>
+                </div>
+
+                <!-- Good to know -->
+                <div class="card good-to-know-card">
+                    <h2 data-i18n="sos.goodToKnow.title">Gut zu wissen</h2>
+                    <details>
+                        <summary data-i18n="sos.goodToKnow.weight.title">Nehme ich zu?</summary>
+                        <p data-i18n="sos.goodToKnow.weight.text">Im Schnitt sind es nach einem Jahr 4 bis 5 kg mehr, das meiste davon in den ersten drei Monaten. Das ist aber sehr unterschiedlich: Etwa jeder Sechste nimmt ab (Aubin 2012). Wer deutlich zunimmt, hat vorübergehend ein höheres Diabetesrisiko. Trotzdem lohnt sich der Rauchstopp: Auch wer zunahm, starb seltener an Herz-Kreislauf-Krankheiten als Menschen, die weiter rauchten (Hu 2018).</p>
+                    </details>
+                    <details>
+                        <summary data-i18n="sos.goodToKnow.caffeine.title">Kaffee wirkt jetzt stärker</summary>
+                        <p data-i18n="sos.goodToKnow.caffeine.text">Ohne Zigaretten baut dein Körper Koffein langsamer ab. In einer Studie war der Koffeinwert drei Wochen nach dem Rauchstopp doppelt so hoch wie vorher (Swanson 1997). Wenn du unruhig bist oder schlecht schläfst, probier es mit weniger Kaffee, Cola und Energydrinks.</p>
+                    </details>
+                    <details>
+                        <summary data-i18n="sos.goodToKnow.medication.title">Du nimmst Medikamente?</summary>
+                        <p data-i18n="sos.goodToKnow.medication.text">Auch manche Medikamente wirken nach dem Rauchstopp stärker, zum Beispiel Clozapin und Theophyllin (Faber 2004). Sag deiner Arztpraxis, dass du aufhörst oder aufgehört hast. Ändere die Dosis nicht selbst.</p>
+                    </details>
+                    <details>
+                        <summary data-i18n="sos.goodToKnow.lapse.title">Doch eine geraucht?</summary>
+                        <p data-i18n="sos.goodToKnow.lapse.text">Hör gleich wieder auf, eine Zigarette ist noch kein Rückfall. Nutzt du Nikotinpflaster, spricht einiges dafür, sie weiter zu tragen: In einer Studie wurden damit mehr Menschen nach einem Ausrutscher wieder rauchfrei als mit Scheinpflaster (Ferguson 2012).</p>
+                    </details>
+                    <details>
+                        <summary data-i18n="sos.goodToKnow.rx.title">Hilfe auf Rezept</summary>
+                        <p data-i18n="sos.goodToKnow.rx.text">Bei schwerer Tabakabhängigkeit kann die gesetzliche Krankenkasse in Deutschland Medikamente zur Entwöhnung bezahlen, zum Beispiel Nikotinersatz. Bedingung ist, dass du an einem anerkannten Entwöhnungsprogramm teilnimmst. Frag in deiner Arztpraxis (G-BA 2025).</p>
+                    </details>
+                    <p class="good-to-know-sources"><a href="quellen.html#gut-zu-wissen" data-i18n="sos.goodToKnow.sources">Quellen zu diesen Antworten</a></p>
                 </div>
 
                 <!-- Shocking Facts -->

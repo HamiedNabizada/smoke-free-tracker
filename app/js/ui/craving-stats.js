@@ -12,9 +12,10 @@ import {
     CACHE_TTL
 } from '../firebase-auth.js';
 import { collection, query, where, getDocs } from '../firebase-init.js';
-import { t, isInitialized } from '../i18n/i18n.js';
+import { t, isInitialized, getLocale } from '../i18n/i18n.js';
 import { formatDecimal } from '../i18n/formatters.js';
 import { localDateKey } from '../utils/date.js';
+import { applyChartColors } from './charts.js';
 
 // Helper for translation with fallback
 function tr(key, fallback, params = {}) {
@@ -194,7 +195,7 @@ export async function updateCravingChart() {
         // Generate all dates in range
         for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
             const dateStr = localDateKey(d);
-            const displayDate = d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+            const displayDate = d.toLocaleDateString(getLocale() === 'en' ? 'en-US' : 'de-DE', { day: '2-digit', month: '2-digit' });
 
             labels.push(displayDate);
             data.push(dataMap[dateStr] || 0);
@@ -207,47 +208,32 @@ export async function updateCravingChart() {
 
         // Create chart
         const ctx = canvas.getContext('2d');
+        applyChartColors();
         window.cravingChartInstance = new Chart(ctx, {
-            type: 'line',
+            type: 'bar',
             data: {
                 labels: labels,
                 datasets: [{
                     label: tr('cravingStats.chartLabel', 'Überwundene Cravings'),
                     data: data,
-                    borderColor: '#f39c12',
-                    backgroundColor: 'rgba(243, 156, 18, 0.1)',
-                    tension: 0.3,
-                    fill: true,
-                    pointRadius: 3,
-                    pointHoverRadius: 6
+                    backgroundColor: '#d97706',
+                    borderRadius: 3
                 }]
             },
             options: {
                 responsive: true,
-                maintainAspectRatio: true,
+                maintainAspectRatio: false,
                 plugins: {
-                    legend: {
-                        display: false
-                    },
-                    title: {
-                        display: false
-                    }
+                    legend: { display: false }
                 },
                 scales: {
                     y: {
                         beginAtZero: true,
-                        ticks: {
-                            stepSize: 1,
-                            precision: 0
-                        },
-                        grid: {
-                            color: 'rgba(0, 0, 0, 0.05)'
-                        }
+                        ticks: { precision: 0, maxTicksLimit: 6 }
                     },
                     x: {
-                        grid: {
-                            display: false
-                        }
+                        grid: { display: false },
+                        ticks: { maxRotation: 0, autoSkipPadding: 16 }
                     }
                 }
             }

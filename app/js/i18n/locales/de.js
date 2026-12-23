@@ -310,7 +310,7 @@ export default {
             },
             year1: {
                 title: 'Du bist schon weit gekommen',
-                text: 'Ohne Hilfe bleiben nur etwa 3 bis 5 % ein halbes bis ganzes Jahr rauchfrei (Hughes et al. 2004). Verlangen kann auch nach Monaten noch kommen. Jedes Verlangen, das du aushältst, senkt das Risiko für einen Rückfall.'
+                text: 'Ohne Hilfe bleiben nur etwa 3 bis 5 % ein halbes bis ganzes Jahr rauchfrei (Hughes et al. 2004). Verlangen kann auch nach Monaten noch kommen. Das ist normal und geht wieder vorbei.'
             },
             longTerm: {
                 title: 'Mehr als ein Jahr rauchfrei',
@@ -525,6 +525,10 @@ export default {
             title: 'Beratung holen',
             text: 'Mehrere Beratungsgespräche am Telefon verbessern die Aussichten. Das Rauchfrei-Telefon ist kostenlos:'
         },
+        medication: {
+            title: 'Medikamente ansprechen',
+            text: 'Manche Medikamente wirken nach dem Rauchstopp stärker, zum Beispiel Clozapin und Theophyllin. Nimmst du regelmäßig etwas ein, sprich vorher mit deiner Arztpraxis.'
+        },
         home: {
             title: 'Vorräte weg',
             text: 'Entsorge am Abend vorher Zigaretten, Feuerzeuge und Aschenbecher.'
@@ -583,6 +587,30 @@ export default {
                 title: 'Gesunder Snack',
                 text: 'Obst, Gemüse oder Kaugummi lenken den Mund ab.'
             }
+        },
+        goodToKnow: {
+            title: 'Gut zu wissen',
+            weight: {
+                title: 'Nehme ich zu?',
+                text: 'Im Schnitt sind es nach einem Jahr 4 bis 5 kg mehr, das meiste davon in den ersten drei Monaten. Das ist aber sehr unterschiedlich: Etwa jeder Sechste nimmt ab (Aubin 2012). Wer deutlich zunimmt, hat vorübergehend ein höheres Diabetesrisiko. Trotzdem lohnt sich der Rauchstopp: Auch wer zunahm, starb seltener an Herz-Kreislauf-Krankheiten als Menschen, die weiter rauchten (Hu 2018).'
+            },
+            caffeine: {
+                title: 'Kaffee wirkt jetzt stärker',
+                text: 'Ohne Zigaretten baut dein Körper Koffein langsamer ab. In einer Studie war der Koffeinwert drei Wochen nach dem Rauchstopp doppelt so hoch wie vorher (Swanson 1997). Wenn du unruhig bist oder schlecht schläfst, probier es mit weniger Kaffee, Cola und Energydrinks.'
+            },
+            medication: {
+                title: 'Du nimmst Medikamente?',
+                text: 'Auch manche Medikamente wirken nach dem Rauchstopp stärker, zum Beispiel Clozapin und Theophyllin (Faber 2004). Sag deiner Arztpraxis, dass du aufhörst oder aufgehört hast. Ändere die Dosis nicht selbst.'
+            },
+            lapse: {
+                title: 'Doch eine geraucht?',
+                text: 'Hör gleich wieder auf, eine Zigarette ist noch kein Rückfall. Nutzt du Nikotinpflaster, spricht einiges dafür, sie weiter zu tragen: In einer Studie wurden damit mehr Menschen nach einem Ausrutscher wieder rauchfrei als mit Scheinpflaster (Ferguson 2012).'
+            },
+            rx: {
+                title: 'Hilfe auf Rezept',
+                text: 'Bei schwerer Tabakabhängigkeit kann die gesetzliche Krankenkasse in Deutschland Medikamente zur Entwöhnung bezahlen, zum Beispiel Nikotinersatz. Bedingung ist, dass du an einem anerkannten Entwöhnungsprogramm teilnimmst. Frag in deiner Arztpraxis (G-BA 2025).'
+            },
+            sources: 'Quellen zu diesen Antworten'
         },
         shockingFacts: {
             title: '⚠️ Warum du aufgehört hast',
@@ -1550,7 +1578,7 @@ export default {
             description: '100 € gespart'
         },
         save_250: {
-            title: 'Vierteljahresgehalt',
+            title: 'Kleines Polster',
             description: '250 € gespart'
         },
         save_500: {
@@ -1598,7 +1626,7 @@ export default {
             description: '100 nicht geraucht'
         },
         cigs_250: {
-            title: 'Viertelpack',
+            title: 'Zweihundertfünfzig',
             description: '250 nicht geraucht'
         },
         cigs_500: {

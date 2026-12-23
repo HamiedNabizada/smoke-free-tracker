@@ -93,7 +93,7 @@ function updateGoalTexts(goals) {
 
     const moneyGoal = document.getElementById('moneyGoalText');
     if (moneyGoal) {
-        moneyGoal.textContent = t('dashboard.progress.goalMoney', { amount: goals.money });
+        moneyGoal.textContent = t('dashboard.progress.goalMoney', { amount: formatCurrency(goals.money, 0) });
     }
 
     const cigarettesGoal = document.getElementById('cigarettesGoalText');

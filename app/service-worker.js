@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'byebyesmoke-v20';
+const CACHE_VERSION = 'byebyesmoke-v21';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DYNAMIC_CACHE = `${CACHE_VERSION}-dynamic`;
 
@@ -19,6 +19,12 @@ const STATIC_ASSETS = [
 const SECONDARY_ASSETS = [
   './datenschutz.html',
   './impressum.html',
+  './info.html',
+  './quellen.html',
+  './en/info.html',
+  './en/sources.html',
+  './en/privacy.html',
+  './js/back-link.js',
   './js/app.js',
   './js/config.js',
   './vendor/chart.umd.min.js',

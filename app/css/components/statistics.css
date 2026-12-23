@@ -292,19 +292,18 @@
 .health-score-source {
     margin-top: 20px;
     padding-top: 15px;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .health-score-source a {
-    color: rgba(255, 255, 255, 0.9);
-    text-decoration: none;
+    color: #4c51bf;
+    text-decoration: underline;
     font-size: 0.9rem;
     transition: color 0.2s;
 }
 
 .health-score-source a:hover {
-    color: white;
-    text-decoration: underline;
+    color: #3c366b;
 }
 
 /* Detailed Comparison Table */
