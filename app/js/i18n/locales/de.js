@@ -100,6 +100,7 @@ export default {
         banner: 'Demo-Modus aktiv',
         hint: 'Alle Daten sind Beispieldaten.',
         register: 'Jetzt registrieren',
+        registerLink: 'Kostenlos registrieren',
         login: 'Anmelden',
         actionBlocked: '{operation} ist im Test-Modus nicht möglich.\n\nRegistriere dich kostenlos, um alle Funktionen zu nutzen!'
     },
@@ -292,7 +293,7 @@ export default {
         nextPhase: 'Nächste Phase ({title}) in {time}',
         allAchieved: 'Alle Gesundheitsmeilensteine erreicht!',
         lessThanOneDay: 'weniger als 1 Tag',
-        yearsAndMonths: '{years} Jahr(e) und {months} Monat(e)',
+        yearsAndMonths: '{years} und {months}',
         typicallyDone: 'Typischerweise abgeschlossen in {time}'
     },
 
@@ -557,6 +558,7 @@ export default {
             source: 'Schon 5 bis 15 Minuten Bewegung senken in Studien das Verlangen (Taylor et al. 2007)'
         },
         breathing: {
+            closeExercise: 'Übung beenden',
             '478': {
                 name: '4-7-8 Technik',
                 detail: '4-7-8 | ~1,5 Min | Entspannung'

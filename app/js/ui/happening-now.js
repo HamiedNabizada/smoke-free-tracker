@@ -69,20 +69,22 @@ export function formatTimeRemaining(days) {
     } else if (days < 1) { // < 1 day
         return t('happeningNow.lessThanOneDay');
     } else if (days < 7) {
-        const wholeDays = Math.ceil(days);
-        return t('time.days', { count: wholeDays });
+        return countUnit(Math.ceil(days), 'day', 'days');
     } else if (days < 30) {
-        const weeks = Math.ceil(days / 7);
-        return t('time.weeks', { count: weeks });
-    } else if (days < 365) {
-        const months = Math.ceil(days / 30);
-        return t('time.months', { count: months });
-    } else {
-        const years = Math.floor(days / 365);
-        const remainingMonths = Math.ceil((days % 365) / 30);
-        if (remainingMonths > 0) {
-            return t('happeningNow.yearsAndMonths', { years, months: remainingMonths });
-        }
-        return t('time.years', { count: years });
+        return countUnit(Math.ceil(days / 7), 'week', 'weeks');
     }
+    // Ab einem Monat in ganzen Monaten runden, damit nie "12 Monate" stehen bleibt
+    const totalMonths = Math.max(1, Math.round(days / 30.44));
+    const years = Math.floor(totalMonths / 12);
+    const months = totalMonths % 12;
+    if (years === 0) return countUnit(months, 'month', 'months');
+    if (months === 0) return countUnit(years, 'year', 'years');
+    return t('happeningNow.yearsAndMonths', {
+        years: countUnit(years, 'year', 'years'),
+        months: countUnit(months, 'month', 'months')
+    });
+}
+
+function countUnit(count, singular, plural) {
+    return count === 1 ? `1 ${t(`time.${singular}`)}` : t(`time.${plural}`, { count });
 }

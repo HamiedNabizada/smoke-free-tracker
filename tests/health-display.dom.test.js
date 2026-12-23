@@ -5,7 +5,7 @@ import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import { initializeI18n } from '../app/js/i18n/i18n.js';
 import { healthMilestones } from '../app/js/data/milestones.js';
 import { updateHealthMilestones } from '../app/js/ui/milestones.js';
-import { updateHappeningNow } from '../app/js/ui/happening-now.js';
+import { updateHappeningNow, formatTimeRemaining } from '../app/js/ui/happening-now.js';
 import { updateHealthAvatar, getAreaStatus } from '../app/js/ui/health-avatar.js';
 import { updateHealthScore } from '../app/js/ui/statistics.js';
 import { countReachedMilestones } from '../app/js/utils/calculations.js';
@@ -74,6 +74,19 @@ describe('Was passiert gerade', () => {
         updateHappeningNow(stats(8000));
         expect(document.getElementById('happeningNext').textContent).toBe('Alle Gesundheitsmeilensteine erreicht!');
         expect(document.getElementById('happeningBar').style.width).toBe('100%');
+    });
+});
+
+describe('Restzeit-Text', () => {
+    it('rundet Monate nicht auf 12 und nutzt die Einzahl', () => {
+        expect(formatTimeRemaining(700)).toBe('1 Jahr und 11 Monate');
+        expect(formatTimeRemaining(720)).toBe('2 Jahre');
+        expect(formatTimeRemaining(335)).toBe('11 Monate');
+        expect(formatTimeRemaining(360)).toBe('1 Jahr');
+        expect(formatTimeRemaining(5445)).toBe('14 Jahre und 11 Monate');
+        expect(formatTimeRemaining(3)).toBe('3 Tage');
+        expect(formatTimeRemaining(1)).toBe('1 Tag');
+        expect(formatTimeRemaining(7)).toBe('1 Woche');
     });
 });
 

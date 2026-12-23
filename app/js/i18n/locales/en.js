@@ -99,6 +99,7 @@ export default {
         banner: 'Demo mode active',
         hint: 'All data is sample data.',
         register: 'Register now',
+        registerLink: 'Sign up for free',
         login: 'Log in',
         actionBlocked: '{operation} is not available in test mode.\n\nRegister for free to use all features!'
     },
@@ -291,7 +292,7 @@ export default {
         nextPhase: 'Next phase ({title}) in {time}',
         allAchieved: 'All health milestones achieved!',
         lessThanOneDay: 'less than 1 day',
-        yearsAndMonths: '{years} year(s) and {months} month(s)',
+        yearsAndMonths: '{years} and {months}',
         typicallyDone: 'Typically complete in {time}'
     },
 
@@ -556,6 +557,7 @@ export default {
             source: 'In studies, 5 to 15 minutes of activity reduced cravings (Taylor et al. 2007)'
         },
         breathing: {
+            closeExercise: 'End exercise',
             '478': {
                 name: '4-7-8 Technique',
                 detail: '4-7-8 | ~1.5 min | Relaxation'
