@@ -23,7 +23,7 @@
     Header set Cross-Origin-Opener-Policy "same-origin-allow-popups"
 
     # Content-Security-Policy: Schutz gegen XSS
-    Header set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://firestore.googleapis.com; frame-ancestors 'self';"
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://firestore.googleapis.com; frame-ancestors 'self';"
 </IfModule>
 
 # Prevent directory listing

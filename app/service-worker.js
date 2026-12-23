@@ -1,11 +1,9 @@
-const CACHE_VERSION = 'byebyesmoke-v17';
+const CACHE_VERSION = 'byebyesmoke-v18';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DYNAMIC_CACHE = `${CACHE_VERSION}-dynamic`;
-const CDN_CACHE = `${CACHE_VERSION}-cdn`;
 
 // Cache size limits
 const MAX_DYNAMIC_CACHE_ITEMS = 50;
-const MAX_CDN_CACHE_ITEMS = 20;
 
 // Essential files to cache immediately (core app shell)
 const STATIC_ASSETS = [
@@ -23,6 +21,8 @@ const SECONDARY_ASSETS = [
   './impressum.html',
   './js/app.js',
   './js/config.js',
+  './vendor/chart.umd.min.js',
+  './vendor/jspdf.umd.min.js',
   './css/base.css',
   './css/layout.css',
   './css/dark-mode.css',
@@ -100,12 +100,7 @@ async function handleFetch(request, url) {
     return cacheFirst(request, STATIC_CACHE);
   }
 
-  // Strategy 2: Cache-First for CDN resources (Chart.js, etc.)
-  if (isCDNResource(url)) {
-    return cacheFirst(request, CDN_CACHE);
-  }
-
-  // Strategy 3: Network-First for HTML pages
+  // Strategy 2: Network-First for HTML pages
   if (isHTMLRequest(request)) {
     return networkFirst(request, DYNAMIC_CACHE);
   }
@@ -163,8 +158,6 @@ async function networkFirst(request, cacheName) {
       // Trim cache in background to prevent overflow
       if (cacheName === DYNAMIC_CACHE) {
         trimCache(DYNAMIC_CACHE, MAX_DYNAMIC_CACHE_ITEMS);
-      } else if (cacheName === CDN_CACHE) {
-        trimCache(CDN_CACHE, MAX_CDN_CACHE_ITEMS);
       }
     }
 
@@ -235,12 +228,6 @@ function isStaticAsset(url) {
          pathname.endsWith('.woff2') ||
          pathname.endsWith('.ttf') ||
          pathname.endsWith('.eot');
-}
-
-function isCDNResource(url) {
-  return url.hostname.includes('cdn.jsdelivr.net') ||
-         url.hostname.includes('cdnjs.cloudflare.com') ||
-         url.hostname.includes('unpkg.com');
 }
 
 function isHTMLRequest(request) {

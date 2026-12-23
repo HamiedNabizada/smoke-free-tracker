@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="description" content="Verfolge deinen Fortschritt beim Rauchstopp mit detaillierten Statistiken und Gesundheitsmeilensteinen">
     <meta name="theme-color" content="#667eea">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.firebaseapp.com https://*.googleapis.com https://*.firestore.googleapis.com https://firestore.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.gstatic.com; img-src 'self' data: https:; font-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.firebaseapp.com https://*.googleapis.com https://*.firestore.googleapis.com https://firestore.googleapis.com https://www.gstatic.com; img-src 'self' data: https:; font-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 
     <!-- PWA Manifest -->
     <link rel="manifest" href="manifest.json">
@@ -16,7 +16,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="ByeByeSmoke">
-    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="apple-touch-icon" href="icon-180.png">
 
     <title>ByeByeSmoke</title>
     <link rel="stylesheet" href="styles.css">
@@ -534,24 +534,32 @@
                 <h2 data-i18n="sos.tips.title">💡 Tipps gegen akutes Verlangen</h2>
                 <div class="craving-tips">
                     <div class="tip">
+                        <div class="tip-icon">🚶</div>
+                        <div class="tip-content">
+                            <h3 data-i18n="sos.tips.walk.title">Kurz bewegen</h3>
+                            <p data-i18n="sos.tips.walk.text">Geh 5 bis 15 Minuten zügig oder lauf Treppen. Das senkt in Studien das Verlangen sofort und bis zu 30 Minuten danach (Singh 2026).</p>
+                        </div>
+                    </div>
+                    <div class="tip">
+                        <div class="tip-icon">💊</div>
+                        <div class="tip-content">
+                            <h3 data-i18n="sos.tips.nrt.title">Schneller Nikotinersatz</h3>
+                            <p data-i18n="sos.tips.nrt.text">Mundspray, Lutschtablette oder Kaugummi lindern das Verlangen. Mit Spray war es bei der Hälfte nach gut 3 Minuten nur noch halb so stark (Hansson 2012). Lass dich in der Apotheke beraten.</p>
+                        </div>
+                    </div>
+                    <div class="tip">
+                        <div class="tip-icon">📱</div>
+                        <div class="tip-content">
+                            <h3 data-i18n="sos.tips.call.title">Anrufen und reden</h3>
+                            <p data-i18n="sos.tips.call.text">Ruf jemanden an, dem du vertraust, oder das kostenlose Rauchfrei-Telefon (Mo–Do 10–22 Uhr, Fr–So 10–18 Uhr).</p>
+                            <a class="quitline-btn" href="tel:08008313131"><span data-i18n="sos.tips.call.button">Rauchfrei-Telefon anrufen</span> 0800 8 31 31 31</a>
+                        </div>
+                    </div>
+                    <div class="tip">
                         <div class="tip-icon">⏱️</div>
                         <div class="tip-content">
                             <h3 data-i18n="sos.tips.fiveMinRule.title">5-Minuten-Regel</h3>
                             <p data-i18n="sos.tips.fiveMinRule.text">Schieb die Zigarette 5 Minuten auf. Verlangen kommt in Wellen und ebbt wieder ab.</p>
-                        </div>
-                    </div>
-                    <div class="tip">
-                        <div class="tip-icon">💧</div>
-                        <div class="tip-content">
-                            <h3 data-i18n="sos.tips.water.title">Wasser trinken</h3>
-                            <p data-i18n="sos.tips.water.text">Ein großes Glas Wasser trinken lenkt ab.</p>
-                        </div>
-                    </div>
-                    <div class="tip">
-                        <div class="tip-icon">🚶</div>
-                        <div class="tip-content">
-                            <h3 data-i18n="sos.tips.walk.title">Kurzer Spaziergang</h3>
-                            <p data-i18n="sos.tips.walk.text">Bewege dich 5 bis 15 Minuten. Das senkt in Studien das Verlangen.</p>
                         </div>
                     </div>
                     <div class="tip">
@@ -562,10 +570,10 @@
                         </div>
                     </div>
                     <div class="tip">
-                        <div class="tip-icon">📱</div>
+                        <div class="tip-icon">💧</div>
                         <div class="tip-content">
-                            <h3 data-i18n="sos.tips.call.title">Jemanden anrufen</h3>
-                            <p data-i18n="sos.tips.call.text">Ruf eine unterstützende Person an und rede.</p>
+                            <h3 data-i18n="sos.tips.water.title">Wasser trinken</h3>
+                            <p data-i18n="sos.tips.water.text">Ein großes Glas Wasser trinken lenkt ab.</p>
                         </div>
                     </div>
                     <div class="tip">
@@ -579,8 +587,8 @@
                 </div>
 
                 <!-- Shocking Facts -->
-                <div class="card shocking-facts-card">
-                    <h2 data-i18n="sos.shockingFacts.title">⚠️ Warum du aufgehört hast</h2>
+                <details class="card shocking-facts-card">
+                    <summary><h2 data-i18n="sos.shockingFacts.title">⚠️ Warum du aufgehört hast</h2></summary>
                     <p class="shocking-intro" data-i18n="sos.shockingFacts.intro">Diese Fakten erinnern dich daran, warum jede Zigarette ein Fehler wäre:</p>
 
                     <div class="shocking-facts-grid">
@@ -708,7 +716,7 @@
                     <div class="shocking-reminder" data-i18n-html="sos.shockingFacts.reminder">
                         <strong>Du hast RICHTIG entschieden!</strong> Mit jedem rauchfreien Tag rettest du dein Leben.
                     </div>
-                </div>
+                </details>
             </div>
         </main>
 
@@ -776,6 +784,11 @@
                             <div class="exercise-prompt-text" id="exercisePromptText">Mach jetzt 10 Kniebeugen!</div>
                         </div>
                         <div class="exercise-prompt-source" data-i18n="sos.exercise.source">Schon 5 bis 15 Minuten Bewegung senken in Studien das Verlangen (Taylor et al. 2007)</div>
+                    </div>
+
+                    <div class="sos-quick-help">
+                        <p data-i18n="sos.exercise.nrt">Hast du Nikotinspray, Lutschtabletten oder Kaugummi da? Nimm sie jetzt, wie in der Packungsbeilage beschrieben.</p>
+                        <a class="quitline-btn" href="tel:08008313131"><span data-i18n="sos.tips.call.button">Rauchfrei-Telefon anrufen</span> 0800 8 31 31 31</a>
                     </div>
 
                     <div class="craving-tip-display" id="cravingTipDisplay">
@@ -860,6 +873,25 @@
             <div class="settings-section">
                 <h3 data-i18n="settings.account.title">Account</h3>
                 <p class="settings-username"><span data-i18n="settings.account.loggedInAs">Eingeloggt als:</span> <strong id="usernameDisplay">-</strong></p>
+                <details class="change-password">
+                    <summary data-i18n="settings.password.title">Passwort ändern</summary>
+                    <form id="changePasswordForm" novalidate>
+                        <div class="form-group">
+                            <label for="currentPassword" data-i18n="settings.password.current">Aktuelles Passwort</label>
+                            <input type="password" id="currentPassword" autocomplete="current-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword" data-i18n="settings.password.new">Neues Passwort (mindestens 6 Zeichen)</label>
+                            <input type="password" id="newPassword" autocomplete="new-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="repeatPassword" data-i18n="settings.password.repeat">Neues Passwort wiederholen</label>
+                            <input type="password" id="repeatPassword" autocomplete="new-password" required>
+                        </div>
+                        <button type="submit" class="save-settings-btn" data-i18n="settings.password.save">Passwort speichern</button>
+                    </form>
+                    <p class="change-password-message" id="changePasswordMessage" role="status"></p>
+                </details>
             </div>
 
             <div class="settings-section">
@@ -1207,10 +1239,10 @@
     </div>
 
     <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script>
+    <script defer src="vendor/chart.umd.min.js"></script>
 
     <!-- jsPDF for PDF export -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
+    <script defer src="vendor/jspdf.umd.min.js"></script>
 
     <!-- Main App (imports Firebase modules) -->
     <script type="module" src="js/app.js"></script>

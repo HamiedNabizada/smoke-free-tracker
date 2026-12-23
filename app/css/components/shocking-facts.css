@@ -1,6 +1,6 @@
 /* Shocking Facts Card */
 .shocking-facts-card {
-    background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%);
+    background: linear-gradient(135deg, #c92a2a 0%, #a61e1e 100%);
     color: white;
 }
 
@@ -11,7 +11,17 @@
     text-align: center;
 }
 
+.shocking-facts-card summary {
+    cursor: pointer;
+    text-align: center;
+}
+
+.shocking-facts-card summary h2 {
+    display: inline;
+}
+
 .shocking-intro {
+    margin-top: 20px;
     text-align: center;
     font-size: 1rem;
     margin-bottom: 30px;

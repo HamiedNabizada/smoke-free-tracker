@@ -543,6 +543,10 @@ export default {
         },
         tips: {
             title: '💡 Tipps gegen akutes Verlangen',
+            nrt: {
+                title: 'Schneller Nikotinersatz',
+                text: 'Mundspray, Lutschtablette oder Kaugummi lindern das Verlangen. Mit Spray war es bei der Hälfte nach gut 3 Minuten nur noch halb so stark (Hansson 2012). Lass dich in der Apotheke beraten.'
+            },
             fiveMinRule: {
                 title: '5-Minuten-Regel',
                 text: 'Schieb die Zigarette 5 Minuten auf. Verlangen kommt in Wellen und ebbt wieder ab.'
@@ -552,16 +556,17 @@ export default {
                 text: 'Ein großes Glas Wasser trinken lenkt ab.'
             },
             walk: {
-                title: 'Kurzer Spaziergang',
-                text: 'Bewege dich 5 bis 15 Minuten. Das senkt in Studien das Verlangen.'
+                title: 'Kurz bewegen',
+                text: 'Geh 5 bis 15 Minuten zügig oder lauf Treppen. Das senkt in Studien das Verlangen sofort und bis zu 30 Minuten danach (Singh 2026).'
             },
             breathe: {
                 title: 'Tief durchatmen',
                 text: 'Langsam und tief ein- und ausatmen. Das kann beruhigen.'
             },
             call: {
-                title: 'Jemanden anrufen',
-                text: 'Ruf eine unterstützende Person an und rede.'
+                title: 'Anrufen und reden',
+                text: 'Ruf jemanden an, dem du vertraust, oder das kostenlose Rauchfrei-Telefon (Mo–Do 10–22 Uhr, Fr–So 10–18 Uhr).',
+                button: 'Rauchfrei-Telefon anrufen'
             },
             snack: {
                 title: 'Gesunder Snack',
@@ -646,7 +651,8 @@ export default {
         },
         exercise: {
             badge: 'Bewegung',
-            source: 'Schon 5 bis 15 Minuten Bewegung senken in Studien das Verlangen (Taylor et al. 2007)'
+            source: 'Schon 5 bis 15 Minuten Bewegung senken in Studien das Verlangen (Taylor et al. 2007)',
+            nrt: 'Hast du Nikotinspray, Lutschtabletten oder Kaugummi da? Nimm sie jetzt, wie in der Packungsbeilage beschrieben.'
         },
         breathing: {
             closeExercise: 'Übung beenden',
@@ -883,6 +889,20 @@ export default {
         account: {
             title: 'Account',
             loggedInAs: 'Eingeloggt als:'
+        },
+        password: {
+            title: 'Passwort ändern',
+            current: 'Aktuelles Passwort',
+            new: 'Neues Passwort (mindestens 6 Zeichen)',
+            repeat: 'Neues Passwort wiederholen',
+            save: 'Passwort speichern',
+            success: 'Dein Passwort ist geändert.',
+            mismatch: 'Die beiden neuen Passwörter stimmen nicht überein.',
+            tooShort: 'Das neue Passwort muss mindestens 6 Zeichen lang sein.',
+            wrongPassword: 'Das aktuelle Passwort ist falsch.',
+            tooManyRequests: 'Zu viele Versuche. Bitte warte ein paar Minuten.',
+            offline: 'Keine Internetverbindung.',
+            failed: 'Das Passwort konnte nicht geändert werden. Bitte versuche es später noch einmal.'
         },
         // Data section (HTML data-i18n keys)
         data: {

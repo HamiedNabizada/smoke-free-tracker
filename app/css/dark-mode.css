@@ -45,11 +45,6 @@ body.dark-mode .progress-bar-container {
     background: #1f2937;
 }
 
-body.dark-mode .stat-card.health {
-    background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
-    color: #e2e8f0;
-}
-
 body.dark-mode .tab-navigation {
     background: rgba(0, 0, 0, 0.3);
 }
@@ -87,21 +82,8 @@ body.dark-mode .progress-ring-goal {
     color: #a0aec0;
 }
 
-body.dark-mode .stat-card.beauty {
-    background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
-    color: #e2e8f0;
-}
-
-body.dark-mode .stat-card.beauty .stat-info {
-    color: rgba(226, 232, 240, 0.7);
-}
-
-body.dark-mode .stat-card.health .stat-info {
-    color: rgba(226, 232, 240, 0.7);
-}
-
 body.dark-mode .environmental-card {
-    background: linear-gradient(135deg, #2d3748 0%, #38a169 100%);
+    background: linear-gradient(135deg, #2d3748 0%, #276749 100%);
 }
 
 body.dark-mode .environmental-item {

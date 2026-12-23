@@ -2,7 +2,7 @@
 
 /* Compact Craving Stats (SOS Tab) */
 .compact-craving-stats-card {
-    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    background: linear-gradient(135deg, #b45309 0%, #9a3412 100%);
     color: white;
 }
 
@@ -105,7 +105,7 @@
 .craving-summary-item {
     text-align: center;
     padding: 1rem;
-    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    background: linear-gradient(135deg, #b45309 0%, #9a3412 100%);
     border-radius: 8px;
     color: white;
 }

@@ -60,9 +60,9 @@ Definiert in `app/.htaccess` und als Meta-Tag in `app/index.html`:
 
 ```apache
 Content-Security-Policy: default-src 'self';
-  script-src 'self' https://cdn.jsdelivr.net https://www.gstatic.com https://cdnjs.cloudflare.com;
+  script-src 'self' https://www.gstatic.com;
   style-src 'self' 'unsafe-inline';
-  connect-src 'self' https://*.firebaseapp.com https://*.googleapis.com https://*.firestore.googleapis.com https://firestore.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.gstatic.com;
+  connect-src 'self' https://*.firebaseapp.com https://*.googleapis.com https://*.firestore.googleapis.com https://firestore.googleapis.com https://www.gstatic.com;
   img-src 'self' data: https:; font-src 'self' data:;
   frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
 ```

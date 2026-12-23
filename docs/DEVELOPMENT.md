@@ -9,7 +9,7 @@ Technische Dokumentation für Entwickler, die am Projekt arbeiten oder es verste
 ### Frontend
 - **Vanilla JavaScript** (ES6 Modules)
 - **HTML5** & **CSS3**
-- **Chart.js** (via CDN) - Diagramme
+- **Chart.js** und **jsPDF** (in `app/vendor/`) - Diagramme
 - **Service Worker** - PWA/Offline-Funktionalität
 
 ### Backend & Services

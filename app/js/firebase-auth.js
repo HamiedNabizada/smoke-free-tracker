@@ -22,6 +22,7 @@ import {
   updateProfile,
   EmailAuthProvider,
   reauthenticateWithCredential,
+  updatePassword,
   doc,
   getDoc,
   setDoc,
@@ -586,6 +587,33 @@ async function deleteUserDataAndAccount(user) {
   }
 }
 
+// Change the password. Returns { success, error } with error = key below settings.password
+async function changePassword(currentPassword, newPassword) {
+  if (blockDemoWrite(tr('settings.password.title', 'Passwort ändern'))) {
+    return { success: false };
+  }
+
+  const user = getCurrentUser();
+  if (!user) return { success: false, error: 'failed' };
+
+  try {
+    // Firebase only allows this shortly after a login
+    await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, currentPassword));
+    await updatePassword(user, newPassword);
+    return { success: true };
+  } catch (error) {
+    console.error('Change password error:', error);
+    const errors = {
+      'auth/wrong-password': 'wrongPassword',
+      'auth/invalid-credential': 'wrongPassword',
+      'auth/weak-password': 'tooShort',
+      'auth/too-many-requests': 'tooManyRequests',
+      'auth/network-request-failed': 'offline'
+    };
+    return { success: false, error: errors[error.code] || 'failed' };
+  }
+}
+
 let _deletionInProgress = false;
 
 // Delete user account
@@ -882,6 +910,7 @@ export {
   logoutUser,
   getUserData,
   updateUserData,
+  changePassword,
   deleteAccount,
   recordCraving,
   getCravingCount,

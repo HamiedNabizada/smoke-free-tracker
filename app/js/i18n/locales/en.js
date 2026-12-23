@@ -542,6 +542,10 @@ export default {
         },
         tips: {
             title: '💡 Tips for acute cravings',
+            nrt: {
+                title: 'Fast-acting nicotine replacement',
+                text: 'Mouth spray, lozenges or gum ease cravings. With the spray, half of the users had their craving cut in half after a little over 3 minutes (Hansson 2012). Ask your pharmacist for advice.'
+            },
             fiveMinRule: {
                 title: '5-minute rule',
                 text: 'Put the cigarette off for 5 minutes. Cravings come in waves and ebb away again.'
@@ -551,16 +555,17 @@ export default {
                 text: 'Drinking a large glass of water is a distraction.'
             },
             walk: {
-                title: 'Short walk',
-                text: 'Move for 5 to 15 minutes. In studies, this reduced cravings.'
+                title: 'Get moving',
+                text: 'Walk briskly or climb stairs for 5 to 15 minutes. In studies, this reduced cravings right away and for up to 30 minutes afterwards (Singh 2026).'
             },
             breathe: {
                 title: 'Deep breathing',
                 text: 'Breathe in and out slowly and deeply. It can calm you down.'
             },
             call: {
-                title: 'Call someone',
-                text: 'Call a supportive person and talk.'
+                title: 'Call and talk',
+                text: 'Call someone you trust. In Germany you can also call the free quitline (Mon–Thu 10 am–10 pm, Fri–Sun 10 am–6 pm).',
+                button: 'Call the German quitline'
             },
             snack: {
                 title: 'Healthy snack',
@@ -645,7 +650,8 @@ export default {
         },
         exercise: {
             badge: 'Movement',
-            source: 'In studies, 5 to 15 minutes of activity reduced cravings (Taylor et al. 2007)'
+            source: 'In studies, 5 to 15 minutes of activity reduced cravings (Taylor et al. 2007)',
+            nrt: 'Do you have nicotine spray, lozenges or gum at hand? Use them now as described in the package leaflet.'
         },
         breathing: {
             closeExercise: 'End exercise',
@@ -882,6 +888,20 @@ export default {
         account: {
             title: 'Account',
             loggedInAs: 'Logged in as:'
+        },
+        password: {
+            title: 'Change password',
+            current: 'Current password',
+            new: 'New password (at least 6 characters)',
+            repeat: 'Repeat new password',
+            save: 'Save password',
+            success: 'Your password has been changed.',
+            mismatch: 'The two new passwords do not match.',
+            tooShort: 'The new password must be at least 6 characters long.',
+            wrongPassword: 'The current password is wrong.',
+            tooManyRequests: 'Too many attempts. Please wait a few minutes.',
+            offline: 'No internet connection.',
+            failed: 'The password could not be changed. Please try again later.'
         },
         // Data section (HTML data-i18n keys)
         data: {

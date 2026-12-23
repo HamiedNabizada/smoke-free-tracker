@@ -237,6 +237,42 @@
     transform: none;
 }
 
+/* Change password */
+.change-password {
+    margin-top: 12px;
+}
+
+.change-password summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #5568d3;
+}
+
+.dark-mode .change-password summary {
+    color: #a3b4ff;
+}
+
+.change-password form {
+    margin-top: 15px;
+}
+
+.change-password-message {
+    margin-top: 10px;
+    color: #047857;
+}
+
+.change-password-message.error {
+    color: #c53030;
+}
+
+.dark-mode .change-password-message {
+    color: #6ee7b7;
+}
+
+.dark-mode .change-password-message.error {
+    color: #fc8181;
+}
+
 /* Notification Settings */
 .settings-description {
     color: #666;

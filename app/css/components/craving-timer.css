@@ -1278,3 +1278,14 @@
         font-size: 0.9rem;
     }
 }
+
+/* Nicotine replacement and quitline below the exercise */
+.sos-quick-help {
+    margin-bottom: 1rem;
+    padding: 1rem 1.25rem;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    color: white;
+    text-align: center;
+    line-height: 1.4;
+}

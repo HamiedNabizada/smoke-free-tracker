@@ -184,17 +184,17 @@
     text-align: center;
 }
 
-.stat-label {
+.game-stat .stat-label {
     display: block;
     font-size: 0.85rem;
     color: #666;
 }
 
-.dark-mode .stat-label {
+.dark-mode .game-stat .stat-label {
     color: #aaa;
 }
 
-.stat-value {
+.game-stat .stat-value {
     display: block;
     font-size: 1.8rem;
     font-weight: 700;

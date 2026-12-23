@@ -22,6 +22,7 @@ import { validateQuitDate } from './utils/smoking-phases.js';
 import { initializePreparation } from './ui/preparation.js';
 import { isPreparing } from './utils/preparation.js';
 import { setUserData, userData as currentUser } from './config.js';
+import { initializeChangePassword } from './ui/change-password.js';
 import { checkAuth, getUserData, updateUserData, logoutUser, isDemoMode, deleteAccount } from './firebase-auth.js';
 
 // Register Service Worker for PWA functionality
@@ -102,6 +103,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     }, 60000);
 
     initializeLogoutButton();
+
+    initializeChangePassword();
 
     // Add settings button handler
     const settingsBtn = document.getElementById('settingsBtn');
