@@ -11,9 +11,13 @@ import { updateHappeningNow } from './happening-now.js';
 import { checkMilestoneNotifications } from './notifications.js';
 import { t } from '../i18n/i18n.js';
 import { formatNumber } from '../i18n/formatters.js';
+import { updatePreparation } from './preparation.js';
 import { getMilestoneAccounts } from '../utils/smoking-phases.js';
 
 export function updateDashboard() {
+    // Rauchstopp erst geplant: nur Countdown und Vorbereitung
+    if (updatePreparation()) return;
+
     const stats = calculateStats();
 
     // Update daily motivation

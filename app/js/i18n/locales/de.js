@@ -171,19 +171,34 @@ export default {
 
     // Login
     login: {
+        title: 'Anmelden',
+        username: 'Benutzername',
+        password: 'Passwort',
+        noAccount: 'Noch kein Account?',
+        registerLink: 'Jetzt registrieren',
+        or: 'oder',
         button: 'Anmelden',
         loggingIn: 'Anmelden...',
         tooManyAttempts: 'Zu viele Login-Versuche. Bitte warte {time}.',
         tooManyFailed: 'Zu viele fehlgeschlagene Versuche. Bitte warte {time}.',
         attemptsRemaining: '{count} Versuche übrig',
-        loadingDemo: 'Lade Demo...',
         tryDemo: 'Erst mal ausprobieren',
-        demoNotSetup: 'Demo-Account ist noch nicht eingerichtet. Bitte kontaktiere den Support.',
-        demoError: 'Fehler beim Demo-Login: {message}'
     },
 
     // Register
     register: {
+        title: 'Registrierung',
+        usernameHint: '3-50 Zeichen, keine E-Mail erforderlich',
+        passwordHint: 'Mindestens 6 Zeichen',
+        quitDate: 'Rauchstopp-Datum und Uhrzeit',
+        quitDateHint: 'Du planst erst? Dann wähle einen Tag in der Zukunft.',
+        cigarettesPerDay: 'Zigaretten pro Tag (vorher)',
+        pricePerPack: 'Preis pro Packung (€)',
+        cigarettesPerPack: 'Zigaretten pro Packung',
+        consent: 'Ich stimme der Speicherung meiner Daten zu',
+        privacy: 'Datenschutzerklärung',
+        haveAccount: 'Bereits registriert?',
+        loginLink: 'Jetzt anmelden',
         button: 'Registrieren',
         registering: 'Registriere...',
         tooManyAttempts: 'Zu viele Registrierungsversuche. Bitte warte {time}.',
@@ -192,7 +207,6 @@ export default {
         validation: {
             usernameLength: 'Benutzername muss zwischen 3 und 50 Zeichen lang sein',
             usernameChars: 'Benutzername darf nur Buchstaben, Zahlen, _ und - enthalten',
-            quitDateFuture: 'Rauchstopp-Datum darf nicht in der Zukunft liegen',
             cigarettesPerDay: 'Zigaretten pro Tag muss zwischen 1 und 200 liegen',
             pricePerPack: 'Preis pro Packung muss mindestens 0 sein',
             cigarettesPerPack: 'Zigaretten pro Packung muss zwischen 1 und 100 liegen',
@@ -486,6 +500,30 @@ export default {
     },
 
     // SOS / Help
+    preparation: {
+        title: 'Dein Rauchstopp ist geplant',
+        date: 'Los geht es am {date}',
+        quitNow: 'Ich höre jetzt schon auf',
+        quitNowConfirm: 'Rauchstopp auf jetzt setzen und mit dem Zählen beginnen?',
+        sources: 'Quellen zu diesen Tipps',
+        nrt: {
+            title: 'Nikotinersatz besorgen',
+            text: 'Pflaster, Kaugummi oder Spray erhöhen die Erfolgsrate um 50 bis 60 %. Pflaster plus ein schnelles Mittel wirkt besser als eines allein. Lass dich in der Apotheke oder Arztpraxis beraten.'
+        },
+        phone: {
+            title: 'Beratung holen',
+            text: 'Mehrere Beratungsgespräche am Telefon verbessern die Aussichten. Das Rauchfrei-Telefon ist kostenlos:'
+        },
+        home: {
+            title: 'Vorräte weg',
+            text: 'Entsorge am Abend vorher Zigaretten, Feuerzeuge und Aschenbecher.'
+        },
+        plan: {
+            title: 'Schwierige Momente planen',
+            text: 'Überlege dir, was du nach dem Essen, beim Kaffee oder bei Stress statt einer Zigarette machst. Die Übungen im Hilfe-Tab kannst du jetzt schon ausprobieren.'
+        }
+    },
+
     sos: {
         button: 'Akutes Verlangen',
         buttonHint: 'Klicke hier für sofortige Unterstützung mit einem 5-Minuten-Timer',
@@ -931,7 +969,8 @@ export default {
         deleteConfirm: 'Bist du sicher? Diese Aktion kann nicht rückgängig gemacht werden.',
         validation: {
             quitDateInvalid: 'Bitte gib ein gültiges Rauchstopp-Datum ein.',
-            quitDateInFuture: 'Das Rauchstopp-Datum darf nicht in der Zukunft liegen.',
+            quitDateTooFar: 'Das Rauchstopp-Datum darf höchstens ein Jahr in der Zukunft liegen.',
+            quitDateFutureConfirm: 'Dieses Datum liegt in der Zukunft. Die App zeigt dann nur den Countdown und zählt ab diesem Tag neu. Wirklich ändern?',
             quitDateAfterPhase: 'Das Rauchstopp-Datum darf nicht nach dem Beginn einer Raucherphase liegen. Passe zuerst die Raucherphasen an.'
         }
     },
@@ -1775,7 +1814,7 @@ export default {
             easier: 'Bleib dran - es wird jeden Tag leichter!',
             future: 'Du investierst in deine Zukunft!',
             proud: 'Stolz auf dich - weiter so!',
-            lungs: 'Deine Lunge regeneriert sich jeden Tag mehr!',
+            lungs: 'Jeder Tag ohne Rauch zählt für deine Lunge!',
             roleModel: 'Du bist ein Vorbild für andere!',
             freedom: 'Freiheit statt Abhängigkeit - du schaffst das!'
         },

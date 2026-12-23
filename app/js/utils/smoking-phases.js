@@ -11,6 +11,7 @@
 import { healthMilestones } from '../data/milestones.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const MAX_PLAN_DAYS = 366;
 
 function toMs(value) {
     if (!value) return NaN;
@@ -37,8 +38,8 @@ function normalizePhases(phases, quitMs, nowMs) {
  * }}
  */
 export function computeTimeline(quitDate, phases, now = new Date(), milestones = healthMilestones) {
-    const quitMs = toMs(quitDate);
     const nowMs = now instanceof Date ? now.getTime() : now;
+    const quitMs = Math.min(toMs(quitDate), nowMs); // geplanter Rauchstopp: alles bei 0
     const list = normalizePhases(phases, quitMs, nowMs);
 
     const accounts = {};
@@ -175,14 +176,14 @@ export function validatePhases(phases, quitDate, now = new Date()) {
 }
 
 /**
- * Rauchstopp-Datum darf nicht in der Zukunft und nicht nach einer Phase liegen.
+ * Rauchstopp-Datum darf höchstens ein Jahr in der Zukunft und nicht nach dem Beginn einer Phase liegen.
  * @returns {string|null} Fehlerschlüssel oder null
  */
 export function validateQuitDate(quitDate, phases, now = new Date()) {
     const nowMs = now instanceof Date ? now.getTime() : now;
     const quitMs = toMs(quitDate);
     if (isNaN(quitMs)) return 'quitDateInvalid';
-    if (quitMs > nowMs) return 'quitDateInFuture';
+    if (quitMs > nowMs + MAX_PLAN_DAYS * DAY_MS) return 'quitDateTooFar';
     if (Array.isArray(phases) && phases.some(p => toMs(p.start) < quitMs)) return 'quitDateAfterPhase';
     return null;
 }

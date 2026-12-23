@@ -1,0 +1,63 @@
+/* Vorbereitung: Rauchstopp-Datum in der Zukunft */
+.preparation-card {
+    display: none;
+}
+
+.prep-mode .preparation-card {
+    display: block;
+}
+
+.prep-mode #panel-overview > *:not(.preparation-card),
+.prep-mode .tab-button[data-tab="milestones"],
+.prep-mode .tab-button[data-tab="achievements"],
+.prep-mode .tab-button[data-tab="statistics"],
+.prep-mode #shareBtn,
+.prep-mode #smokingPhasesSection {
+    display: none !important;
+}
+
+.preparation-countdown {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #667eea;
+    line-height: 1.2;
+    margin: 10px 0 4px;
+}
+
+.preparation-date {
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+.preparation-tips {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+}
+
+.preparation-tips li {
+    padding: 14px 0;
+    border-top: 1px solid rgba(128, 128, 128, 0.25);
+    line-height: 1.5;
+}
+
+.preparation-tips strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.preparation-tips a,
+.preparation-sources a {
+    color: #667eea;
+}
+
+.preparation-sources {
+    margin-top: 14px;
+    font-size: 0.9rem;
+}
+
+body.dark-mode .preparation-countdown,
+body.dark-mode .preparation-tips a,
+body.dark-mode .preparation-sources a {
+    color: #a3b4ff;
+}

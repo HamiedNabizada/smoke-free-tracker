@@ -3,7 +3,9 @@
  * Handles push notifications permission, settings, and scheduling
  */
 
-import { auth, db, isDemoMode, blockDemoWrite, checkWriteLimit, incrementWriteCount } from '../firebase-auth.js';
+import { getCurrentUser, db, isDemoMode, blockDemoWrite, checkWriteLimit, incrementWriteCount } from '../firebase-auth.js';
+import { userData } from '../config.js';
+import { isPreparing } from '../utils/preparation.js';
 import { doc, getDoc, updateDoc } from '../firebase-init.js';
 import { t, isInitialized } from '../i18n/i18n.js';
 import { localDateKey } from '../utils/date.js';
@@ -28,7 +30,7 @@ let notificationSettings = {
  * Initialize notification settings
  */
 export async function initializeNotifications() {
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     if (!user) return;
 
     // Load settings from Firestore
@@ -66,7 +68,7 @@ export async function showAppNotification(title, options) {
  * Load notification settings from Firestore
  */
 async function loadNotificationSettings() {
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     if (!user) return;
 
     // Demo mode: use disabled notifications (demo data)
@@ -113,7 +115,7 @@ async function loadNotificationSettings() {
  * Save notification settings to Firestore (with rate limiting)
  */
 async function saveNotificationSettings() {
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     if (!user) return;
 
     // Block write in demo mode
@@ -277,7 +279,7 @@ export async function checkMilestoneNotifications(currentMilestone) {
     if (!notificationSettings.enabled || !notificationSettings.milestones) return;
     if (Notification.permission !== 'granted') return;
 
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     if (!user) return;
 
     // Skip in demo mode
@@ -341,13 +343,14 @@ function scheduleDailyMotivation() {
  * Send today's motivation if it is due and has not been sent yet
  */
 async function checkTodaysMotivation() {
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     if (!user) return;
 
     // Skip in demo mode
     if (isDemoMode()) return;
 
     const now = new Date();
+    if (isPreparing(userData.quitDate, now)) return; // Texte gehen vom Rauchstopp aus
     const today = localDateKey(now);
     if (now.getHours() < 10 || motivationDoneDate === today) return;
     motivationDoneDate = today;
@@ -372,7 +375,7 @@ async function sendDailyMotivation() {
     if (!notificationSettings.enabled || !notificationSettings.dailyMotivation) return;
     if (Notification.permission !== 'granted') return;
 
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     if (!user) return;
 
     // Skip in demo mode
@@ -385,7 +388,7 @@ async function sendDailyMotivation() {
         tr('notifications.motivation.easier', 'Bleib dran - es wird jeden Tag leichter!'),
         tr('notifications.motivation.future', 'Du investierst in deine Zukunft!'),
         tr('notifications.motivation.proud', 'Stolz auf dich - weiter so!'),
-        tr('notifications.motivation.lungs', 'Deine Lunge regeneriert sich jeden Tag mehr!'),
+        tr('notifications.motivation.lungs', 'Jeder Tag ohne Rauch zählt für deine Lunge!'),
         tr('notifications.motivation.roleModel', 'Du bist ein Vorbild für andere!'),
         tr('notifications.motivation.freedom', 'Freiheit statt Abhängigkeit - du schaffst das!')
     ];

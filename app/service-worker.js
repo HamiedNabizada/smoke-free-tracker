@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'byebyesmoke-v16';
+const CACHE_VERSION = 'byebyesmoke-v17';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DYNAMIC_CACHE = `${CACHE_VERSION}-dynamic`;
 const CDN_CACHE = `${CACHE_VERSION}-cdn`;
@@ -14,7 +14,7 @@ const STATIC_ASSETS = [
   './register.html',
   './manifest.json',
   './styles.css',
-  './logo.png'
+  './logo_small.png'
 ];
 
 // Additional assets to cache after install (progressive enhancement)

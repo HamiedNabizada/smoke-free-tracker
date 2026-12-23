@@ -19,6 +19,8 @@ import { initializeOfflineQueue } from './utils/offline-queue.js';
 import { initializePerformanceMonitoring } from './utils/performance.js';
 import { initializeSmokingPhases, setSmokingPhaseData } from './ui/smoking-phases.js';
 import { validateQuitDate } from './utils/smoking-phases.js';
+import { initializePreparation } from './ui/preparation.js';
+import { isPreparing } from './utils/preparation.js';
 import { setUserData, userData as currentUser } from './config.js';
 import { checkAuth, getUserData, updateUserData, logoutUser, isDemoMode, deleteAccount } from './firebase-auth.js';
 
@@ -83,10 +85,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     initializeStreak();
     await initializeProgressGoals();
     updateDashboard();
-    initializeWeeklySummary();
+    if (!isPreparing(currentUser.quitDate)) initializeWeeklySummary();
     initializeMiniGames();
     initializeLotusPreview();
     initializeSmokingPhases({ getUserData, updateUserData });
+    initializePreparation({ updateUserData });
     initializeOfflineQueue();
     initializePerformanceMonitoring();
 
@@ -158,10 +161,16 @@ document.addEventListener('DOMContentLoaded', async () => {
                     cigarettes_per_pack: parseInt(document.getElementById('settingsCigarettesPerPack').value)
                 };
 
-                // Rauchstopp-Datum: nicht in der Zukunft, nicht nach dem Beginn einer Raucherphase
+                // Rauchstopp-Datum: höchstens ein Jahr voraus, nicht nach dem Beginn einer Raucherphase
                 const quitDateError = validateQuitDate(updates.quit_date, currentUser.smokingPhases);
                 if (quitDateError) {
                     alert(t(`settings.validation.${quitDateError}`));
+                    return;
+                }
+
+                // Aus einem laufenden Rauchstopp zurück in die Planung nur mit Rückfrage
+                if (isPreparing(updates.quit_date) && !isPreparing(currentUser.quitDate)
+                    && !confirm(t('settings.validation.quitDateFutureConfirm'))) {
                     return;
                 }
 

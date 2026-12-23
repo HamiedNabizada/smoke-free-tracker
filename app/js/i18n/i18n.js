@@ -24,10 +24,18 @@ const STORAGE_KEY = 'locale';
 
 /**
  * Initialize i18n system
- * Priority: localStorage > browser language > 'de'
+ * Priority: ?lang= (Link von der Landing Page) > localStorage > browser language > 'de'
  */
 export async function initializeI18n() {
-    // 1. Check localStorage
+    // 1. Link with ?lang=en|de, then localStorage
+    const pageUrl = new URL(window.location.href);
+    const requested = pageUrl.searchParams.get('lang');
+    if (requested !== null) {
+        if (SUPPORTED_LOCALES.includes(requested)) localStorage.setItem(STORAGE_KEY, requested);
+        // Remove it, otherwise a reload would undo a later language change
+        pageUrl.searchParams.delete('lang');
+        window.history.replaceState(null, '', pageUrl);
+    }
     const saved = localStorage.getItem(STORAGE_KEY);
 
     // 2. Detect browser language

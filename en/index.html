@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free quit-smoking app: money saved, 18 health milestones with sources, and help with cravings. A relapse does not erase your progress.">
+    <meta name="keywords" content="quit smoking, smoke free, stop smoking app, smoking relapse">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://byebyesmoke.de/en/">
+    <meta property="og:title" content="ByeByeSmoke: Quit smoking without starting from zero after every relapse">
+    <meta property="og:description" content="Free quit-smoking app: money saved, 18 health milestones with sources, and help with cravings. A relapse does not erase your progress.">
+    <meta property="og:image" content="https://byebyesmoke.de/share.jpg">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://byebyesmoke.de/en/">
+    <meta name="twitter:title" content="ByeByeSmoke: Quit smoking without starting from zero after every relapse">
+    <meta name="twitter:description" content="Free quit-smoking app: money saved, 18 health milestones with sources, and help with cravings. A relapse does not erase your progress.">
+    <meta name="twitter:image" content="https://byebyesmoke.de/share.jpg">
+
+    <title>ByeByeSmoke: Free quit-smoking app</title>
+    <link rel="stylesheet" href="../landing.css">
+    <link rel="canonical" href="https://byebyesmoke.de/en/">
+    <link rel="alternate" hreflang="de" href="https://byebyesmoke.de/">
+    <link rel="alternate" hreflang="en" href="https://byebyesmoke.de/en/">
+    <link rel="alternate" hreflang="x-default" href="https://byebyesmoke.de/en/">
+    <script src="../landing.js" defer></script>
+    <link rel="icon" type="image/png" href="../app/icon.png">
+</head>
+<body>
+    <main>
+    <!-- Hero Section -->
+    <section class="hero">
+        <a class="lang-link" href="../" hreflang="de" lang="de">Deutsch</a>
+        <div class="hero-content">
+            <img src="../app/logo_small.png" alt="ByeByeSmoke" class="hero-logo">
+            <h1 class="hero-title">Quit smoking without starting from zero after every relapse</h1>
+            <p class="hero-subtitle">ByeByeSmoke shows what you save and which changes in your body are backed by studies. Free, no ads.</p>
+
+            <form class="savings" id="savings" data-locale="en-GB">
+                <h2>What would you save?</h2>
+                <div class="savings-inputs">
+                    <label>Cigarettes per day
+                        <input type="number" id="savingsCigarettes" value="20" min="1" max="200" inputmode="numeric">
+                    </label>
+                    <label>Price per pack (€)
+                        <input type="number" id="savingsPrice" value="8.05" min="0" max="100" step="0.05" inputmode="decimal">
+                    </label>
+                </div>
+                <div class="savings-results" aria-live="polite">
+                    <p><strong id="savingsMonth">€245</strong> per month</p>
+                    <p><strong id="savingsYear">€2,938</strong> per year</p>
+                </div>
+                <p class="savings-note">Based on 20 cigarettes per pack</p>
+            </form>
+
+            <div class="hero-cta">
+                <a href="../app/register.html?lang=en" class="btn btn-primary">Start for free</a>
+                <a href="../app/index.html?demo=1&amp;lang=en" class="btn btn-secondary">View demo</a>
+            </div>
+            <p class="hero-login">Already signed up? <a href="../app/login.html?lang=en">Log in</a></p>
+        </div>
+        <div class="hero-background"></div>
+    </section>
+
+    <!-- App Demo Section -->
+    <section class="app-demo">
+        <div class="container">
+            <h2 class="section-title">What the app looks like</h2>
+            <p class="section-subtitle">The main features</p>
+
+            <div class="demo-container">
+                <!-- Phone Mockup -->
+                <div class="phone-mockup">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+                        <!-- Screen 1: Dashboard -->
+                        <div class="demo-screen active" data-screen="1">
+                            <div class="demo-header">
+                                <div class="demo-logo-small">ByeByeSmoke</div>
+                            </div>
+                            <div class="demo-motivation">
+                                <span class="demo-emoji">💪</span>
+                                <span>You can do this!</span>
+                            </div>
+                            <div class="demo-stats-grid">
+                                <div class="demo-stat">
+                                    <div class="demo-stat-icon">📅</div>
+                                    <div class="demo-stat-value">24</div>
+                                    <div class="demo-stat-label">Days smoke-free</div>
+                                </div>
+                                <div class="demo-stat">
+                                    <div class="demo-stat-icon">💰</div>
+                                    <div class="demo-stat-value">€116</div>
+                                    <div class="demo-stat-label">Saved</div>
+                                </div>
+                                <div class="demo-stat">
+                                    <div class="demo-stat-icon">🚬</div>
+                                    <div class="demo-stat-value">288</div>
+                                    <div class="demo-stat-label">Not smoked</div>
+                                </div>
+                                <div class="demo-stat">
+                                    <div class="demo-stat-icon">⏳</div>
+                                    <div class="demo-stat-value">4 days</div>
+                                    <div class="demo-stat-label">Life gained</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Screen 2: Health Milestones -->
+                        <div class="demo-screen" data-screen="2">
+                            <div class="demo-header">
+                                <div class="demo-logo-small">Milestones</div>
+                            </div>
+                            <div class="demo-milestone completed">
+                                <span class="milestone-check">✓</span>
+                                <div class="milestone-info">
+                                    <div class="milestone-title">8–24 hours</div>
+                                    <div class="milestone-desc">CO level normal</div>
+                                </div>
+                            </div>
+                            <div class="demo-milestone completed">
+                                <span class="milestone-check">✓</span>
+                                <div class="milestone-info">
+                                    <div class="milestone-title">1–3 days</div>
+                                    <div class="milestone-desc">Nicotine out of the blood</div>
+                                </div>
+                            </div>
+                            <div class="demo-milestone completed">
+                                <span class="milestone-check">✓</span>
+                                <div class="milestone-info">
+                                    <div class="milestone-title">1 week</div>
+                                    <div class="milestone-desc">Toughest withdrawal phase over</div>
+                                </div>
+                            </div>
+                            <div class="demo-milestone current">
+                                <span class="milestone-icon">🎯</span>
+                                <div class="milestone-info">
+                                    <div class="milestone-title">2–4 weeks</div>
+                                    <div class="milestone-desc">Withdrawal fades</div>
+                                </div>
+                                <div class="milestone-progress">
+                                    <div class="milestone-bar" style="width: 80%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Screen 3: SOS Timer -->
+                        <div class="demo-screen" data-screen="3">
+                            <div class="demo-sos-header">
+                                <div class="demo-breathing-circle"></div>
+                                <div class="demo-timer">4:32</div>
+                                <div class="demo-timer-label">Breathe in...</div>
+                            </div>
+                            <div class="demo-tip-card">
+                                <div class="demo-tip-icon">🫁</div>
+                                <div class="demo-tip-text">Breathe in deeply and out slowly. You are stronger than the craving!</div>
+                            </div>
+                            <div class="demo-sos-tabs">
+                                <span class="demo-tab active">💡 Tips</span>
+                                <span class="demo-tab">🧘 Breathe</span>
+                                <span class="demo-tab">🎮 Games</span>
+                            </div>
+                        </div>
+
+                        <!-- Screen 4: Statistics -->
+                        <div class="demo-screen" data-screen="4">
+                            <div class="demo-header">
+                                <div class="demo-logo-small">Statistics</div>
+                            </div>
+                            <div class="demo-lotus">
+                                <div class="demo-lotus-icon">🪷</div>
+                                <div class="demo-lotus-score">5/18</div>
+                                <div class="demo-lotus-label">Milestones</div>
+                            </div>
+                            <div class="demo-chart">
+                                <div class="chart-bar" style="height: 30%"></div>
+                                <div class="chart-bar" style="height: 45%"></div>
+                                <div class="chart-bar" style="height: 60%"></div>
+                                <div class="chart-bar" style="height: 55%"></div>
+                                <div class="chart-bar" style="height: 75%"></div>
+                                <div class="chart-bar" style="height: 85%"></div>
+                                <div class="chart-bar active" style="height: 100%"></div>
+                            </div>
+                            <div class="demo-chart-label">Progress, last 7 days</div>
+                        </div>
+                    </div>
+                    <div class="phone-home-indicator"></div>
+                </div>
+
+                <!-- Feature Labels -->
+                <div class="demo-labels">
+                    <div class="demo-label active" data-screen="1">
+                        <div class="label-dot"></div>
+                        <div class="label-content">
+                            <h3>Dashboard</h3>
+                            <p>Your key numbers at a glance</p>
+                        </div>
+                    </div>
+                    <div class="demo-label" data-screen="2">
+                        <div class="label-dot"></div>
+                        <div class="label-content">
+                            <h3>Health milestones</h3>
+                            <p>With time span and source</p>
+                        </div>
+                    </div>
+                    <div class="demo-label" data-screen="3">
+                        <div class="label-dot"></div>
+                        <div class="label-content">
+                            <h3>SOS help</h3>
+                            <p>Timer and breathing exercises for cravings</p>
+                        </div>
+                    </div>
+                    <div class="demo-label" data-screen="4">
+                        <div class="label-dot"></div>
+                        <div class="label-content">
+                            <h3>Statistics</h3>
+                            <p>Progress chart and lotus</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why ByeByeSmoke?</h2>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔁</div>
+                    <h3>A relapse does not erase everything</h3>
+                    <p>Log the smoking phase and carry on. Your smoke-free days, the money you saved and the memory of milestones you reached all stay.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔬</div>
+                    <h3>18 milestones with evidence</h3>
+                    <p>From 20 minutes to 20 years, each with a typical time span and a study. You will not find figures like “lungs 60% recovered” here, because nobody can measure them. <a href="../app/quellen.html">See all sources</a> (in German)</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🆘</div>
+                    <h3>Help with cravings</h3>
+                    <p>A 5-minute timer with breathing exercises and small games gets you through the moment.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗓️</div>
+                    <h3>For planning ahead, too</h3>
+                    <p>Set a day in the future. Until then you get a countdown and tips, for example on nicotine replacement and counselling.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Little data</h3>
+                    <p>You do not need an email address. We store your username, smoking details, settings and counted cravings with Google Firebase. You can export and delete everything. <a href="../app/datenschutz.html">Privacy policy</a> (in German)</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💯</div>
+                    <h3>Free</h3>
+                    <p>No ads, no premium version. Runs in the browser and can be installed on your phone, in English and German and with a dark mode.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How it works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Sign up</h3>
+                    <p>Pick a username and enter your quit day, past or planned.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Follow your progress</h3>
+                    <p>See how much money you have saved and which milestones you have reached.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Keep going</h3>
+                    <p>Use the timer when a craving hits. And if you do smoke, log it and carry on.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 class="section-title-white">Did you know?</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">131,000</div>
+                    <div class="stat-label">deaths from smoking per year in Germany (DKFZ 2025)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">-10 years</div>
+                    <div class="stat-label">Shorter life expectancy for smokers (Jha 2013)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3–5%</div>
+                    <div class="stat-label">stay smoke-free for 6 to 12 months without help (Hughes 2004). So relapse is normal, and getting help pays off.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to quit?</h2>
+            <p>All you need is a username and a password. If you live in Germany, the national quitline offers free personal advice: <a href="tel:08008313131">0800 8 31 31 31</a>.</p>
+            <div class="cta-buttons">
+                <a href="../app/register.html?lang=en" class="btn btn-primary btn-large">Sign up for free</a>
+                <a href="../app/index.html?demo=1&amp;lang=en" class="btn btn-secondary-outline btn-large">View demo</a>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="../app/logo_small.png" alt="ByeByeSmoke" class="footer-logo-img">
+                    <p class="footer-tagline">Not a substitute for medical advice</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="../app/impressum.html">Legal notice (German)</a></li>
+                            <li><a href="../app/datenschutz.html">Privacy (German)</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>App</h4>
+                        <ul>
+                            <li><a href="../app/register.html?lang=en">Sign up</a></li>
+                            <li><a href="../app/login.html?lang=en">Log in</a></li>
+                            <li><a href="../app/index.html?demo=1&amp;lang=en">Demo</a></li>
+                            <li><a href="../app/quellen.html">Sources (German)</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025–2026 ByeByeSmoke. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

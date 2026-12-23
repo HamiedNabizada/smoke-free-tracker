@@ -57,15 +57,20 @@ body {
 }
 
 .hero-logo {
-    max-width: 400px;
+    width: 280px;
+    max-width: 100%;
     height: auto;
     margin-bottom: 30px;
-    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+    padding: 12px 22px;
+    background: white;
+    border-radius: 18px;
     animation: fadeInDown 1s ease-out;
 }
 
 .hero-title {
-    font-size: 3.5rem;
+    font-size: 3rem;
+    line-height: 1.15;
+    text-wrap: balance;
     font-weight: 800;
     color: white;
     margin-bottom: 20px;
@@ -76,7 +81,7 @@ body {
 .hero-subtitle {
     font-size: 1.4rem;
     color: rgba(255, 255, 255, 0.95);
-    margin-bottom: 40px;
+    margin-bottom: 30px;
     max-width: 600px;
     margin-left: auto;
     margin-right: auto;
@@ -90,6 +95,98 @@ body {
     justify-content: center;
     flex-wrap: wrap;
     animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+.lang-link {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 3;
+    padding: 10px 12px;
+    color: white;
+}
+
+.hero-login {
+    margin-top: 18px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-login a {
+    color: white;
+    font-weight: 600;
+}
+
+a[href^="tel:"] {
+    white-space: nowrap;
+}
+
+/* Sparrechner */
+.savings {
+    max-width: 520px;
+    margin: 0 auto 30px;
+    padding: 24px;
+    background: white;
+    color: #333;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.savings h2 {
+    font-size: 1.25rem;
+    margin-bottom: 14px;
+}
+
+.savings-inputs,
+.savings-results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.savings-inputs label {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.savings-inputs input {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 1.1rem;
+    border: 2px solid #d5d9e5;
+    border-radius: 10px;
+}
+
+.savings-inputs input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.savings-results {
+    margin-top: 16px;
+}
+
+.savings-results strong {
+    display: block;
+    font-size: 1.9rem;
+    line-height: 1.2;
+    color: #5a3d94;
+    font-variant-numeric: tabular-nums;
+}
+
+.savings-note {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.feature-card a,
+.cta-section p a {
+    color: #5568d3;
 }
 
 /* Buttons */
@@ -1059,7 +1156,7 @@ body {
     }
 
     .hero-logo {
-        max-width: 200px;
+        width: 210px;
         margin-bottom: 20px;
     }
 
@@ -1250,7 +1347,7 @@ body {
     }
 
     .hero-logo {
-        max-width: 160px;
+        width: 190px;
         margin-bottom: 15px;
     }
 
@@ -1343,5 +1440,12 @@ body {
 
     .footer-logo-img {
         max-width: 180px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero *,
+    .feature-icon {
+        animation: none;
     }
 }

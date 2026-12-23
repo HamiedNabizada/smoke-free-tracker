@@ -223,10 +223,12 @@ describe('Validierung', () => {
         expect(validatePhases([{ start: 'kaputt', end: null }], quit, now)).toBe('invalidDate');
     });
 
-    it('Rauchstopp-Datum: nicht in der Zukunft, nicht nach einer Phase', () => {
+    it('Rauchstopp-Datum: höchstens ein Jahr voraus, nicht nach einer Phase', () => {
         const phases = [{ start: local(10), end: local(20) }];
         expect(validateQuitDate(local(5), phases, now)).toBeNull();
-        expect(validateQuitDate(local(201), [], now)).toBe('quitDateInFuture');
+        expect(validateQuitDate(local(201), [], now)).toBeNull();
+        expect(validateQuitDate(local(201), phases, now)).toBe('quitDateAfterPhase');
+        expect(validateQuitDate(local(600), [], now)).toBe('quitDateTooFar');
         expect(validateQuitDate(local(11), phases, now)).toBe('quitDateAfterPhase');
         expect(validateQuitDate('', [], now)).toBe('quitDateInvalid');
     });

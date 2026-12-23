@@ -115,33 +115,33 @@
         <div style="text-align: center; margin-bottom: 20px;">
             <img src="logo_small.png" alt="ByeByeSmoke Logo" style="max-width: 300px; height: auto;">
         </div>
-        <h2 style="text-align: center; color: #333; margin-bottom: 30px;">Login</h2>
+        <h2 style="text-align: center; color: #333; margin-bottom: 30px;" data-i18n="login.title">Anmelden</h2>
 
         <div class="error-message" id="errorMessage"></div>
 
         <form id="loginForm">
             <div class="form-group">
-                <label for="username">Benutzername</label>
+                <label for="username" data-i18n="login.username">Benutzername</label>
                 <input type="text" id="username" name="username" required autofocus>
             </div>
 
             <div class="form-group">
-                <label for="password">Passwort</label>
+                <label for="password" data-i18n="login.password">Passwort</label>
                 <input type="password" id="password" name="password" required>
             </div>
 
-            <button type="submit" class="btn-primary" id="loginBtn">Anmelden</button>
+            <button type="submit" class="btn-primary" id="loginBtn" data-i18n="login.button">Anmelden</button>
         </form>
 
-        <div class="demo-divider">oder</div>
+        <div class="demo-divider" data-i18n="login.or">oder</div>
 
         <button class="demo-btn" id="demoBtn">
             <span class="demo-btn-icon">👀</span>
-            <span>Erst mal ausprobieren</span>
+            <span data-i18n="login.tryDemo">Erst mal ausprobieren</span>
         </button>
 
         <div class="auth-link">
-            Noch kein Account? <a href="register.html">Jetzt registrieren</a>
+            <span data-i18n="login.noAccount">Noch kein Account?</span> <a href="register.html" data-i18n="login.registerLink">Jetzt registrieren</a>
         </div>
 
         <div class="auth-footer-links">

@@ -170,19 +170,34 @@ export default {
 
     // Login
     login: {
+        title: 'Log in',
+        username: 'Username',
+        password: 'Password',
+        noAccount: 'No account yet?',
+        registerLink: 'Sign up now',
+        or: 'or',
         button: 'Log in',
         loggingIn: 'Logging in...',
         tooManyAttempts: 'Too many login attempts. Please wait {time}.',
         tooManyFailed: 'Too many failed attempts. Please wait {time}.',
         attemptsRemaining: '{count} attempts remaining',
-        loadingDemo: 'Loading demo...',
         tryDemo: 'Try it first',
-        demoNotSetup: 'Demo account is not set up yet. Please contact support.',
-        demoError: 'Demo login error: {message}'
     },
 
     // Register
     register: {
+        title: 'Sign up',
+        usernameHint: '3-50 characters, no email needed',
+        passwordHint: 'At least 6 characters',
+        quitDate: 'Quit date and time',
+        quitDateHint: 'Still planning? Pick a day in the future.',
+        cigarettesPerDay: 'Cigarettes per day (before)',
+        pricePerPack: 'Price per pack (€)',
+        cigarettesPerPack: 'Cigarettes per pack',
+        consent: 'I agree to my data being stored',
+        privacy: 'privacy policy, in German',
+        haveAccount: 'Already signed up?',
+        loginLink: 'Log in now',
         button: 'Register',
         registering: 'Registering...',
         tooManyAttempts: 'Too many registration attempts. Please wait {time}.',
@@ -191,7 +206,6 @@ export default {
         validation: {
             usernameLength: 'Username must be between 3 and 50 characters',
             usernameChars: 'Username may only contain letters, numbers, _ and -',
-            quitDateFuture: 'Quit date cannot be in the future',
             cigarettesPerDay: 'Cigarettes per day must be between 1 and 200',
             pricePerPack: 'Price per pack must be at least 0',
             cigarettesPerPack: 'Cigarettes per pack must be between 1 and 100',
@@ -485,6 +499,30 @@ export default {
     },
 
     // SOS / Help
+    preparation: {
+        title: 'Your quit day is planned',
+        date: 'You start on {date}',
+        quitNow: 'I am quitting right now',
+        quitNowConfirm: 'Set your quit date to now and start counting?',
+        sources: 'Sources for these tips (in German)',
+        nrt: {
+            title: 'Get nicotine replacement',
+            text: 'Patches, gum or spray increase the success rate by 50 to 60%. A patch plus a fast-acting product works better than one alone. Ask your pharmacist or doctor for advice.'
+        },
+        phone: {
+            title: 'Get counselling',
+            text: 'Several counselling calls improve your chances. The German quitline is free of charge:'
+        },
+        home: {
+            title: 'Clear your supplies',
+            text: 'The evening before, throw out cigarettes, lighters and ashtrays.'
+        },
+        plan: {
+            title: 'Plan for difficult moments',
+            text: 'Decide what you will do instead of smoking after meals, with coffee or under stress. You can already try the exercises in the help tab.'
+        }
+    },
+
     sos: {
         button: 'Acute craving',
         buttonHint: 'Click here for immediate support with a 5-minute timer',
@@ -930,7 +968,8 @@ export default {
         deleteConfirm: 'Are you sure? This action cannot be undone.',
         validation: {
             quitDateInvalid: 'Please enter a valid quit date.',
-            quitDateInFuture: 'The quit date cannot be in the future.',
+            quitDateTooFar: 'The quit date can be at most one year in the future.',
+            quitDateFutureConfirm: 'This date is in the future. The app will only show the countdown and start counting again from that day. Change it anyway?',
             quitDateAfterPhase: 'The quit date cannot be after the start of a smoking phase. Please adjust your smoking phases first.'
         }
     },
@@ -1774,7 +1813,7 @@ export default {
             easier: 'Keep going - it gets easier every day!',
             future: 'You are investing in your future!',
             proud: 'Proud of you - keep it up!',
-            lungs: 'Your lungs are regenerating more every day!',
+            lungs: 'Every smoke-free day counts for your lungs!',
             roleModel: 'You are a role model for others!',
             freedom: 'Freedom instead of addiction - you can do it!'
         },

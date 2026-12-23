@@ -4,7 +4,10 @@
 
 import { checkRateLimit, recordFailedAttempt, recordSuccessfulAttempt, formatRemainingTime } from './utils/rate-limiter.js';
 import { registerUser } from './firebase-auth.js';
-import { t, isInitialized } from './i18n/i18n.js';
+import { validateQuitDate } from './utils/smoking-phases.js';
+import { t, isInitialized, initializeI18n } from './i18n/i18n.js';
+
+initializeI18n();
 
 // Helper for translation with fallback
 function tr(key, fallback, params = {}) {
@@ -58,11 +61,10 @@ form.addEventListener('submit', async (e) => {
         return;
     }
 
-    // Quit date: darf nicht in der Zukunft liegen
-    const quitDate = new Date(quit_date);
-    const nowCheck = new Date();
-    if (quitDate > nowCheck) {
-        errorMessage.textContent = tr('register.validation.quitDateFuture', 'Rauchstopp-Datum darf nicht in der Zukunft liegen');
+    // Rauchstopp-Datum: darf geplant sein, aber höchstens ein Jahr voraus
+    const quitDateError = validateQuitDate(quit_date, []);
+    if (quitDateError) {
+        errorMessage.textContent = t(`settings.validation.${quitDateError}`);
         errorMessage.style.display = 'block';
         return;
     }

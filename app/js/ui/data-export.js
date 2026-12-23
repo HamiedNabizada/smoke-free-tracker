@@ -3,7 +3,7 @@
  */
 
 import { calculateStats } from '../utils/calculations.js';
-import { auth, db, getUserData, isDemoMode, getDemoCravingEvents } from '../firebase-auth.js';
+import { getCurrentUser, db, getUserData, isDemoMode, getDemoCravingEvents } from '../firebase-auth.js';
 import { collection, query, where, getDocs } from '../firebase-init.js';
 import { t, isInitialized } from '../i18n/i18n.js';
 import { localDateKey } from '../utils/date.js';
@@ -86,7 +86,7 @@ function initializeShareModal() {
  * Export all user data as JSON file (DSGVO Art. 15)
  */
 async function exportUserDataToFile() {
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     if (!user) {
         alert(tr('dataExport.notLoggedIn', 'Du musst eingeloggt sein um Daten zu exportieren.'));
         return;
@@ -141,7 +141,7 @@ async function exportUserDataToFile() {
  * Get craving events from Firestore for export
  */
 async function getCravingEventsForExport() {
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     if (!user) return [];
 
     // Return demo data in demo mode
@@ -256,7 +256,7 @@ function showTextModal(text) {
  */
 function generateBadge() {
     const stats = calculateStats();
-    const user = auth.currentUser;
+    const user = getCurrentUser();
 
     // SVG Badge erstellen
     const svg = `
@@ -338,7 +338,7 @@ function generateBadge() {
  */
 export async function generateShareImage() {
     const stats = calculateStats();
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     const username = user?.displayName || tr('badge.anonymousHero', 'Anonymer Held');
 
     // Create canvas
@@ -489,7 +489,7 @@ function downloadCanvas(canvas) {
  */
 async function exportPdf() {
     const stats = calculateStats();
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     const username = user?.displayName || tr('pdf.user', 'Benutzer');
 
     // Check if jsPDF is loaded

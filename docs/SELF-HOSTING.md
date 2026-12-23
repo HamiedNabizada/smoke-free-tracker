@@ -154,32 +154,9 @@ sudo certbot --apache -d deine-domain.de
 
 ---
 
-## Demo-Account einrichten (optional)
+## Demo
 
-Für eine "Erst mal ausprobieren"-Funktion:
-
-### 1. User in Firebase erstellen
-
-1. Firebase Console -> **Authentication** -> **Users** -> **Add user**
-2. Email: `demo@deine-domain.de`
-3. Passwort: `demo123456`
-
-### 2. User-Dokument in Firestore erstellen
-
-1. **Firestore Database** -> **users** -> **Add document**
-2. Document ID: Die UID aus Schritt 1
-3. Felder:
-
-| Feld | Typ | Wert |
-|------|-----|------|
-| username | string | `Demo-Benutzer` |
-| quit_date | string | `2025-11-20T10:00:00.000Z` |
-| cigarettes_per_day | number | `15` |
-| price_per_pack | number | `8` |
-| cigarettes_per_pack | number | `20` |
-| notifications_enabled | boolean | `false` |
-
-Der Demo-Account ist automatisch schreibgeschützt.
+„Erst mal ausprobieren“ läuft ohne Konto und ohne Firebase-Zugriff, nur mit Beispieldaten aus `app/js/firebase-auth.js`. Es ist nichts einzurichten. Direktlink: `app/index.html?demo=1`.
 
 ---
 

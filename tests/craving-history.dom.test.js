@@ -9,7 +9,7 @@ vi.mock('../app/js/firebase-init.js', () => ({
     getDocs: async () => fb.events.map(e => ({ data: () => e }))
 }));
 vi.mock('../app/js/firebase-auth.js', () => ({
-    auth: { currentUser: { uid: 'u1' } },
+    getCurrentUser: () => ({ uid: 'u1' }),
     db: {},
     isDemoMode: () => false,
     getDemoCravingEvents: () => [],

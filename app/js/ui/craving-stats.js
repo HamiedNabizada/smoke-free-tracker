@@ -2,7 +2,7 @@
 // Fetches and displays craving data from Firestore
 
 import {
-    auth,
+    getCurrentUser,
     db,
     isDemoMode,
     getDemoCravingEvents,
@@ -27,7 +27,7 @@ function tr(key, fallback, params = {}) {
 // Get craving events for last N days (with caching)
 export async function getCravingHistory(days = 30) {
     try {
-        const user = auth.currentUser;
+        const user = getCurrentUser();
         if (!user) return [];
 
         // Demo mode: return demo craving events

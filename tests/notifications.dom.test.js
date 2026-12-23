@@ -4,7 +4,7 @@ const fb = vi.hoisted(() => ({ getDoc: vi.fn(), updateDoc: vi.fn(async () => {})
 
 vi.mock('../app/js/firebase-init.js', () => ({ doc: vi.fn(), getDoc: fb.getDoc, updateDoc: fb.updateDoc }));
 vi.mock('../app/js/firebase-auth.js', () => ({
-    auth: { currentUser: { uid: 'u1' } },
+    getCurrentUser: () => ({ uid: 'u1' }),
     db: {},
     isDemoMode: () => false,
     blockDemoWrite: () => false,

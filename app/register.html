@@ -137,55 +137,56 @@
         <div style="text-align: center; margin-bottom: 20px;">
             <img src="logo_small.png" alt="ByeByeSmoke Logo" style="max-width: 300px; height: auto;">
         </div>
-        <h2 style="text-align: center; color: #333; margin-bottom: 30px;">Registrierung</h2>
+        <h2 style="text-align: center; color: #333; margin-bottom: 30px;" data-i18n="register.title">Registrierung</h2>
 
         <div class="error-message" id="errorMessage"></div>
 
         <form id="registerForm">
             <div class="form-group">
-                <label for="username">Benutzername</label>
+                <label for="username" data-i18n="login.username">Benutzername</label>
                 <input type="text" id="username" name="username" required autofocus>
-                <small>3-50 Zeichen, keine Email erforderlich</small>
+                <small data-i18n="register.usernameHint">3-50 Zeichen, keine E-Mail erforderlich</small>
             </div>
 
             <div class="form-group">
-                <label for="password">Passwort</label>
+                <label for="password" data-i18n="login.password">Passwort</label>
                 <input type="password" id="password" name="password" required>
-                <small>Mindestens 6 Zeichen</small>
+                <small data-i18n="register.passwordHint">Mindestens 6 Zeichen</small>
             </div>
 
             <div class="form-group">
-                <label for="quit_date">Rauchstopp-Datum & Uhrzeit</label>
+                <label for="quit_date" data-i18n="register.quitDate">Rauchstopp-Datum und Uhrzeit</label>
                 <input type="datetime-local" id="quit_date" name="quit_date" required>
+                <small data-i18n="register.quitDateHint">Du planst erst? Dann wähle einen Tag in der Zukunft.</small>
             </div>
 
             <div class="form-group">
-                <label for="cigarettes_per_day">Zigaretten pro Tag (vorher)</label>
+                <label for="cigarettes_per_day" data-i18n="register.cigarettesPerDay">Zigaretten pro Tag (vorher)</label>
                 <input type="number" id="cigarettes_per_day" name="cigarettes_per_day" value="12" min="1" max="200" required>
             </div>
 
             <div class="form-group">
-                <label for="price_per_pack">Preis pro Packung (€)</label>
+                <label for="price_per_pack" data-i18n="register.pricePerPack">Preis pro Packung (€)</label>
                 <input type="number" step="0.01" id="price_per_pack" name="price_per_pack" value="10.00" min="0" required>
             </div>
 
             <div class="form-group">
-                <label for="cigarettes_per_pack">Zigaretten pro Packung</label>
+                <label for="cigarettes_per_pack" data-i18n="register.cigarettesPerPack">Zigaretten pro Packung</label>
                 <input type="number" id="cigarettes_per_pack" name="cigarettes_per_pack" value="20" min="1" required>
             </div>
 
             <div class="checkbox-group">
                 <label>
                     <input type="checkbox" id="privacy_consent" required>
-                    <span>Ich stimme der Speicherung meiner Daten zu (<a href="datenschutz.html" target="_blank">Datenschutzerklärung</a>)</span>
+                    <span><span data-i18n="register.consent">Ich stimme der Speicherung meiner Daten zu</span> (<a href="datenschutz.html" target="_blank" data-i18n="register.privacy">Datenschutzerklärung</a>)</span>
                 </label>
             </div>
 
-            <button type="submit" class="btn-primary" id="registerBtn">Registrieren</button>
+            <button type="submit" class="btn-primary" id="registerBtn" data-i18n="register.button">Registrieren</button>
         </form>
 
         <div class="auth-link">
-            Bereits registriert? <a href="login.html">Jetzt anmelden</a>
+            <span data-i18n="register.haveAccount">Bereits registriert?</span> <a href="login.html" data-i18n="register.loginLink">Jetzt anmelden</a>
         </div>
 
         <div class="auth-footer-links">

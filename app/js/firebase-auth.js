@@ -251,10 +251,43 @@ window.addEventListener('unhandledrejection', (event) => {
 // ============================================
 const DEMO_EMAIL = 'demo@byebyesmoke.app';
 
+const DEMO_KEY = 'demoMode';
+const DEMO_USER = { uid: 'demo', email: DEMO_EMAIL, displayName: 'Demo' };
+
+// The demo runs without an account: a flag for this tab and the sample data below
 function isDemoMode() {
-  const user = auth.currentUser;
-  if (!user) return false;
-  return user.email === DEMO_EMAIL;
+  try {
+    return sessionStorage.getItem(DEMO_KEY) === '1';
+  } catch (e) {
+    return false;
+  }
+}
+
+function startDemo() {
+  clearUserCache();
+  sessionStorage.setItem(DEMO_KEY, '1');
+}
+
+function endDemo() {
+  clearUserCache();
+  try {
+    sessionStorage.removeItem(DEMO_KEY);
+  } catch (e) {
+    // Ignore sessionStorage errors
+  }
+}
+
+// Demo user or signed-in Firebase user
+function getCurrentUser() {
+  return isDemoMode() ? DEMO_USER : auth.currentUser;
+}
+
+// index.html?demo=1 opens the demo directly (link on the landing page)
+const pageUrl = new URL(window.location.href);
+if (pageUrl.searchParams.get('demo') === '1') {
+  startDemo();
+  pageUrl.searchParams.delete('demo');
+  window.history.replaceState(null, '', pageUrl);
 }
 
 function blockDemoWrite(operation = 'Diese Aktion') {
@@ -306,8 +339,18 @@ function getDemoCravingEvents() {
 
 // Check if user is authenticated
 async function checkAuth() {
+  if (isDemoMode()) return DEMO_USER;
+
   return new Promise((resolve) => {
-    onAuthStateChanged(auth, (user) => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user && user.email === DEMO_EMAIL) {
+        // Session of the former shared demo account: continue in the local demo
+        unsubscribe();
+        startDemo();
+        signOut(auth);
+        resolve(DEMO_USER);
+        return;
+      }
       if (!user) {
         // Not logged in - redirect to login page
         if (!window.location.pathname.includes('login.html') &&
@@ -324,11 +367,17 @@ async function checkAuth() {
 
 // Register new user
 async function registerUser(username, password, userData) {
+  // Reserved: this address belonged to the former demo account
+  if (username.toLowerCase() === 'demo') {
+    throw new Error(tr('auth.usernameTaken', 'Benutzername bereits vergeben'));
+  }
+
   try {
     // Create user with email-like username (Firebase requires email format)
     const email = `${username}@byebyesmoke.app`;
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
     const user = userCredential.user;
+    endDemo();
 
     // Update display name
     await updateProfile(user, {
@@ -365,6 +414,7 @@ async function loginUser(username, password) {
   try {
     const email = `${username}@byebyesmoke.app`;
     const userCredential = await signInWithEmailAndPassword(auth, email, password);
+    endDemo();
     return { success: true, user: userCredential.user };
   } catch (error) {
     console.error('Login error:', error);
@@ -383,6 +433,13 @@ async function loginUser(username, password) {
 // Logout user
 async function logoutUser() {
   try {
+    // Leaving the demo must not sign out a real account
+    if (isDemoMode()) {
+      endDemo();
+      window.location.href = 'login.html';
+      return;
+    }
+
     // Clear cache on logout
     clearUserCache();
     await signOut(auth);
@@ -396,7 +453,7 @@ async function logoutUser() {
 // Get current user data from Firestore (with caching)
 async function getUserData(forceRefresh = false) {
   try {
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     if (!user) {
       throw new Error(tr('auth.notLoggedIn', 'Nicht angemeldet'));
     }
@@ -437,7 +494,7 @@ async function getUserData(forceRefresh = false) {
 async function updateUserData(updates, options = {}) {
   const countsTowardLimit = options.countsTowardLimit !== false;
   try {
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     if (!user) {
       throw new Error(tr('auth.notLoggedIn', 'Nicht angemeldet'));
     }
@@ -546,7 +603,7 @@ async function deleteAccount() {
 
   _deletionInProgress = true;
   try {
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     if (!user) {
       throw new Error(tr('auth.notLoggedIn', 'Nicht angemeldet'));
     }
@@ -585,7 +642,7 @@ async function deleteAccount() {
 // Record craving event (with rate limiting)
 async function recordCraving() {
   try {
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     if (!user) {
       throw new Error(tr('auth.notLoggedIn', 'Nicht angemeldet'));
     }
@@ -645,7 +702,7 @@ async function recordCraving() {
 // Get craving count for today (with caching)
 async function getCravingCount() {
   try {
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     if (!user) {
       return { count: 0, date: localDateKey() };
     }
@@ -691,20 +748,20 @@ async function getCravingCount() {
 
 // Get current username
 function getCurrentUsername() {
-  const user = auth.currentUser;
+  const user = getCurrentUser();
   return user ? user.displayName : null;
 }
 
 // Get current user ID
 function getCurrentUserId() {
-  const user = auth.currentUser;
+  const user = getCurrentUser();
   return user ? user.uid : null;
 }
 
 // Get craving heatmap data (last 30 days)
 async function getCravingHeatmapData() {
   try {
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     if (!user) {
       return { heatmap: createEmptyHeatmap(), totalCravings: 0 };
     }
@@ -817,7 +874,8 @@ function generateDemoHeatmapData() {
 export {
   auth,
   db,
-  signInWithEmailAndPassword,
+  getCurrentUser,
+  startDemo,
   checkAuth,
   registerUser,
   loginUser,

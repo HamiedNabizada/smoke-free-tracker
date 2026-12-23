@@ -3,42 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ByeByeSmoke - Dein digitaler Begleiter für ein rauchfreies Leben. Verfolge deinen Fortschritt, erreiche Gesundheitsmeilensteine und spare Geld.">
+    <meta name="description" content="Kostenlose Rauchstopp-App: gespartes Geld, 18 belegte Gesundheitsmeilensteine mit Quellen und Hilfe bei Verlangen. Ein Rückfall löscht deinen Fortschritt nicht.">
     <meta name="keywords" content="rauchfrei, rauchen aufhören, nichtraucher, gesundheit, rauchstopp">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://byebyesmoke.de/">
-    <meta property="og:title" content="ByeByeSmoke - Dein Weg in ein rauchfreies Leben">
-    <meta property="og:description" content="Verfolge deinen Fortschritt, erreiche Gesundheitsmeilensteine und spare Geld. Kostenlos und ohne Werbung.">
-    <meta property="og:image" content="https://byebyesmoke.de/app/logo.png">
+    <meta property="og:title" content="ByeByeSmoke: Rauchfrei werden, ohne bei jedem Rückfall bei null anzufangen">
+    <meta property="og:description" content="Kostenlose Rauchstopp-App: gespartes Geld, 18 belegte Gesundheitsmeilensteine mit Quellen und Hilfe bei Verlangen. Ein Rückfall löscht deinen Fortschritt nicht.">
+    <meta property="og:image" content="https://byebyesmoke.de/share.jpg">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://byebyesmoke.de/">
-    <meta name="twitter:title" content="ByeByeSmoke - Dein Weg in ein rauchfreies Leben">
-    <meta name="twitter:description" content="Verfolge deinen Fortschritt, erreiche Gesundheitsmeilensteine und spare Geld. Kostenlos und ohne Werbung.">
-    <meta name="twitter:image" content="https://byebyesmoke.de/app/logo.png">
+    <meta name="twitter:title" content="ByeByeSmoke: Rauchfrei werden, ohne bei jedem Rückfall bei null anzufangen">
+    <meta name="twitter:description" content="Kostenlose Rauchstopp-App: gespartes Geld, 18 belegte Gesundheitsmeilensteine mit Quellen und Hilfe bei Verlangen. Ein Rückfall löscht deinen Fortschritt nicht.">
+    <meta name="twitter:image" content="https://byebyesmoke.de/share.jpg">
 
-    <title>ByeByeSmoke - Dein Weg in ein rauchfreies Leben</title>
+    <title>ByeByeSmoke: Kostenlose Rauchstopp-App</title>
     <link rel="stylesheet" href="landing.css">
+    <link rel="canonical" href="https://byebyesmoke.de/">
+    <link rel="alternate" hreflang="de" href="https://byebyesmoke.de/">
+    <link rel="alternate" hreflang="en" href="https://byebyesmoke.de/en/">
+    <link rel="alternate" hreflang="x-default" href="https://byebyesmoke.de/en/">
+    <script src="landing.js" defer></script>
     <link rel="icon" type="image/png" href="app/icon.png">
 </head>
 <body>
     <main>
     <!-- Hero Section -->
     <section class="hero">
+        <a class="lang-link" href="en/" hreflang="en" lang="en">English</a>
         <div class="hero-content">
-            <img src="app/logo_small.png" alt="ByeByeSmoke Logo" class="hero-logo">
-            <h1 class="hero-title">Dein Weg in ein rauchfreies Leben</h1>
-            <p class="hero-subtitle">Verfolge deinen Fortschritt, erreiche Gesundheitsmeilensteine und spare Geld mit ByeByeSmoke</p>
+            <img src="app/logo_small.png" alt="ByeByeSmoke" class="hero-logo">
+            <h1 class="hero-title">Rauchfrei werden, ohne bei jedem Rückfall bei null anzufangen</h1>
+            <p class="hero-subtitle">ByeByeSmoke zeigt dir, was du sparst und was sich in deinem Körper belegt verändert. Kostenlos und ohne Werbung.</p>
+
+            <form class="savings" id="savings" data-locale="de-DE">
+                <h2>Was würdest du sparen?</h2>
+                <div class="savings-inputs">
+                    <label>Zigaretten pro Tag
+                        <input type="number" id="savingsCigarettes" value="20" min="1" max="200" inputmode="numeric">
+                    </label>
+                    <label>Preis pro Packung (€)
+                        <input type="number" id="savingsPrice" value="8.05" min="0" max="100" step="0.05" inputmode="decimal">
+                    </label>
+                </div>
+                <div class="savings-results" aria-live="polite">
+                    <p><strong id="savingsMonth">245 €</strong> im Monat</p>
+                    <p><strong id="savingsYear">2.938 €</strong> im Jahr</p>
+                </div>
+                <p class="savings-note">Gerechnet mit 20 Zigaretten pro Packung</p>
+            </form>
+
             <div class="hero-cta">
-                <a href="app/register.html" class="btn btn-primary">Jetzt kostenlos starten</a>
-                <a href="app/login.html" class="btn btn-secondary">Anmelden</a>
+                <a href="app/register.html" class="btn btn-primary">Kostenlos starten</a>
+                <a href="app/index.html?demo=1" class="btn btn-secondary">Demo ansehen</a>
             </div>
-            <p style="margin-top: 15px; color: rgba(255,255,255,0.8); font-size: 0.9rem;">
-                Oder <a href="app/login.html" style="color: white; font-weight: 600; text-decoration: underline;">erst mal ohne Registrierung testen</a>
-            </p>
+            <p class="hero-login">Schon dabei? <a href="app/login.html">Anmelden</a></p>
         </div>
         <div class="hero-background"></div>
     </section>
@@ -181,7 +203,7 @@
                         <div class="label-dot"></div>
                         <div class="label-content">
                             <h3>Gesundheitsmeilensteine</h3>
-                            <p>Verfolge deine Körper-Regeneration</p>
+                            <p>Mit Zeitspanne und Quelle</p>
                         </div>
                     </div>
                     <div class="demo-label" data-screen="3">
@@ -194,8 +216,8 @@
                     <div class="demo-label" data-screen="4">
                         <div class="label-dot"></div>
                         <div class="label-content">
-                            <h3>Detaillierte Statistiken</h3>
-                            <p>Charts und Lotus</p>
+                            <h3>Statistiken</h3>
+                            <p>Verlauf und Lotus</p>
                         </div>
                     </div>
                 </div>
@@ -207,63 +229,37 @@
     <section class="features">
         <div class="container">
             <h2 class="section-title">Warum ByeByeSmoke?</h2>
-            <p class="section-subtitle">Alle Tools, die du für deinen Rauchstopp brauchst</p>
 
             <div class="features-grid">
-                <!-- Feature 1 -->
                 <div class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <h3>Live-Statistiken</h3>
-                    <p>Sieh in Echtzeit wie viel Geld du gespart hast, wie viele Zigaretten du nicht geraucht hast und wie viel Lebenszeit du gewonnen hast.</p>
+                    <div class="feature-icon">🔁</div>
+                    <h3>Ein Rückfall löscht nicht alles</h3>
+                    <p>Trag die Raucherphase ein und mach weiter. Deine rauchfreien Tage, das gesparte Geld und die Erinnerung an erreichte Meilensteine bleiben erhalten.</p>
                 </div>
-
-                <!-- Feature 2 -->
                 <div class="feature-card">
-                    <div class="feature-icon">🏥</div>
-                    <h3>18 belegte Gesundheitsmeilensteine</h3>
-                    <p>Von 20 Minuten bis 20 Jahren: was nach dem Rauchstopp in Studien belegt ist, mit typischen Zeitspannen und Quelle zu jedem Meilenstein.</p>
+                    <div class="feature-icon">🔬</div>
+                    <h3>18 belegte Meilensteine</h3>
+                    <p>Von 20 Minuten bis 20 Jahren, jeder mit typischer Zeitspanne und Studie. Prozentwerte wie „Lunge zu 60 % erholt“ gibt es hier nicht, weil sie niemand messen kann. <a href="app/quellen.html">Alle Quellen ansehen</a></p>
                 </div>
-
-                <!-- Feature 3 -->
                 <div class="feature-card">
                     <div class="feature-icon">🆘</div>
-                    <h3>Craving-Timer</h3>
-                    <p>5-Minuten-Timer mit geführten Atemübungen hilft dir, akutes Verlangen zu überwinden. Mit Motivationstipps und Erfolgsstatistiken.</p>
+                    <h3>Hilfe bei Verlangen</h3>
+                    <p>Ein 5-Minuten-Timer mit Atemübungen und kleinen Spielen bringt dich über den Moment.</p>
                 </div>
-
-                <!-- Feature 4 -->
                 <div class="feature-card">
-                    <div class="feature-icon">🔔</div>
-                    <h3>Push-Benachrichtigungen</h3>
-                    <p>Erhalte Benachrichtigungen wenn du Meilensteine erreichst und tägliche Motivation um durchzuhalten.</p>
+                    <div class="feature-icon">🗓️</div>
+                    <h3>Auch zum Vorbereiten</h3>
+                    <p>Leg einen Tag in der Zukunft fest. Bis dahin siehst du einen Countdown und Tipps, etwa zu Nikotinersatz und Beratung.</p>
                 </div>
-
-                <!-- Feature 5 -->
-                <div class="feature-card">
-                    <div class="feature-icon">🌙</div>
-                    <h3>Dark Mode</h3>
-                    <p>Augenschonende Darstellung für die Nutzung am Abend. Alle Features funktionieren perfekt im Dark Mode.</p>
-                </div>
-
-                <!-- Feature 6 -->
-                <div class="feature-card">
-                    <div class="feature-icon">📱</div>
-                    <h3>Progressive Web App</h3>
-                    <p>Installiere ByeByeSmoke als App auf deinem Smartphone. Funktioniert offline und wie eine native App.</p>
-                </div>
-
-                <!-- Feature 7 -->
                 <div class="feature-card">
                     <div class="feature-icon">🔒</div>
-                    <h3>Deine Daten, sicher</h3>
-                    <p>Alle Daten werden verschlüsselt in der Cloud gespeichert. DSGVO-konform und nur für dich zugänglich.</p>
+                    <h3>Wenig Daten</h3>
+                    <p>Du brauchst keine E-Mail-Adresse. Gespeichert werden Benutzername, Angaben zum Rauchen, Einstellungen und gezählte Verlangen, bei Google Firebase. Du kannst alles exportieren und löschen. <a href="app/datenschutz.html">Datenschutz</a></p>
                 </div>
-
-                <!-- Feature 8 -->
                 <div class="feature-card">
                     <div class="feature-icon">💯</div>
-                    <h3>100% Kostenlos</h3>
-                    <p>Keine versteckten Kosten, keine Premium-Features, keine Werbung. Einfach kostenlos für immer.</p>
+                    <h3>Kostenlos</h3>
+                    <p>Keine Werbung, keine Premium-Version. Läuft im Browser und lässt sich auf dem Handy installieren, auf Deutsch, Englisch und mit dunkler Ansicht.</p>
                 </div>
             </div>
         </div>
@@ -277,17 +273,17 @@
                 <div class="step">
                     <div class="step-number">1</div>
                     <h3>Registrieren</h3>
-                    <p>Erstelle einen kostenlosen Account und gib dein Rauchstopp-Datum ein.</p>
+                    <p>Wähle einen Benutzernamen und gib deinen Rauchstopp-Tag ein, vergangen oder geplant.</p>
                 </div>
                 <div class="step">
                     <div class="step-number">2</div>
                     <h3>Fortschritt verfolgen</h3>
-                    <p>Sieh täglich deine Erfolge: gespartes Geld, gewonnene Lebenszeit, erreichte Meilensteine.</p>
+                    <p>Sieh, wie viel Geld du gespart und welche Meilensteine du erreicht hast.</p>
                 </div>
                 <div class="step">
                     <div class="step-number">3</div>
                     <h3>Durchhalten</h3>
-                    <p>Nutze den Craving-Timer bei Verlangen und lass dich von Push-Benachrichtigungen motivieren.</p>
+                    <p>Nutze den Timer, wenn das Verlangen kommt. Und wenn du doch rauchst, trag es ein und mach weiter.</p>
                 </div>
             </div>
         </div>
@@ -307,8 +303,8 @@
                     <div class="stat-label">Kürzere Lebenserwartung bei Rauchern (Jha 2013)</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number">~2.900 €</div>
-                    <div class="stat-label">Ersparnis pro Jahr bei 20 Zigaretten am Tag (Ø-Preis 2026)</div>
+                    <div class="stat-number">3–5 %</div>
+                    <div class="stat-label">bleiben ohne Hilfe 6 bis 12 Monate rauchfrei (Hughes 2004). Ein Rückfall ist also normal, und Hilfe lohnt sich.</div>
                 </div>
             </div>
         </div>
@@ -318,10 +314,10 @@
     <section class="cta-section">
         <div class="container">
             <h2>Bereit für dein rauchfreies Leben?</h2>
-            <p>Starte jetzt kostenlos und schließe dich tausenden erfolgreichen Ex-Rauchern an.</p>
+            <p>Du brauchst nur einen Benutzernamen und ein Passwort. Persönliche Beratung bekommst du kostenlos beim Rauchfrei-Telefon: <a href="tel:08008313131">0800 8 31 31 31</a>.</p>
             <div class="cta-buttons">
                 <a href="app/register.html" class="btn btn-primary btn-large">Jetzt kostenlos registrieren</a>
-                <a href="app/login.html" class="btn btn-secondary-outline btn-large">Ich habe bereits einen Account</a>
+                <a href="app/index.html?demo=1" class="btn btn-secondary-outline btn-large">Demo ansehen</a>
             </div>
         </div>
     </section>
@@ -333,7 +329,7 @@
             <div class="footer-content">
                 <div class="footer-logo">
                     <img src="app/logo_small.png" alt="ByeByeSmoke" class="footer-logo-img">
-                    <p class="footer-tagline">Dein Weg in ein rauchfreies Leben</p>
+                    <p class="footer-tagline">Kein Ersatz für medizinische Beratung</p>
                 </div>
                 <div class="footer-links">
                     <div class="footer-column">
@@ -348,12 +344,14 @@
                         <ul>
                             <li><a href="app/register.html">Registrieren</a></li>
                             <li><a href="app/login.html">Anmelden</a></li>
+                            <li><a href="app/index.html?demo=1">Demo</a></li>
+                            <li><a href="app/quellen.html">Quellen</a></li>
                         </ul>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 ByeByeSmoke. Alle Rechte vorbehalten.</p>
+                <p>&copy; 2025–2026 ByeByeSmoke. Alle Rechte vorbehalten.</p>
             </div>
         </div>
     </footer>

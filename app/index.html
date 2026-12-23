@@ -69,6 +69,19 @@
             <!-- Tab Panel: Übersicht -->
             <div class="tab-panel active" data-panel="overview" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
                 <!-- Offene Raucherphase -->
+                <div class="card preparation-card" id="preparationCard">
+                    <h2 data-i18n="preparation.title">Dein Rauchstopp ist geplant</h2>
+                    <p class="preparation-countdown" id="preparationCountdown"></p>
+                    <p class="preparation-date" id="preparationDate"></p>
+                    <ul class="preparation-tips">
+                        <li><strong data-i18n="preparation.nrt.title">Nikotinersatz besorgen</strong><span data-i18n="preparation.nrt.text">Pflaster, Kaugummi oder Spray erhöhen die Erfolgsrate um 50 bis 60 %. Pflaster plus ein schnelles Mittel wirkt besser als eines allein. Lass dich in der Apotheke oder Arztpraxis beraten.</span></li>
+                        <li><strong data-i18n="preparation.phone.title">Beratung holen</strong><span data-i18n="preparation.phone.text">Mehrere Beratungsgespräche am Telefon verbessern die Aussichten. Das Rauchfrei-Telefon ist kostenlos:</span> <a href="tel:08008313131">0800 8 31 31 31</a></li>
+                        <li><strong data-i18n="preparation.home.title">Vorräte weg</strong><span data-i18n="preparation.home.text">Entsorge am Abend vorher Zigaretten, Feuerzeuge und Aschenbecher.</span></li>
+                        <li><strong data-i18n="preparation.plan.title">Schwierige Momente planen</strong><span data-i18n="preparation.plan.text">Überlege dir, was du nach dem Essen, beim Kaffee oder bei Stress statt einer Zigarette machst. Die Übungen im Hilfe-Tab kannst du jetzt schon ausprobieren.</span></li>
+                    </ul>
+                    <button type="button" class="smoking-phase-end-btn" id="quitNowBtn" data-i18n="preparation.quitNow">Ich höre jetzt schon auf</button>
+                    <p class="preparation-sources"><a href="quellen.html#vorbereitung" data-i18n="preparation.sources">Quellen zu diesen Tipps</a></p>
+                </div>
                 <div class="card smoking-phase-card phase-hidden" id="smokingPhaseCard">
                     <p class="smoking-phase-card-text" id="smokingPhaseText"></p>
                     <p class="smoking-phase-card-progress" id="smokingPhaseProgress"></p>
@@ -884,7 +897,7 @@
                 </form>
             </div>
 
-            <div class="settings-section smoking-phases-section">
+            <div id="smokingPhasesSection" class="settings-section smoking-phases-section">
                 <h3 data-i18n="smokingPhases.settings.title">Raucherphasen</h3>
                 <p class="settings-description" data-i18n="smokingPhases.settings.description">Hast du zwischendurch wieder geraucht? Trag die Zeit hier ein, dein bisheriger Fortschritt bleibt erhalten.</p>
                 <ul class="smoking-phases-list" id="smokingPhasesList"></ul>

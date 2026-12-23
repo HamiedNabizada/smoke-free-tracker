@@ -3,7 +3,7 @@
  * Allows users to customize their progress goals
  */
 
-import { auth, db, isDemoMode, blockDemoWrite, checkWriteLimit, incrementWriteCount } from '../firebase-auth.js';
+import { getCurrentUser, db, isDemoMode, blockDemoWrite, checkWriteLimit, incrementWriteCount } from '../firebase-auth.js';
 import { doc, getDoc, updateDoc } from '../firebase-init.js';
 import { t, isInitialized } from '../i18n/i18n.js';
 
@@ -46,7 +46,7 @@ export function getCurrentGoals() {
  * Load goals from Firestore
  */
 async function loadGoals() {
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     if (!user) return;
 
     // Demo mode: use default goals
@@ -72,7 +72,7 @@ async function loadGoals() {
  */
 // Gibt true zurück, wenn gespeichert wurde
 async function saveGoals() {
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     if (!user) return false;
 
     // Block write in demo mode
