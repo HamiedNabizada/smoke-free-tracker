@@ -1,6 +1,7 @@
 import { userData } from '../config.js';
 
 import { healthMilestones } from '../data/milestones.js';
+import { computeTimeline } from './smoking-phases.js';
 
 /**
  * Quellen (Details in app/quellen.html):
@@ -11,22 +12,6 @@ import { healthMilestones } from '../data/milestones.js';
  * Bewusst KEINE prozentualen "Erholungs"-Werte: Dafür gibt es keine Messgröße.
  * Der Gesundheitsverlauf wird über belegte Meilensteine (data/milestones.js) abgebildet.
  */
-
-// ============================================
-// ZEIT-BERECHNUNGEN
-// ============================================
-
-function getTimeSinceQuit() {
-    const quitDate = new Date(userData.quitDate);
-    const now = new Date();
-    const millisecondsDiff = now - quitDate;
-
-    return {
-        totalMinutes: millisecondsDiff / (1000 * 60),
-        totalHours: millisecondsDiff / (1000 * 60 * 60),
-        totalDays: millisecondsDiff / (1000 * 60 * 60 * 24)
-    };
-}
 
 // ============================================
 // LEBENSZEIT GEWONNEN
@@ -126,8 +111,11 @@ export function countReachedMilestones(days) {
 }
 
 export function calculateStats() {
-    const time = getTimeSinceQuit();
-    const totalDays = time.totalDays;
+    // Netto-rauchfreie Zeit: seit quit_date ohne Raucherphasen (ohne Phasen = Zeit seit quit_date)
+    const timeline = computeTimeline(userData.quitDate, userData.smokingPhases);
+    const totalMinutes = timeline.netMs / (1000 * 60);
+    const totalHours = timeline.netMs / (1000 * 60 * 60);
+    const totalDays = timeline.netMs / (1000 * 60 * 60 * 24);
 
     // Vermiedene Zigaretten
     const cigarettesNotSmoked = Math.floor(totalDays * userData.cigarettesPerDay);
@@ -140,8 +128,8 @@ export function calculateStats() {
     const gender = userData.gender || 'unknown';
     const lifeGained = calculateLifeGained(cigarettesNotSmoked, gender);
 
-    // Belegte Gesundheits-Meilensteine
-    const milestonesReached = countReachedMilestones(totalDays);
+    // Belegte Gesundheits-Meilensteine (aus den Meilenstein-Konten)
+    const milestonesReached = healthMilestones.filter(m => timeline.accounts[m.id] >= m.days).length;
 
     // Schadstoffe
     const toxins = calculateToxinsAvoided(cigarettesNotSmoked);
@@ -156,8 +144,13 @@ export function calculateStats() {
         // Zeit rauchfrei
         totalDays: totalDays,
         days: Math.floor(totalDays),
-        hours: Math.floor(time.totalHours % 24),
-        minutes: Math.floor(time.totalMinutes % 60),
+        hours: Math.floor(totalHours % 24),
+        minutes: Math.floor(totalMinutes % 60),
+
+        // Raucherphasen
+        hasSmokingPhases: timeline.hasPhases,
+        continuousDays: timeline.continuousMs / (1000 * 60 * 60 * 24),
+        openSmokingPhase: timeline.openPhase,
 
         // Basis-Statistiken
         cigarettes: cigarettesNotSmoked,
@@ -169,6 +162,10 @@ export function calculateStats() {
         // Gesundheits-Meilensteine (Anzahl, keine Prozent)
         milestonesReached: milestonesReached,
         milestonesTotal: healthMilestones.length,
+        // Höchste je erreichte Anzahl (für Erfolge, die nicht wieder verschwinden sollen)
+        milestonesReachedBest: timeline.bestReached,
+        milestoneAccounts: timeline.accounts,
+        milestonesEverReached: timeline.everReached,
 
         // Schadstoffe vermieden
         toxins: toxins.totalGrams,

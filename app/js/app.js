@@ -17,7 +17,9 @@ import { initializeMiniGames } from './ui/mini-games.js';
 import { initializeLotusPreview } from './ui/lotus.js';
 import { initializeOfflineQueue } from './utils/offline-queue.js';
 import { initializePerformanceMonitoring } from './utils/performance.js';
-import { setUserData } from './config.js';
+import { initializeSmokingPhases, setSmokingPhaseData } from './ui/smoking-phases.js';
+import { validateQuitDate } from './utils/smoking-phases.js';
+import { setUserData, userData as currentUser } from './config.js';
 import { checkAuth, getUserData, updateUserData, logoutUser, isDemoMode, deleteAccount } from './firebase-auth.js';
 
 // Register Service Worker for PWA functionality
@@ -42,8 +44,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     const user = await checkAuth();
     if (!user) return;
 
-    // Load user data from Firestore
-    const userData = await getUserData();
+    // Load user data from Firestore. Ohne gültiges Rauchstopp-Datum nicht rechnen (sonst ab 1970)
+    let userData;
+    try {
+        userData = await getUserData();
+    } catch (error) {
+        console.error('Error loading user data:', error);
+    }
+    if (!userData || isNaN(new Date(userData.quit_date).getTime())) {
+        showLoadError();
+        return;
+    }
     setUserData(userData);
 
     // Show demo banner if in demo mode
@@ -75,25 +86,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     initializeWeeklySummary();
     initializeMiniGames();
     initializeLotusPreview();
+    initializeSmokingPhases({ getUserData, updateUserData });
     initializeOfflineQueue();
     initializePerformanceMonitoring();
 
     // Make updateDashboard globally accessible for goal edits
     window.updateDashboard = updateDashboard;
 
-    // Add logout button handler
-    const logoutBtn = document.getElementById('logoutBtn');
-    if (logoutBtn) {
-        logoutBtn.addEventListener('click', async () => {
-            try {
-                await logoutUser();
-                window.location.href = 'login.html';
-            } catch (error) {
-                console.error('Logout error:', error);
-                alert(t('settings.logoutError'));
-            }
-        });
-    }
+    // Update dashboard every minute
+    setInterval(() => {
+        updateDashboard();
+    }, 60000);
+
+    initializeLogoutButton();
 
     // Add settings button handler
     const settingsBtn = document.getElementById('settingsBtn');
@@ -116,8 +121,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                 document.getElementById('settingsCigarettesPerDay').value = currentUserData.cigarettes_per_day;
                 document.getElementById('settingsPricePerPack').value = currentUserData.price_per_pack;
                 document.getElementById('settingsCigarettesPerPack').value = currentUserData.cigarettes_per_pack;
+                setSmokingPhaseData(currentUserData);
             } catch (error) {
                 console.error('Error loading user data:', error);
+                alert(t('app.loadError'));
+                return;
             }
 
             settingsModal.classList.remove('hidden');
@@ -143,22 +151,37 @@ document.addEventListener('DOMContentLoaded', async () => {
             settingsDataForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
 
+                const updates = {
+                    quit_date: document.getElementById('settingsQuitDate').value,
+                    cigarettes_per_day: parseInt(document.getElementById('settingsCigarettesPerDay').value),
+                    price_per_pack: parseFloat(document.getElementById('settingsPricePerPack').value),
+                    cigarettes_per_pack: parseInt(document.getElementById('settingsCigarettesPerPack').value)
+                };
+
+                // Rauchstopp-Datum: nicht in der Zukunft, nicht nach dem Beginn einer Raucherphase
+                const quitDateError = validateQuitDate(updates.quit_date, currentUser.smokingPhases);
+                if (quitDateError) {
+                    alert(t(`settings.validation.${quitDateError}`));
+                    return;
+                }
+
                 const submitBtn = settingsDataForm.querySelector('.save-settings-btn');
                 submitBtn.disabled = true;
                 submitBtn.textContent = t('settings.saving');
 
+                const resetButton = () => {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = t('settings.save');
+                };
+
                 try {
-                    const updates = {
-                        quit_date: document.getElementById('settingsQuitDate').value,
-                        cigarettes_per_day: parseInt(document.getElementById('settingsCigarettesPerDay').value),
-                        price_per_pack: parseFloat(document.getElementById('settingsPricePerPack').value),
-                        cigarettes_per_pack: parseInt(document.getElementById('settingsCigarettesPerPack').value)
-                    };
+                    const result = await updateUserData(updates);
 
-                    await updateUserData(updates);
-
-                    // Update local config
-                    setUserData(updates);
+                    // Demo-Modus oder Tageslimit: Hinweis kam schon, nicht neu laden
+                    if (!result || !result.success) {
+                        resetButton();
+                        return;
+                    }
 
                     // Reload page to update all statistics
                     alert(t('settings.saveSuccess'));
@@ -166,8 +189,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 } catch (error) {
                     console.error('Error updating user data:', error);
                     alert(t('settings.saveError', { message: error.message }));
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = t('settings.save');
+                    resetButton();
                 }
             });
         }
@@ -184,7 +206,38 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 });
 
-// Update dashboard every minute
-setInterval(() => {
-    updateDashboard();
-}, 60000);
+function initializeLogoutButton() {
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (!logoutBtn) return;
+    logoutBtn.addEventListener('click', async () => {
+        try {
+            await logoutUser();
+            window.location.href = 'login.html';
+        } catch (error) {
+            console.error('Logout error:', error);
+            alert(t('settings.logoutError'));
+        }
+    });
+}
+
+// Daten nicht ladbar: Hinweis statt Zahlen, die ab 1970 gerechnet wären
+function showLoadError() {
+    const dashboard = document.getElementById('dashboard');
+    if (dashboard) {
+        dashboard.innerHTML = '';
+        const card = document.createElement('div');
+        card.className = 'card load-error-card';
+        const text = document.createElement('p');
+        text.textContent = t('app.loadError');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'save-settings-btn';
+        button.textContent = t('app.reload');
+        button.addEventListener('click', () => window.location.reload());
+        card.append(text, button);
+        dashboard.appendChild(card);
+    }
+    document.getElementById('tab-navigation')?.classList.add('phase-hidden');
+    initializeDarkMode();
+    initializeLogoutButton();
+}

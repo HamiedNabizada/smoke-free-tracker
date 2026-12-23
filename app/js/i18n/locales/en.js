@@ -6,7 +6,53 @@ export default {
     // App-wide
     app: {
         name: 'ByeByeSmoke',
-        tagline: 'Your path to a smoke-free life'
+        tagline: 'Your path to a smoke-free life',
+        loadError: 'Your data could not be loaded. Please check your internet connection and reload the page.',
+        reload: 'Reload'
+    },
+
+    // Smoking phases
+    smokingPhases: {
+        continuous: 'In a row: {time}',
+        netInfo: 'Smoking phases not counted',
+        card: {
+            sinceToday: 'You started smoking again today.',
+            sinceOneDay: 'You have been smoking again for one day.',
+            sinceDays: 'You have been smoking again for {count} days.',
+            progressKept: 'Your progress is saved: {time} smoke-free.',
+            end: 'I am smoke-free again'
+        },
+        settings: {
+            title: 'Smoking phases',
+            description: 'Did you smoke again for a while? Add that time here, your progress so far is kept.',
+            empty: 'No smoking phases added.',
+            add: '+ Add a phase',
+            from: 'From',
+            to: 'Until',
+            stillSmoking: 'I am still smoking',
+            save: 'Save phase',
+            cancel: 'Cancel',
+            end: 'End',
+            delete: 'Delete',
+            confirmDelete: 'Delete this smoking phase?',
+            howCalculated: 'How smoking phases are calculated',
+            saved: 'Saved. The page will reload.'
+        },
+        list: {
+            closed: '{start} – {end}',
+            open: 'since {start}, ongoing',
+            lessThanOneDay: 'less than 1 day'
+        },
+        errors: {
+            invalidDate: 'Please enter a valid date.',
+            missingEnd: 'Please enter when the phase ended, or choose "I am still smoking".',
+            startBeforeQuit: 'A smoking phase cannot start before your quit date.',
+            startInFuture: 'The start cannot be in the future.',
+            endBeforeStart: 'The end must be after the start.',
+            endInFuture: 'The end cannot be in the future.',
+            openNotLast: 'There can only be one ongoing phase, and it has to be the last one.',
+            overlap: 'This phase overlaps with another one.'
+        }
     },
 
     // Common
@@ -164,6 +210,7 @@ export default {
         },
         healthAvatar: {
             title: '🫁 What is changing in your body',
+            titleDuringPhase: 'Where your recovery stands',
             subtitle: 'Which documented changes have already happened',
             lungs: 'Lungs',
             heart: 'Heart',
@@ -282,6 +329,11 @@ export default {
         upcoming: 'Upcoming',
         timeRemaining: '{time} remaining',
         running: 'In progress',
+        returningInDays: 'Back in {count} days',
+        returningInOneDay: 'Back in 1 day',
+        returningSoon: 'Back in less than a day',
+        returningAfterPhase: 'Comes back once you are smoke-free again',
+        pausedDuringPhase: 'Continues once you are smoke-free again',
         source: 'Source'
     },
 
@@ -873,7 +925,12 @@ export default {
         shareImageDesc: 'Create an image of your progress',
         deleteAccount: 'Delete account',
         deleteAccountDesc: 'Delete your account and all data',
-        deleteConfirm: 'Are you sure? This action cannot be undone.'
+        deleteConfirm: 'Are you sure? This action cannot be undone.',
+        validation: {
+            quitDateInvalid: 'Please enter a valid quit date.',
+            quitDateInFuture: 'The quit date cannot be in the future.',
+            quitDateAfterPhase: 'The quit date cannot be after the start of a smoking phase. Please adjust your smoking phases first.'
+        }
     },
 
     // Data Export

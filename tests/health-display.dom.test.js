@@ -36,7 +36,7 @@ beforeEach(setupDOM);
 
 describe('Meilensteinliste', () => {
     it('zeigt alle Meilensteine mit Quelle', () => {
-        updateHealthMilestones(10);
+        updateHealthMilestones(stats(10));
         const items = document.querySelectorAll('#healthMilestones .milestone');
         expect(items.length).toBe(healthMilestones.length);
         expect(items[0].querySelector('.milestone-source').textContent).toContain('Mahmud');
@@ -44,7 +44,7 @@ describe('Meilensteinliste', () => {
 
     it('unterscheidet erreicht, läuft gerade und gesperrt', () => {
         // Tag 20: 1-3 Tage erreicht, 2-4 Wochen läuft, 1 Jahr gesperrt
-        updateHealthMilestones(20);
+        updateHealthMilestones(stats(20));
         const byId = id => document.querySelectorAll('#healthMilestones .milestone')[healthMilestones.findIndex(m => m.id === id)];
         expect(byId('3days').classList.contains('achieved')).toBe(true);
         expect(byId('withdrawal').classList.contains('running')).toBe(true);
@@ -53,7 +53,7 @@ describe('Meilensteinliste', () => {
     });
 
     it('zeigt keine Prozentwerte', () => {
-        updateHealthMilestones(400);
+        updateHealthMilestones(stats(400));
         expect(document.getElementById('healthMilestones').textContent).not.toMatch(/\d+\s?%\s*(erholt|regeneriert)/);
     });
 });

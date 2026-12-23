@@ -1,6 +1,7 @@
 import { healthMilestones } from '../data/milestones.js';
 import { formatTimeRemaining } from './happening-now.js';
 import { t, isInitialized } from '../i18n/i18n.js';
+import { getMilestoneAccounts, getMilestoneState } from '../utils/smoking-phases.js';
 
 // Get milestone text with i18n fallback
 function getMilestoneText(milestone, field) {
@@ -14,25 +15,39 @@ function getMilestoneText(milestone, field) {
     return milestone[field] || '';
 }
 
-export function updateHealthMilestones(daysPassed) {
+// "Kommt in X Tagen zurück" (X = m.days - konto)
+function returningText(remainingDays) {
+    const days = Math.ceil(remainingDays);
+    if (remainingDays < 1) return t('milestonesSection.returningSoon');
+    if (days === 1) return t('milestonesSection.returningInOneDay');
+    return t('milestonesSection.returningInDays', { count: days });
+}
+
+// stats: Ergebnis von calculateStats() (oder { totalDays } ohne Raucherphasen)
+export function updateHealthMilestones(stats) {
     const container = document.getElementById('healthMilestones');
     container.innerHTML = '';
+
+    const { accounts, everReached, openPhase } = getMilestoneAccounts(stats);
 
     healthMilestones.forEach((milestone, index) => {
         const div = document.createElement('div');
         div.className = 'milestone';
 
-        const achieved = daysPassed >= milestone.days;
-        const running = !achieved && daysPassed >= (milestone.from ?? milestone.days);
-        div.classList.add(achieved ? 'achieved' : running ? 'running' : 'locked');
+        const account = accounts[milestone.id];
+        const state = getMilestoneState(milestone, account, everReached[milestone.id]);
+        div.classList.add(state);
 
         let statusText;
-        if (achieved) {
+        if (state === 'achieved') {
             statusText = `✓ ${t('milestonesSection.reached')}`;
-        } else if (running) {
-            statusText = t('milestonesSection.running');
+        } else if (state === 'returning') {
+            // Während einer offenen Phase würde X täglich wachsen: dann ohne Zahl
+            statusText = openPhase ? t('milestonesSection.returningAfterPhase') : returningText(milestone.days - account);
+        } else if (state === 'running') {
+            statusText = openPhase ? t('milestonesSection.pausedDuringPhase') : t('milestonesSection.running');
         } else {
-            statusText = t('milestonesSection.timeRemaining', { time: formatTimeRemaining(milestone.days - daysPassed) });
+            statusText = t('milestonesSection.timeRemaining', { time: formatTimeRemaining(milestone.days - account) });
         }
 
         const title = getMilestoneText(milestone, 'title');

@@ -7,7 +7,53 @@ export default {
     // App-wide
     app: {
         name: 'ByeByeSmoke',
-        tagline: 'Dein Weg in ein rauchfreies Leben'
+        tagline: 'Dein Weg in ein rauchfreies Leben',
+        loadError: 'Deine Daten konnten nicht geladen werden. Bitte prüfe deine Internetverbindung und lade die Seite neu.',
+        reload: 'Neu laden'
+    },
+
+    // Raucherphasen
+    smokingPhases: {
+        continuous: 'Am Stück: {time}',
+        netInfo: 'Raucherphasen nicht mitgezählt',
+        card: {
+            sinceToday: 'Du rauchst seit heute wieder.',
+            sinceOneDay: 'Du rauchst seit einem Tag wieder.',
+            sinceDays: 'Du rauchst seit {count} Tagen wieder.',
+            progressKept: 'Dein Fortschritt bleibt gespeichert: {time} rauchfrei.',
+            end: 'Ich bin wieder rauchfrei'
+        },
+        settings: {
+            title: 'Raucherphasen',
+            description: 'Hast du zwischendurch wieder geraucht? Trag die Zeit hier ein, dein bisheriger Fortschritt bleibt erhalten.',
+            empty: 'Keine Raucherphasen eingetragen.',
+            add: '+ Phase nachtragen',
+            from: 'Von',
+            to: 'Bis',
+            stillSmoking: 'Ich rauche noch',
+            save: 'Phase speichern',
+            cancel: 'Abbrechen',
+            end: 'Beenden',
+            delete: 'Löschen',
+            confirmDelete: 'Diese Raucherphase löschen?',
+            howCalculated: 'Wie Raucherphasen gerechnet werden',
+            saved: 'Gespeichert. Die Seite wird neu geladen.'
+        },
+        list: {
+            closed: '{start} – {end}',
+            open: 'seit {start}, läuft',
+            lessThanOneDay: 'weniger als 1 Tag'
+        },
+        errors: {
+            invalidDate: 'Bitte gib ein gültiges Datum ein.',
+            missingEnd: 'Bitte gib an, bis wann die Phase ging, oder wähle „Ich rauche noch“.',
+            startBeforeQuit: 'Eine Raucherphase kann nicht vor deinem Rauchstopp-Datum beginnen.',
+            startInFuture: 'Der Beginn darf nicht in der Zukunft liegen.',
+            endBeforeStart: 'Das Ende muss nach dem Beginn liegen.',
+            endInFuture: 'Das Ende darf nicht in der Zukunft liegen.',
+            openNotLast: 'Es kann nur eine laufende Phase geben, und sie muss die letzte sein.',
+            overlap: 'Diese Phase überschneidet sich mit einer anderen.'
+        }
     },
 
     // Common
@@ -165,6 +211,7 @@ export default {
         },
         healthAvatar: {
             title: '🫁 Was sich in deinem Körper tut',
+            titleDuringPhase: 'Stand deiner Erholung',
             subtitle: 'Welche belegten Veränderungen schon eingetreten sind',
             lungs: 'Lungen',
             heart: 'Herz',
@@ -283,6 +330,11 @@ export default {
         upcoming: 'Kommend',
         timeRemaining: 'Noch {time}',
         running: 'Läuft gerade',
+        returningInDays: 'Kommt in {count} Tagen zurück',
+        returningInOneDay: 'Kommt in 1 Tag zurück',
+        returningSoon: 'Kommt in weniger als einem Tag zurück',
+        returningAfterPhase: 'Kommt zurück, sobald du wieder rauchfrei bist',
+        pausedDuringPhase: 'Geht weiter, sobald du wieder rauchfrei bist',
         source: 'Quelle'
     },
 
@@ -874,7 +926,12 @@ export default {
         shareImageDesc: 'Erstelle ein Bild deines Fortschritts',
         deleteAccount: 'Account löschen',
         deleteAccountDesc: 'Lösche deinen Account und alle Daten',
-        deleteConfirm: 'Bist du sicher? Diese Aktion kann nicht rückgängig gemacht werden.'
+        deleteConfirm: 'Bist du sicher? Diese Aktion kann nicht rückgängig gemacht werden.',
+        validation: {
+            quitDateInvalid: 'Bitte gib ein gültiges Rauchstopp-Datum ein.',
+            quitDateInFuture: 'Das Rauchstopp-Datum darf nicht in der Zukunft liegen.',
+            quitDateAfterPhase: 'Das Rauchstopp-Datum darf nicht nach dem Beginn einer Raucherphase liegen. Passe zuerst die Raucherphasen an.'
+        }
     },
 
     // Data Export

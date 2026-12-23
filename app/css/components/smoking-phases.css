@@ -1,0 +1,274 @@
+/* Raucherphasen */
+
+.phase-hidden {
+    display: none !important;
+}
+
+/* Hinweis-Karte während einer offenen Phase (Übersicht) */
+.smoking-phase-card {
+    border-left: 5px solid #0f766e;
+    background: #f0fdfa;
+}
+
+.smoking-phase-card-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #134e4a;
+    margin: 0 0 8px;
+}
+
+.smoking-phase-card-progress {
+    color: #334155;
+    margin: 0 0 18px;
+    line-height: 1.5;
+}
+
+.smoking-phase-end-btn {
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #0f766e 0%, #065f46 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.smoking-phase-end-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15, 118, 110, 0.35);
+}
+
+.smoking-phase-end-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+body.dark-mode .smoking-phase-card {
+    background: #1f3a3a;
+    border-left-color: #5eead4;
+}
+
+body.dark-mode .smoking-phase-card-text {
+    color: #ccfbf1;
+}
+
+body.dark-mode .smoking-phase-card-progress {
+    color: #cbd5e0;
+}
+
+/* "Am Stück" unter dem Zähler */
+.stat-continuous {
+    margin-top: 4px;
+    font-style: normal;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+/* Meilenstein, der nach einer Raucherphase zurückkommt */
+.milestone.returning {
+    border: 2px dashed #5eaaa8;
+    background: #f0fdfa;
+}
+
+.milestone.returning .milestone-time {
+    color: #0f766e;
+    font-weight: 600;
+}
+
+body.dark-mode .milestone.returning {
+    background: #1f3a3a;
+    border-color: #5eead4;
+}
+
+body.dark-mode .milestone.returning .milestone-time {
+    color: #5eead4;
+}
+
+/* Einstellungen: Liste */
+.smoking-phases-list {
+    list-style: none;
+    margin: 0 0 15px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.smoking-phases-empty {
+    color: #666;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.smoking-phase-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 15px;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+}
+
+.smoking-phase-item.open {
+    border-color: #5eaaa8;
+}
+
+.smoking-phase-dates {
+    font-weight: 600;
+    color: #333;
+}
+
+.smoking-phase-duration {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 2px;
+}
+
+.smoking-phase-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.smoking-phase-btn,
+.smoking-phase-add-btn,
+.smoking-phase-cancel-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px solid #cbd5e0;
+    background: white;
+    color: #4a5568;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 40px;
+}
+
+.smoking-phase-btn.end {
+    border-color: #0f766e;
+    color: #0f766e;
+}
+
+.smoking-phase-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.smoking-phase-add-btn {
+    width: 100%;
+    border-style: dashed;
+    color: #667eea;
+    border-color: #a3bffa;
+}
+
+.smoking-phase-form {
+    margin-top: 10px;
+}
+
+.smoking-phase-open-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.smoking-phase-open-option input {
+    width: 18px;
+    height: 18px;
+}
+
+.settings-section .form-group input:disabled {
+    opacity: 0.5;
+}
+
+.smoking-phase-error {
+    margin: 0 0 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fefcbf;
+    color: #744210;
+    font-size: 0.9rem;
+}
+
+.smoking-phase-form-actions {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.smoking-phase-form-actions .save-settings-btn {
+    flex: 1;
+}
+
+.smoking-phase-form-actions .smoking-phase-cancel-btn {
+    margin-top: 10px;
+}
+
+.smoking-phases-note {
+    margin: 15px 0 0;
+    font-size: 0.85rem;
+}
+
+.smoking-phases-note a {
+    color: #667eea;
+}
+
+body.dark-mode .smoking-phase-item,
+body.dark-mode .smoking-phase-btn,
+body.dark-mode .smoking-phase-add-btn,
+body.dark-mode .smoking-phase-cancel-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #e2e8f0;
+}
+
+body.dark-mode .smoking-phase-item.open,
+body.dark-mode .smoking-phase-btn.end {
+    border-color: #5eead4;
+    color: #5eead4;
+}
+
+body.dark-mode .smoking-phase-dates {
+    color: #e2e8f0;
+}
+
+body.dark-mode .smoking-phase-duration,
+body.dark-mode .smoking-phases-empty {
+    color: #a0aec0;
+}
+
+body.dark-mode .smoking-phase-error {
+    background: rgba(250, 240, 137, 0.15);
+    color: #faf089;
+}
+
+body.dark-mode .smoking-phases-note a {
+    color: #90cdf4;
+}
+
+/* Ladefehler */
+.load-error-card p {
+    margin: 0 0 15px;
+    line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+    .smoking-phase-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .smoking-phase-actions .smoking-phase-btn {
+        flex: 1;
+    }
+
+    .smoking-phase-end-btn {
+        width: 100%;
+    }
+}

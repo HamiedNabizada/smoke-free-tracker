@@ -4,25 +4,27 @@
 // from: Beginn der Zeitspanne (optional) - dazwischen "läuft gerade"
 // area: Körperbereich für den Avatar (heart, blood, lung, mind)
 // source: Kurzbeleg, Details in quellen.html
+// resetOnSmoking: jede Raucherphase setzt das Meilenstein-Konto auf 0 (kurze Zustände und Entzug),
+//   alle anderen verrechnen Tag gegen Tag (siehe utils/smoking-phases.js)
 //
 // Texte kommen aus i18n (milestonesData.<id>), die Felder hier sind Fallbacks für Tests.
 export const healthMilestones = [
-    { id: '20min', from: 0.014, days: 0.021, icon: '⏰', area: 'heart', source: 'Mahmud & Feely 2003; WHO',
+    { id: '20min', resetOnSmoking: true, from: 0.014, days: 0.021, icon: '⏰', area: 'heart', source: 'Mahmud & Feely 2003; WHO',
         title: '20 bis 30 Minuten', description: 'Die akute Wirkung der letzten Zigarette auf Puls und Blutdruck klingt ab',
         detailedInfo: 'Jede Zigarette treibt Puls und Blutdruck kurzfristig nach oben und macht die Gefäße steifer. Diese akute Wirkung lässt innerhalb von etwa einer halben Stunde nach. Gemessen wurde das bei Raucherinnen und Rauchern direkt nach einer Zigarette, nicht über längere Zeit nach dem Rauchstopp.' },
-    { id: '12hours', from: 0.33, days: 1, icon: '💨', area: 'blood', source: 'Croxford et al. 2021; WHO',
+    { id: '12hours', resetOnSmoking: true, from: 0.33, days: 1, icon: '💨', area: 'blood', source: 'Croxford et al. 2021; WHO',
         title: '8 bis 24 Stunden', description: 'Kohlenmonoxid im Blut sinkt auf Nichtraucher-Niveau',
         detailedInfo: 'Kohlenmonoxid aus dem Rauch blockiert den Sauerstofftransport im Blut. Im Wachzustand halbiert sich der Wert etwa alle 4 bis 5 Stunden, im Schlaf langsamer. Nach 8 bis 24 Stunden liegt er im Bereich von Nichtrauchenden.' },
-    { id: '3days', from: 1, days: 3, icon: '🧪', area: 'blood', source: 'Benowitz et al. 2009',
+    { id: '3days', resetOnSmoking: true, from: 1, days: 3, icon: '🧪', area: 'blood', source: 'Benowitz et al. 2009',
         title: '1 bis 3 Tage', description: 'Nikotin ist aus dem Blut verschwunden',
         detailedInfo: 'Nikotin hat eine Halbwertszeit von etwa 2 Stunden, sein Abbauprodukt Cotinin von etwa 16 Stunden. Nach 1 bis 3 Tagen ist beides weitgehend aus dem Blut verschwunden, im Urin ist Cotinin noch einige Tage nachweisbar. Das gilt nur ohne Nikotinersatz.' },
-    { id: '1week', from: 0, days: 7, icon: '💪', area: 'mind', source: 'Hughes 2007',
+    { id: '1week', resetOnSmoking: true, from: 0, days: 7, icon: '💪', area: 'mind', source: 'Hughes 2007',
         title: '1 Woche', description: 'Die härteste Phase des Entzugs ist geschafft',
         detailedInfo: 'Entzugserscheinungen wie Reizbarkeit, Unruhe, Konzentrationsprobleme und schlechter Schlaf sind in der ersten Woche am stärksten. In dieser Zeit passieren auch die meisten Rückfälle. Danach wird es in der Regel leichter.' },
-    { id: 'withdrawal', from: 14, days: 28, icon: '😌', area: 'mind', source: 'Hughes 2007',
+    { id: 'withdrawal', resetOnSmoking: true, from: 14, days: 28, icon: '😌', area: 'mind', source: 'Hughes 2007',
         title: '2 bis 4 Wochen', description: 'Entzugserscheinungen klingen meist ab',
         detailedInfo: 'Bei den meisten Menschen sind die Entzugserscheinungen nach 2 bis 4 Wochen weitgehend vorbei. Das ist von Mensch zu Mensch sehr unterschiedlich. Das Verlangen nach einer Zigarette wird seltener und schwächer, kann aber in gewohnten Situationen noch lange auftauchen.' },
-    { id: 'mood', from: 28, days: 42, icon: '🙂', area: 'mind', source: 'Taylor et al. 2021 (Cochrane)',
+    { id: 'mood', resetOnSmoking: true, from: 28, days: 42, icon: '🙂', area: 'mind', source: 'Taylor et al. 2021 (Cochrane)',
         title: 'Etwa 6 Wochen', description: 'Angst und Stress sind meist geringer als beim Rauchen',
         detailedInfo: 'Viele glauben, Rauchen entspanne. Studien zeigen das Gegenteil: Einige Wochen nach dem Rauchstopp sind Angst, Stress und depressive Stimmung im Schnitt etwas geringer als bei Menschen, die weiterrauchen. Der Effekt ist klein bis mittel.' },
     { id: 'taste', from: 14, days: 60, icon: '👅', area: 'mind', source: 'Chéruel et al. 2017',
@@ -31,7 +33,7 @@ export const healthMilestones = [
     { id: 'circulation', from: 14, days: 84, icon: '🩸', area: 'blood', source: 'WHO; Morita et al. 2005',
         title: '2 bis 12 Wochen', description: 'Kreislauf und Lungenfunktion verbessern sich',
         detailedInfo: 'Schon nach etwa 2 Wochen verklumpen die Blutplättchen weniger und der oxidative Stress im Blut sinkt. Laut WHO verbessern sich in den ersten 2 bis 12 Wochen Durchblutung und Lungenfunktion. Wer wieder raucht, verliert diese Effekte schnell.' },
-    { id: 'receptors', from: 42, days: 84, icon: '🧠', area: 'mind', source: 'Cosgrove et al. 2009',
+    { id: 'receptors', resetOnSmoking: true, from: 42, days: 84, icon: '🧠', area: 'mind', source: 'Cosgrove et al. 2009',
         title: '6 bis 12 Wochen', description: 'Die Nikotinrezeptoren im Gehirn sind wieder auf Nichtraucher-Niveau',
         detailedInfo: 'Rauchen vermehrt bestimmte Nikotin-Bindestellen im Gehirn. In einer kleinen Bildgebungsstudie waren sie nach einer Woche bis einem Monat noch erhöht und nach 6 bis 12 Wochen auf dem Niveau von Nichtrauchenden.' },
     { id: 'cough', from: 30, days: 270, icon: '🌬️', area: 'lung', source: 'WHO; Lung Health Study',

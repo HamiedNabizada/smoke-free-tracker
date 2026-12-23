@@ -105,10 +105,11 @@ async function exportUserDataToFile() {
                 email: user.email,
                 created: user.metadata.creationTime
             },
-            user_data: userData,
+            user_data: { ...userData, smoking_phases: userData.smoking_phases || [] },
             craving_events: cravingEvents,
             current_statistics: {
                 days_smoke_free: stats.totalDays,
+                days_smoke_free_continuous: stats.continuousDays,
                 money_saved: stats.money,
                 cigarettes_not_smoked: stats.cigarettes,
                 life_gained_hours: stats.lifeGained.totalHours,

@@ -31,6 +31,7 @@
 @import url('./css/components/mini-games.css');
 @import url('./css/components/breathing-exercises.css');
 @import url('./css/components/daily-mission.css');
+@import url('./css/components/smoking-phases.css');
 
 /* Theme and responsive */
 @import url('./css/dark-mode.css');
