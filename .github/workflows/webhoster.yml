@@ -1,0 +1,68 @@
+# Testet die App bei jedem Push auf master und lädt sie per FTP(S) auf den Webhoster (netcup),
+# sobald die Zugangsdaten als Secrets eingetragen sind. Ohne Secrets laufen nur die Tests.
+#
+# Secrets (Repo -> Settings -> Secrets and variables -> Actions):
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   FTP-Konto, dessen Startordner der Dokumentstamm von byebyesmoke.de ist
+#   FTP_SERVER_DIR (optional)                Ordner relativ zum FTP-Start, Standard "./"
+#   FTP_PROTOCOL (optional)                  "ftps" (Standard) oder "ftp"
+#
+# Es werden nur Dateien hochgeladen und überschrieben; Dateien, die nur auf dem Server liegen
+# (z. B. .htaccess), bleiben erhalten.
+name: Webhoster
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: webhoster
+  cancel-in-progress: false
+
+jobs:
+  test-deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_FTP: ${{ secrets.FTP_PASSWORD != '' && secrets.FTP_USERNAME != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+
+      - name: Hochladen
+        if: env.HAS_FTP == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ secrets.FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./
+          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+          dangerous-clean-slate: false
+          timeout: 60000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            .github/**
+            tests/**
+            docs/**
+            package.json
+            package-lock.json
+            vitest.config.js
+            firebase.json
+            firestore.rules
+            README.md
+
+      - name: Hinweis
+        if: env.HAS_FTP != 'true'
+        run: echo "Keine FTP-Secrets eingetragen - nur getestet, nichts hochgeladen."
