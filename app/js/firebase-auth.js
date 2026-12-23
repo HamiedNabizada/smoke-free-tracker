@@ -20,11 +20,12 @@ import {
   createUserWithEmailAndPassword,
   signOut,
   updateProfile,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
   doc,
   getDoc,
   setDoc,
   updateDoc,
-  deleteDoc,
   collection,
   query,
   where,
@@ -464,6 +465,70 @@ async function updateUserData(updates) {
   }
 }
 
+// Ask for the password in a modal (window.prompt would show it in plain text).
+// Resolves with null if the user cancels.
+function askPassword() {
+  return new Promise((resolve) => {
+    const modal = document.createElement('div');
+    modal.className = 'settings-modal';
+    modal.innerHTML = `
+      <form class="settings-modal-content" id="reauthForm">
+        <div class="form-group">
+          <label for="reauthPassword">${tr('auth.deletePasswordPrompt', 'Gib zur Bestätigung dein Passwort ein. Dein Account und alle Daten werden gelöscht.')}</label>
+          <input type="password" id="reauthPassword" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="delete-account-btn">${tr('auth.deleteAccountAction', 'Account löschen')}</button>
+        <button type="button" class="save-settings-btn" id="reauthCancel">${tr('auth.deleteCancel', 'Abbrechen')}</button>
+      </form>
+    `;
+    document.body.appendChild(modal);
+
+    const input = modal.querySelector('#reauthPassword');
+    const close = (value) => {
+      modal.remove();
+      resolve(value);
+    };
+    modal.querySelector('#reauthForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      close(input.value);
+    });
+    modal.querySelector('#reauthCancel').addEventListener('click', () => close(null));
+    input.focus();
+  });
+}
+
+const BATCH_LIMIT = 500; // Firestore maximum per writeBatch
+
+// Delete all data and then the auth user. Needs a fresh login.
+async function deleteUserDataAndAccount(user) {
+  const userRef = doc(db, 'users', user.uid);
+  const userSnap = await getDoc(userRef);
+  const cravingsSnapshot = await getDocs(query(
+    collection(db, 'craving_events'),
+    where('user_id', '==', user.uid)
+  ));
+
+  // User document last: if a batch fails, the account stays usable
+  const refs = [...cravingsSnapshot.docs.map((docSnap) => docSnap.ref), userRef];
+  for (let i = 0; i < refs.length; i += BATCH_LIMIT) {
+    const batch = writeBatch(db);
+    refs.slice(i, i + BATCH_LIMIT).forEach((ref) => batch.delete(ref));
+    await batch.commit();
+  }
+
+  try {
+    await user.delete();
+  } catch (error) {
+    // Without the user document the app cannot start, so put it back
+    if (userSnap.exists()) {
+      await setDoc(userRef, userSnap.data());
+    }
+    throw error;
+  }
+}
+
+let _deletionInProgress = false;
+
 // Delete user account
 async function deleteAccount() {
   // Block delete in demo mode
@@ -471,34 +536,32 @@ async function deleteAccount() {
     return false;
   }
 
+  if (_deletionInProgress) return false;
+
   if (!confirm(tr('auth.deleteConfirm', 'Bist du sicher, dass du deinen Account löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden!'))) {
     return false;
   }
 
+  _deletionInProgress = true;
   try {
     const user = auth.currentUser;
     if (!user) {
       throw new Error(tr('auth.notLoggedIn', 'Nicht angemeldet'));
     }
 
-    // Delete user data from Firestore
-    await deleteDoc(doc(db, 'users', user.uid));
+    if (!navigator.onLine) {
+      alert(tr('network.noConnection', 'Keine Internetverbindung'));
+      return false;
+    }
 
-    // Delete all craving events
-    const cravingsQuery = query(
-      collection(db, 'craving_events'),
-      where('user_id', '==', user.uid)
-    );
-    const cravingsSnapshot = await getDocs(cravingsQuery);
+    // Reauthenticate BEFORE deleting anything, otherwise user.delete() can
+    // fail with auth/requires-recent-login after the data is already gone
+    const password = await askPassword();
+    if (!password) return false;
+    await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password));
 
-    const batch = writeBatch(db);
-    cravingsSnapshot.docs.forEach((docSnap) => {
-      batch.delete(docSnap.ref);
-    });
-    await batch.commit();
-
-    // Delete Firebase Auth user
-    await user.delete();
+    await deleteUserDataAndAccount(user);
+    clearUserCache();
 
     alert(tr('auth.deleteSuccess', 'Account erfolgreich gelöscht'));
     window.location.href = 'login.html';
@@ -506,13 +569,14 @@ async function deleteAccount() {
   } catch (error) {
     console.error('Delete account error:', error);
 
-    if (error.code === 'auth/requires-recent-login') {
-      alert(tr('auth.deleteReloginRequired', 'Bitte melde dich erneut an, um deinen Account zu löschen.'));
-      await logoutUser();
+    if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+      alert(tr('auth.deleteWrongPassword', 'Falsches Passwort. Es wurde nichts gelöscht.'));
     } else {
       alert(tr('auth.deleteError', 'Fehler beim Löschen des Accounts: {message}', { message: error.message }));
     }
     return false;
+  } finally {
+    _deletionInProgress = false;
   }
 }
 

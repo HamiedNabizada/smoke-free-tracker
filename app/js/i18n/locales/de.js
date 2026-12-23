@@ -1152,6 +1152,9 @@ export default {
 
     // Auth
     auth: {
+        deletePasswordPrompt: 'Gib zur Bestätigung dein Passwort ein. Dein Account und alle Daten werden gelöscht.',
+        deleteWrongPassword: 'Falsches Passwort. Es wurde nichts gelöscht.',
+        deleteCancel: 'Abbrechen',
         notLoggedIn: 'Nicht angemeldet',
         registerFailed: 'Registrierung fehlgeschlagen',
         usernameTaken: 'Benutzername bereits vergeben',
