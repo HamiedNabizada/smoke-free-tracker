@@ -6,6 +6,7 @@ import { calculateStats } from '../utils/calculations.js';
 import { auth, db, getUserData, isDemoMode, getDemoCravingEvents } from '../firebase-auth.js';
 import { collection, query, where, getDocs } from '../firebase-init.js';
 import { t, isInitialized } from '../i18n/i18n.js';
+import { localDateKey } from '../utils/date.js';
 
 // Helper for translation with fallback
 function tr(key, fallback, params = {}) {
@@ -122,7 +123,7 @@ async function exportUserDataToFile() {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `byebyesmoke-export-${new Date().toISOString().split('T')[0]}.json`;
+        a.download = `byebyesmoke-export-${localDateKey()}.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -593,7 +594,7 @@ async function exportPdf() {
     doc.text(tr('pdf.footer', 'Erstellt mit ByeByeSmoke - byebyesmoke.de'), 105, 285, { align: 'center' });
 
     // Save PDF
-    doc.save(`byebyesmoke-report-${new Date().toISOString().split('T')[0]}.pdf`);
+    doc.save(`byebyesmoke-report-${localDateKey()}.pdf`);
 
     console.log('[PDF] Report generated');
     alert(tr('pdf.downloadSuccess', '📄 Dein PDF-Report wurde erstellt und heruntergeladen!'));
