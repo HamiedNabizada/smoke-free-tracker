@@ -4,7 +4,8 @@ export let userData = {
     cigarettesPerDay: 12,
     pricePerPack: 10,
     cigarettesPerPack: 20,
-    gender: 'unknown' // 'male', 'female', or 'unknown' (für Lebenszeit-Berechnung)
+    gender: 'unknown', // 'male', 'female', or 'unknown' (für Lebenszeit-Berechnung)
+    smokingPhases: [] // [{ start, end|null }], siehe utils/smoking-phases.js
 };
 
 // Function to set user data (called after loading from Firebase)
@@ -14,6 +15,7 @@ export function setUserData(data) {
     userData.pricePerPack = data.price_per_pack;
     userData.cigarettesPerPack = data.cigarettes_per_pack;
     userData.gender = data.gender || 'unknown';
+    userData.smokingPhases = Array.isArray(data.smoking_phases) ? data.smoking_phases : [];
 }
 
 // Global chart instance
