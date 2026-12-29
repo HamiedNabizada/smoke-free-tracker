@@ -40,4 +40,54 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/app/info.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/app/en/info.html"/>
   </url>
+  <url>
+    <loc>https://byebyesmoke.de/rueckfall-nach-rauchstopp.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/rueckfall-nach-rauchstopp.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/en/smoking-relapse.html"/>
+  </url>
+  <url>
+    <loc>https://byebyesmoke.de/en/smoking-relapse.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/rueckfall-nach-rauchstopp.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/en/smoking-relapse.html"/>
+  </url>
+  <url>
+    <loc>https://byebyesmoke.de/nikotinentzug-dauer.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/nikotinentzug-dauer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/en/nicotine-withdrawal-duration.html"/>
+  </url>
+  <url>
+    <loc>https://byebyesmoke.de/en/nicotine-withdrawal-duration.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/nikotinentzug-dauer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/en/nicotine-withdrawal-duration.html"/>
+  </url>
+  <url>
+    <loc>https://byebyesmoke.de/rauchverlangen-was-hilft.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/rauchverlangen-was-hilft.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/en/cigarette-cravings.html"/>
+  </url>
+  <url>
+    <loc>https://byebyesmoke.de/en/cigarette-cravings.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/rauchverlangen-was-hilft.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/en/cigarette-cravings.html"/>
+  </url>
+  <url>
+    <loc>https://byebyesmoke.de/zunehmen-nach-rauchstopp.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/zunehmen-nach-rauchstopp.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/en/weight-gain-after-quitting.html"/>
+  </url>
+  <url>
+    <loc>https://byebyesmoke.de/en/weight-gain-after-quitting.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/zunehmen-nach-rauchstopp.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/en/weight-gain-after-quitting.html"/>
+  </url>
+  <url>
+    <loc>https://byebyesmoke.de/rauchstopp-app-kostenlos.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/rauchstopp-app-kostenlos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/en/free-quit-smoking-app.html"/>
+  </url>
+  <url>
+    <loc>https://byebyesmoke.de/en/free-quit-smoking-app.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/rauchstopp-app-kostenlos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/en/free-quit-smoking-app.html"/>
+  </url>
 </urlset>

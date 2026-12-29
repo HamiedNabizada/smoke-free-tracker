@@ -483,7 +483,7 @@ a[href^="tel:"] {
 
 .footer-content {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 1fr auto;
     gap: 60px;
     margin-bottom: 40px;
 }
@@ -501,6 +501,7 @@ a[href^="tel:"] {
 
 .footer-links {
     display: flex;
+    flex-wrap: wrap;
     gap: 60px;
 }
 
@@ -1551,6 +1552,53 @@ a[href^="tel:"] {
     margin-top: 4px;
     color: #666;
     font-size: 0.85rem;
+}
+
+.article ul,
+.article ol:not(.timeline) {
+    margin: 12px 0;
+    padding-left: 24px;
+}
+
+.article li {
+    margin-bottom: 8px;
+}
+
+.article p + p {
+    margin-top: 12px;
+}
+
+.article-date {
+    margin-bottom: 16px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.article-table {
+    margin: 16px 0;
+    overflow-x: auto;
+}
+
+.article-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.article-table th,
+.article-table td {
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid #d9ddf5;
+    text-align: left;
+    vertical-align: top;
+}
+
+.article-table tbody th {
+    width: 38%;
+    font-weight: 600;
+}
+
+.article-sources {
+    font-size: 0.9rem;
 }
 
 .article-cta {

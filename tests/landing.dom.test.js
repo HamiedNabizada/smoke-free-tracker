@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import de from '../app/js/i18n/locales/de.js';
 import en from '../app/js/i18n/locales/en.js';
 import { healthMilestones } from '../app/js/data/milestones.js';
@@ -64,6 +64,36 @@ describe('Zeitleisten-Seiten', () => {
     it('Sitemap nennt nur Seiten, die es gibt', () => {
         for (const [, path] of read('sitemap.xml').matchAll(/<loc>https:\/\/byebyesmoke\.de\/([^<]*)<\/loc>/g)) {
             expect(existsSync(root + (path === '' || path.endsWith('/') ? `${path}index.html` : path)), path).toBe(true);
+        }
+    });
+});
+
+describe('Ratgeber-Seiten', () => {
+    const base = 'https://byebyesmoke.de/';
+    const guides = [...read('sitemap.xml').matchAll(/<loc>https:\/\/byebyesmoke\.de\/((?:en\/)?[\w-]+\.html)<\/loc>/g)].map((m) => m[1]);
+    const parse = (path) => new DOMParser().parseFromString(read(path), 'text/html');
+    const external = (doc) => [...doc.querySelectorAll('.article-sources a')].map((a) => a.getAttribute('href'));
+
+    it('stehen vollständig in der Sitemap', () => {
+        const files = [...readdirSync(root), ...readdirSync(`${root}en`).map((f) => `en/${f}`)];
+        expect([...guides].sort()).toEqual(files.filter((f) => f.endsWith('.html') && !f.endsWith('index.html')).sort());
+    });
+
+    it.each(guides)('%s: Verweise und Sprachfassungen passen', (path) => {
+        const doc = parse(path);
+        expect(doc.querySelector('link[rel=canonical]').getAttribute('href')).toBe(base + path);
+        const other = doc.querySelector(`link[hreflang=${doc.documentElement.lang === 'de' ? 'en' : 'de'}]`).getAttribute('href').replace(base, '');
+        const otherDoc = parse(other);
+        expect(otherDoc.querySelector(`link[hreflang=${doc.documentElement.lang}]`).getAttribute('href')).toBe(base + path);
+        expect(external(otherDoc)).toEqual(external(doc));
+        expect(otherDoc.querySelectorAll('h2').length).toBe(doc.querySelectorAll('h2').length);
+        for (const a of doc.querySelectorAll('a[href], link[rel=stylesheet], img')) {
+            const url = new URL(a.getAttribute('href') ?? a.getAttribute('src'), base + path);
+            if (url.origin + '/' !== base) continue;
+            const file = url.pathname.slice(1);
+            const target = file === '' || file.endsWith('/') ? `${file}index.html` : file;
+            expect(existsSync(root + target), `${path} -> ${target}`).toBe(true);
+            if (url.hash) expect(parse(target).getElementById(url.hash.slice(1)), url.href).not.toBeNull();
         }
     });
 });
