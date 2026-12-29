@@ -15,3 +15,12 @@ export function getCountdown(quitDate, now = new Date()) {
         minutes: total % 60
     };
 }
+
+// Geplanter Tag aus dem Link (?quit=2027-01-01). Vergangene und ungültige Tage: null
+export function plannedQuitFromQuery(search, now = new Date()) {
+    const day = new URLSearchParams(search).get('quit');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day || '')) return null;
+    const value = `${day}T08:00`;
+    const time = new Date(value).getTime();
+    return time > now.getTime() ? value : null;
+}

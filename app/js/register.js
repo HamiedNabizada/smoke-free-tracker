@@ -5,6 +5,7 @@
 import { checkRateLimit, recordFailedAttempt, recordSuccessfulAttempt, formatRemainingTime } from './utils/rate-limiter.js';
 import { registerUser } from './firebase-auth.js';
 import { validateQuitDate } from './utils/smoking-phases.js';
+import { plannedQuitFromQuery } from './utils/preparation.js';
 import { t, isInitialized, initializeI18n } from './i18n/i18n.js';
 
 initializeI18n();
@@ -22,10 +23,10 @@ const form = document.getElementById('registerForm');
 const errorMessage = document.getElementById('errorMessage');
 const registerBtn = document.getElementById('registerBtn');
 
-// Set default quit date to now
+// Set default quit date to the day from the link (landing page) or to now
 const now = new Date();
 now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-document.getElementById('quit_date').value = now.toISOString().slice(0, 16);
+document.getElementById('quit_date').value = plannedQuitFromQuery(location.search) || now.toISOString().slice(0, 16);
 
 form.addEventListener('submit', async (e) => {
     e.preventDefault();

@@ -17,3 +17,16 @@ function updateSavings() {
 savingsForm.addEventListener('input', updateSavings);
 savingsForm.addEventListener('submit', event => event.preventDefault());
 updateSavings();
+
+// Im Dezember: Rauchstopp am 1. Januar anbieten
+const newYear = document.getElementById('newYear');
+const today = new Date();
+if (today.getMonth() === 11) {
+    const year = today.getFullYear() + 1;
+    const label = newYear.querySelector('[data-text]');
+    label.textContent = label.dataset.text.replace('{year}', year);
+    const url = new URL(newYear.href);
+    url.searchParams.set('quit', `${year}-01-01`);
+    newYear.href = url.href;
+    newYear.hidden = false;
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://byebyesmoke.de/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/en/"/>
+  </url>
+  <url>
+    <loc>https://byebyesmoke.de/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/en/"/>
+  </url>
+  <url>
+    <loc>https://byebyesmoke.de/rauchstopp-zeitleiste.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/rauchstopp-zeitleiste.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/en/quit-smoking-timeline.html"/>
+  </url>
+  <url>
+    <loc>https://byebyesmoke.de/en/quit-smoking-timeline.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/rauchstopp-zeitleiste.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/en/quit-smoking-timeline.html"/>
+  </url>
+  <url>
+    <loc>https://byebyesmoke.de/app/quellen.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/app/quellen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/app/en/sources.html"/>
+  </url>
+  <url>
+    <loc>https://byebyesmoke.de/app/en/sources.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/app/quellen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/app/en/sources.html"/>
+  </url>
+  <url>
+    <loc>https://byebyesmoke.de/app/info.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/app/info.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/app/en/info.html"/>
+  </url>
+  <url>
+    <loc>https://byebyesmoke.de/app/en/info.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://byebyesmoke.de/app/info.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byebyesmoke.de/app/en/info.html"/>
+  </url>
+</urlset>
