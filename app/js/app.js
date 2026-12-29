@@ -18,6 +18,7 @@ import { initializePerformanceMonitoring } from './utils/performance.js';
 import { initializeSmokingPhases, setSmokingPhaseData } from './ui/smoking-phases.js';
 import { validateQuitDate } from './utils/smoking-phases.js';
 import { initializePreparation } from './ui/preparation.js';
+import { initializeNicotinePlan } from './ui/nicotine-plan.js';
 import { isPreparing } from './utils/preparation.js';
 import { setUserData, userData as currentUser } from './config.js';
 import { initializeChangePassword } from './ui/change-password.js';
@@ -89,6 +90,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initializeLotusPreview();
     initializeSmokingPhases({ getUserData, updateUserData });
     initializePreparation({ updateUserData });
+    initializeNicotinePlan();
     initializePerformanceMonitoring();
 
     // Make updateDashboard globally accessible for goal edits

@@ -455,6 +455,105 @@ export default {
         dismiss: 'Nein danke, nicht mehr anzeigen'
     },
 
+    firstWeeks: {
+        badge: 'Deine ersten zwei Wochen',
+        day: 'Tag {day}',
+        tipLabel: 'Das hilft:',
+        source: 'Quelle: {source}',
+        more: 'Alle Quellen dazu',
+        day1: {
+            title: 'Der erste Tag',
+            text: 'Unruhe, Reizbarkeit und schlechte Konzentration nehmen am ersten Tag meist zu. Das ist der Entzug und kein Zeichen, dass es bei dir nicht klappt.',
+            tip: 'Nimm dir heute wenig vor und sag jemandem, dass du aufhörst.'
+        },
+        day2: {
+            title: 'Unruhiger Schlaf',
+            text: 'In den ersten Nächten wachen viele öfter auf.',
+            tip: 'Trink ab mittags keinen Kaffee mehr. Koffein wirkt ohne Zigaretten stärker.'
+        },
+        day3: {
+            title: 'Bewegung hilft sofort',
+            text: 'Schon 5 bis 15 Minuten zügiges Gehen oder Treppensteigen senken in Studien das Verlangen.',
+            tip: 'Geh heute eine Runde, wenn das Verlangen kommt.'
+        },
+        day4: {
+            title: 'Mehr Hunger',
+            text: 'In einer Studie aßen Menschen in den ersten Tagen ohne Zigaretten deutlich mehr.',
+            tip: 'Leg dir Obst, Gemüse oder Nüsse bereit, dann greifst du nicht nur zu Süßem.'
+        },
+        day5: {
+            title: 'Mitten im schwersten Teil',
+            text: 'Entzugserscheinungen sind in der ersten Woche am stärksten. Nach 2 bis 4 Wochen sind sie bei den meisten weitgehend vorbei.',
+            tip: 'Denk heute nur an heute. Der SOS-Timer hilft über die nächsten fünf Minuten.'
+        },
+        day6: {
+            title: 'Vorsicht bei Alkohol',
+            text: 'Bei Menschen, die viel trinken, war das Risiko für eine Zigarette schon an Tagen mit mäßigem Alkohol fast viermal so hoch.',
+            tip: 'Lass Alkohol in den ersten Wochen möglichst weg oder nimm jemanden mit, der nicht raucht.'
+        },
+        day7: {
+            title: 'Wenn andere rauchen',
+            text: 'Zu Ausrutschern kommt es häufiger, wenn Zigaretten greifbar sind und andere rauchen.',
+            tip: 'Bitte Freunde, dir keine anzubieten. Räum weg, was noch in der Wohnung oder im Auto liegt.'
+        },
+        day8: {
+            title: 'Eine Woche geschafft',
+            text: 'Ohne Hilfe passieren die meisten Rückfälle in den ersten 8 Tagen. Diese Zeit hast du fast hinter dir.',
+            tip: 'Bleib bei dem, was dir bisher geholfen hat, auch bei Nikotinersatz oder Beratung.'
+        },
+        day9: {
+            title: 'Plan für stressige Tage',
+            text: 'Ausrutscher durch Stress führten in einer Studie schneller zur nächsten Zigarette. Wer sofort gegensteuerte, rauchte am selben Tag seltener noch einmal.',
+            tip: 'Überleg dir jetzt, was du beim nächsten Ärger tust: rausgehen, jemanden anrufen, eine Atemübung.'
+        },
+        day10: {
+            title: 'Schlechte Stimmung',
+            text: 'Gereizt oder niedergeschlagen zu sein ist in dieser Zeit häufig. Einige Wochen nach dem Rauchstopp geht es den meisten seelisch etwas besser als Menschen, die weiterrauchen.',
+            tip: 'Geht es dir sehr schlecht oder wird es nicht besser, hol dir ärztliche Hilfe.'
+        },
+        day11: {
+            title: 'Kleine Wunden im Mund',
+            text: 'Etwa 4 von 10 bekommen in den ersten zwei Wochen Aphthen. Meist sind sie harmlos und kommen vom Rauchstopp selbst.',
+            tip: 'Frag in der Apotheke nach etwas zum Auftragen. Heilen sie nach einigen Wochen nicht ab, lass sie ansehen.'
+        },
+        day12: {
+            title: 'Träge Verdauung',
+            text: 'Etwa jede sechste Person bekommt nach dem Rauchstopp Verstopfung, am stärksten nach rund zwei Wochen.',
+            tip: 'Trink genug, iss Ballaststoffe und beweg dich. Hält es an, frag in der Apotheke.'
+        },
+        day13: {
+            title: 'Das Verlangen lässt nach',
+            text: 'In den ersten Wochen wird das Verlangen im Schnitt seltener und schwächer, auch wenn einzelne Tage noch schwer sind.',
+            tip: 'Schau in der Verlangen-Statistik nach, wie es bei dir aussieht.'
+        },
+        day14: {
+            title: 'Die zweite Woche zählt',
+            text: 'Wer in der zweiten Woche gar nicht rauchte, war in Studien mit Nikotinpflaster auch nach sechs Monaten viel öfter rauchfrei.',
+            tip: 'Nutzt du Nikotinersatz, hör nicht zu früh damit auf. In der Packungsbeilage steht, wie lange.'
+        }
+    },
+
+    nicotinePlan: {
+        title: 'Mein Nikotinersatz',
+        intro: 'Welche Stärke wie lange, ist je nach Marke verschieden. Trag ein, was in deiner Packungsbeilage steht. Die App zeigt dir dann auf der Übersicht, wenn die nächste Stufe ansteht.',
+        product: 'Was benutzt du gerade?',
+        placeholder: 'z. B. Pflaster 21 mg',
+        next: 'Nächste Stufe ab',
+        save: 'Speichern',
+        delete: 'Eintrag löschen',
+        tip: 'Viele nehmen zu wenig und hören zu früh auf (Hollands 2019). Reicht das Pflaster allein nicht, wirkt es zusammen mit Kaugummi, Lutschtablette oder Spray besser (Theodoulou 2023). Frag in der Apotheke nach. Bist du schwanger oder herzkrank, sprich vorher mit deiner Arztpraxis.',
+        local: 'Dieser Eintrag bleibt auf diesem Gerät.',
+        upcoming: '{product}: nächste Stufe am {date}, noch {days} Tage.',
+        tomorrow: '{product}: nächste Stufe morgen, am {date}.',
+        due: '{product}: Die nächste Stufe war für den {date} geplant.',
+        dueTitle: 'Nikotinersatz: nächste Stufe',
+        dueText: 'Du benutzt: {product}. Laut deinem Eintrag steht jetzt die nächste Stufe an. Schau in die Packungsbeilage und trag den neuen Termin ein.',
+        dueButton: 'Plan anpassen',
+        invalid: 'Bitte gib das Produkt und einen Tag ab morgen an.',
+        saved: 'Gespeichert.',
+        deleted: 'Eintrag gelöscht.'
+    },
+
     preparation: {
         title: 'Dein Rauchstopp ist geplant',
         date: 'Los geht es am {date}',

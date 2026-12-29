@@ -97,6 +97,22 @@
                     <button type="button" class="email-hint-dismiss" id="emailHintDismiss" data-i18n="emailHint.dismiss">Nein danke, nicht mehr anzeigen</button>
                 </div>
 
+                <!-- Nikotinersatz: nächste Stufe steht an -->
+                <div class="card nicotine-due-card phase-hidden" id="nicotineDueCard">
+                    <h2 data-i18n="nicotinePlan.dueTitle">Nikotinersatz: nächste Stufe</h2>
+                    <p id="nicotineDueText"></p>
+                    <button type="button" class="smoking-phase-end-btn" id="nicotineDueBtn" data-i18n="nicotinePlan.dueButton">Plan anpassen</button>
+                </div>
+
+                <!-- Erste zwei Wochen: jeden Tag ein Hinweis -->
+                <div class="card first-weeks-card phase-hidden" id="firstWeeksCard">
+                    <p class="first-weeks-head"><span data-i18n="firstWeeks.badge">Deine ersten zwei Wochen</span> <strong id="firstWeeksDay"></strong></p>
+                    <h2 id="firstWeeksTitle"></h2>
+                    <p id="firstWeeksText"></p>
+                    <p class="first-weeks-tip"><strong data-i18n="firstWeeks.tipLabel">Das hilft:</strong> <span id="firstWeeksTip"></span></p>
+                    <p class="first-weeks-source"><span id="firstWeeksSource"></span> <a href="quellen.html#erste-zwei-wochen" data-i18n="firstWeeks.more">Alle Quellen dazu</a></p>
+                </div>
+
                 <!-- Daily Motivation -->
                 <div class="card motivation-card">
                     <div class="motivation-icon">💪</div>
@@ -593,6 +609,27 @@
                         </div>
                     </div>
                 </div>
+                </div>
+
+                <!-- Nikotinersatz -->
+                <div class="card nicotine-plan-card" id="nicotinePlanCard">
+                    <h2 data-i18n="nicotinePlan.title">Mein Nikotinersatz</h2>
+                    <p class="nicotine-plan-status phase-hidden" id="nicotinePlanStatus"></p>
+                    <p data-i18n="nicotinePlan.intro">Welche Stärke wie lange, ist je nach Marke verschieden. Trag ein, was in deiner Packungsbeilage steht. Die App zeigt dir dann auf der Übersicht, wenn die nächste Stufe ansteht.</p>
+                    <form id="nicotinePlanForm" novalidate>
+                        <div class="form-group">
+                            <label for="nicotineProduct" data-i18n="nicotinePlan.product">Was benutzt du gerade?</label>
+                            <input type="text" id="nicotineProduct" maxlength="60" autocomplete="off" data-i18n-placeholder="nicotinePlan.placeholder" placeholder="z. B. Pflaster 21 mg">
+                        </div>
+                        <div class="form-group">
+                            <label for="nicotineNext" data-i18n="nicotinePlan.next">Nächste Stufe ab</label>
+                            <input type="date" id="nicotineNext">
+                        </div>
+                        <button type="submit" class="save-settings-btn" data-i18n="nicotinePlan.save">Speichern</button>
+                        <button type="button" class="nicotine-plan-delete phase-hidden" id="nicotinePlanDelete" data-i18n="nicotinePlan.delete">Eintrag löschen</button>
+                    </form>
+                    <p id="nicotinePlanMessage" role="status"></p>
+                    <p class="nicotine-plan-note"><span data-i18n="nicotinePlan.tip">Viele nehmen zu wenig und hören zu früh auf (Hollands 2019). Reicht das Pflaster allein nicht, wirkt es zusammen mit Kaugummi, Lutschtablette oder Spray besser (Theodoulou 2023). Frag in der Apotheke nach. Bist du schwanger oder herzkrank, sprich vorher mit deiner Arztpraxis.</span> <span data-i18n="nicotinePlan.local">Dieser Eintrag bleibt auf diesem Gerät.</span></p>
                 </div>
 
                 <!-- Good to know -->

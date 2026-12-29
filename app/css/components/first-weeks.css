@@ -1,0 +1,93 @@
+/* Tageskarte der ersten zwei Wochen und Nikotinersatz-Plan */
+.first-weeks-card p,
+.nicotine-plan-card p,
+.nicotine-due-card p {
+    line-height: 1.55;
+}
+
+.first-weeks-card h2 {
+    margin: 6px 0 8px;
+}
+
+.first-weeks-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.9rem;
+}
+
+.first-weeks-tip {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(102, 126, 234, 0.12);
+}
+
+.first-weeks-source,
+.nicotine-plan-note {
+    margin-top: 12px;
+    font-size: 0.85rem;
+}
+
+.first-weeks-source a {
+    color: #4c51bf;
+}
+
+.nicotine-due-card p {
+    margin-bottom: 15px;
+}
+
+.nicotine-plan-status {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(102, 126, 234, 0.12);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#nicotineDueText {
+    overflow-wrap: anywhere;
+}
+
+.nicotine-plan-card form {
+    margin-top: 16px;
+}
+
+.nicotine-plan-delete {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.nicotine-plan-delete.phase-hidden {
+    display: none;
+}
+
+body.dark-mode .first-weeks-card,
+body.dark-mode .nicotine-plan-card,
+body.dark-mode .nicotine-due-card {
+    color: #e2e8f0;
+}
+
+body.dark-mode .first-weeks-source a {
+    color: #a3b4ff;
+}
+
+body.dark-mode .nicotine-plan-card label {
+    color: #e2e8f0;
+}
+
+body.dark-mode .nicotine-plan-card input {
+    background: #374151;
+    border-color: #4b5563;
+    color: #f1f5f9;
+    color-scheme: dark;
+}

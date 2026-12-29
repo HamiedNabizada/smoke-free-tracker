@@ -613,6 +613,7 @@ async function deleteUserDataAndAccount(user) {
 
   try {
     await user.delete();
+    localStorage.removeItem(`nicotine_plan_${user.uid}`);
   } catch (error) {
     // Without the user document the app cannot start, so put it back
     if (userSnap.exists()) {

@@ -454,6 +454,105 @@ export default {
         dismiss: 'No thanks, do not show again'
     },
 
+    firstWeeks: {
+        badge: 'Your first two weeks',
+        day: 'Day {day}',
+        tipLabel: 'What helps:',
+        source: 'Source: {source}',
+        more: 'All sources',
+        day1: {
+            title: 'The first day',
+            text: 'Restlessness, irritability and poor concentration usually increase on the first day. That is withdrawal, not a sign that you will fail.',
+            tip: 'Keep today simple and tell someone that you are quitting.'
+        },
+        day2: {
+            title: 'Restless sleep',
+            text: 'Many people wake up more often during the first nights.',
+            tip: 'Skip coffee from midday on. Caffeine has a stronger effect without cigarettes.'
+        },
+        day3: {
+            title: 'Moving helps right away',
+            text: 'In studies, just 5 to 15 minutes of brisk walking or climbing stairs reduced cravings.',
+            tip: 'Go for a walk today when a craving hits.'
+        },
+        day4: {
+            title: 'More hunger',
+            text: 'In one study, people ate considerably more in their first days without cigarettes.',
+            tip: 'Keep fruit, vegetables or nuts ready so you do not only reach for sweets.'
+        },
+        day5: {
+            title: 'In the middle of the hardest part',
+            text: 'Withdrawal symptoms are strongest in the first week. For most people they are largely over after 2 to 4 weeks.',
+            tip: 'Only think about today. The SOS timer helps you through the next five minutes.'
+        },
+        day6: {
+            title: 'Careful with alcohol',
+            text: 'Among heavy drinkers, the risk of smoking a cigarette was almost four times as high even on days with moderate drinking.',
+            tip: 'Avoid alcohol in the first weeks if you can, or take someone along who does not smoke.'
+        },
+        day7: {
+            title: 'When others smoke',
+            text: 'Slips happen more often when cigarettes are within reach and other people are smoking.',
+            tip: 'Ask friends not to offer you any. Clear out what is still at home or in the car.'
+        },
+        day8: {
+            title: 'One week done',
+            text: 'Without help, most relapses happen in the first 8 days. You are almost through that time.',
+            tip: 'Stick with what has helped you so far, including nicotine replacement or counselling.'
+        },
+        day9: {
+            title: 'A plan for stressful days',
+            text: 'In one study, slips caused by stress led to the next cigarette sooner. People who acted right away were less likely to smoke again the same day.',
+            tip: 'Decide now what you will do next time you are upset: go outside, call someone, do a breathing exercise.'
+        },
+        day10: {
+            title: 'Low mood',
+            text: 'Feeling irritable or down is common at this stage. A few weeks after quitting, most people feel somewhat better mentally than people who keep smoking.',
+            tip: 'If you feel very bad or it does not get better, see a doctor.'
+        },
+        day11: {
+            title: 'Small sores in your mouth',
+            text: 'About 4 in 10 people get mouth ulcers in the first two weeks. They are usually harmless and come from quitting itself.',
+            tip: 'Ask your pharmacy for something to apply. If they have not healed after a few weeks, have them checked.'
+        },
+        day12: {
+            title: 'Sluggish digestion',
+            text: 'About one in six people get constipation after quitting, most of all after around two weeks.',
+            tip: 'Drink enough, eat fibre and keep moving. If it persists, ask your pharmacy.'
+        },
+        day13: {
+            title: 'Cravings are easing',
+            text: 'Over the first weeks, cravings become rarer and weaker on average, even if some days are still hard.',
+            tip: 'Check your craving statistics to see how it looks for you.'
+        },
+        day14: {
+            title: 'The second week counts',
+            text: 'In nicotine patch studies, people who did not smoke at all in the second week were far more often still smoke-free after six months.',
+            tip: 'If you use nicotine replacement, do not stop too early. The package leaflet says how long to use it.'
+        }
+    },
+
+    nicotinePlan: {
+        title: 'My nicotine replacement',
+        intro: 'Which strength for how long depends on the brand. Enter what your package leaflet says. The app then shows on the overview when the next step is due.',
+        product: 'What are you using now?',
+        placeholder: 'e.g. patch 21 mg',
+        next: 'Next step from',
+        save: 'Save',
+        delete: 'Delete entry',
+        tip: 'Many people use too little and stop too early (Hollands 2019). If the patch alone is not enough, it works better together with gum, lozenges or spray (Theodoulou 2023). Ask your pharmacy. If you are pregnant or have a heart condition, talk to your doctor first.',
+        local: 'This entry stays on this device.',
+        upcoming: '{product}: next step on {date}, {days} days left.',
+        tomorrow: '{product}: next step tomorrow, {date}.',
+        due: '{product}: the next step was planned for {date}.',
+        dueTitle: 'Nicotine replacement: next step',
+        dueText: 'You are using: {product}. According to your entry, the next step is due now. Check the package leaflet and enter the new date.',
+        dueButton: 'Update plan',
+        invalid: 'Please enter the product and a day from tomorrow on.',
+        saved: 'Saved.',
+        deleted: 'Entry deleted.'
+    },
+
     preparation: {
         title: 'Your quit day is planned',
         date: 'You start on {date}',

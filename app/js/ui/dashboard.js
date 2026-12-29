@@ -12,6 +12,7 @@ import { checkMilestoneNotifications } from './notifications.js';
 import { t } from '../i18n/i18n.js';
 import { formatCurrency, formatDecimal } from '../i18n/formatters.js';
 import { updatePreparation } from './preparation.js';
+import { updateFirstWeeks } from './first-weeks.js';
 import { getMilestoneAccounts } from '../utils/smoking-phases.js';
 
 export function updateDashboard() {
@@ -25,6 +26,9 @@ export function updateDashboard() {
 
     // Hinweis-Karte während einer offenen Raucherphase
     updateSmokingPhaseCard(stats);
+
+    // Tageskarte in den ersten zwei Wochen
+    updateFirstWeeks();
 
     // Update health avatar
     updateHealthAvatar(stats);
